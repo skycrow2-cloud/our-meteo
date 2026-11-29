@@ -23,7 +23,7 @@ header{display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center;margin-bottom
 .brand{display:flex;align-items:center;gap:10px;margin-right:auto}
 .brand img{width:clamp(56px,9vw,104px);height:clamp(56px,9vw,104px)}
 .brand h1{font-size:clamp(24px,4vw,34px);margin:0;font-weight:800;color:var(--acc);letter-spacing:-.01em}
-.search{position:relative;flex:1 1 180px;max-width:420px}
+.tools{display:flex;gap:8px;align-items:center;flex:1 1 280px;max-width:540px;min-width:0}.search{position:relative;flex:1 1 auto;min-width:0}
 input{width:100%;font:inherit;font-size:16px;padding:10px 14px;border:1px solid var(--border);border-radius:8px;background:var(--field);color:var(--text)}
 button{font:inherit;font-size:15px;min-height:42px;padding:0 14px;border-radius:8px;border:1px solid var(--border);background:var(--field);color:var(--text);cursor:pointer}
 button:hover{border-color:var(--acc)}
@@ -125,8 +125,8 @@ details.card[open]>summary{margin-bottom:6px}
 @media(max-width:600px){
   .wrap{padding:8px 8px 20px}
   header{gap:8px}.brand{flex:1 1 auto;gap:8px}.brand h1{font-size:24px}
-  .search{order:3;flex:1 1 60%;max-width:none}
-  #geo{order:4;flex:none}.settings{order:5;flex:none}
+  .tools{flex:1 1 100%;max-width:none}
+  #geo,.settings{flex:none}
   .hero{grid-template-columns:1fr;padding:12px;gap:10px}
   .temp{font-size:64px}.ico{width:72px}.cond{font-size:18px}
   .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.stat{padding:5px 7px}.stat b{font-size:14px;overflow:hidden;text-overflow:ellipsis}.stat b .wd{gap:3px}.wd svg{width:15px;height:15px}.stat span{font-size:12px}
@@ -157,6 +157,7 @@ details.card[open]>summary{margin-bottom:6px}
 <div class="wrap">
   <header>
     <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz4KICAgIDxtYXNrIGlkPSJtIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0xNTAgMzc4aDIxMmE2NiA2NiAwIDAgMCA2LTEzMSA5OCA5OCAwIDAgMC0xODYtMTYgNzggNzggMCAwIDAtMzIgMTQ3eiIgZmlsbD0iIzAwMCIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjQwIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9tYXNrPgogIDwvZGVmcz4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZWI4NGIiIHN0cm9rZS13aWR0aD0iMjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8ZyBtYXNrPSJ1cmwoI20pIj48Y2lyY2xlIGN4PSIzMDAiIGN5PSIxNTQiIHI9IjYyIi8+PHBhdGggZD0iTTMwMCA0MnYyMk0zOTQgNjBsLTE2IDE2TTQxMiAxNTRoLTIyTTIwNiA2MGwxNiAxNiIvPjwvZz4KICAgIDxwYXRoIGQ9Ik0xNTAgMzc4aDIxMmE2NiA2NiAwIDAgMCA2LTEzMSA5OCA5OCAwIDAgMC0xODYtMTYgNzggNzggMCAwIDAtMzIgMTQ3eiIvPgogICAgPHBhdGggZD0iTTE5NiA0MjZsLTEyIDIyTTI1OCA0MjZsLTEyIDIyTTMyMCA0MjZsLTEyIDIyIiBzdHJva2U9IiM0OWI2YzQiLz4KICA8L2c+Cjwvc3ZnPgo=" alt=""><h1>Our Météo</h1></div>
+    <div class="tools">
     <div class="search"><input id="q" placeholder="Rechercher une ville…" autocomplete="off" aria-label="Rechercher une ville"><div class="sugg" id="sugg"></div></div>
 <button id="geo" title="Ma position" aria-label="Ma position"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
 <div class="settings">
@@ -167,6 +168,7 @@ details.card[open]>summary{margin-bottom:6px}
       <button data-theme-btn="grey" title="Intermédiaire" aria-label="Thème intermédiaire"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17A8.5 8.5 0 0 0 12 3.5z" fill="currentColor"/></svg></button>
       <button data-theme-btn="dark" title="Sombre" aria-label="Thème sombre"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></button>
     </span>
+    </div>
     </div>
     </div>
   </header>
