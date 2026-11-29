@@ -118,6 +118,9 @@ details.card[open]>summary{margin-bottom:6px}
 .day{cursor:default;border-radius:6px}.day.on,.day:focus-visible{background:var(--acc-soft);outline:none}
 .settings{position:relative;display:flex}#geo,#gear{display:inline-grid;place-items:center;width:46px;height:46px;min-height:46px;padding:0;color:var(--acc)}#gear svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;transition:transform .3s}#gear[aria-expanded=true] svg{transform:rotate(60deg)}
 .setpop{position:absolute;right:0;top:calc(100% + 6px);z-index:1500;background:var(--glass-strong);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid var(--glass-border);border-radius:10px;box-shadow:var(--shadow);padding:8px}.setpop[hidden]{display:none}
+.wrap{position:relative}#help{position:absolute;top:4px;right:max(3vw,10px);z-index:5;width:24px;height:24px;min-height:24px;padding:0;border-radius:50%;font-size:13px;font-weight:800;line-height:1;color:var(--acc);border:1px solid var(--glass-border);background:var(--field)}
+#hdlg{max-width:min(560px,92vw);max-height:85vh;padding:0;border:1px solid var(--glass-border);border-radius:12px;background:var(--glass-strong);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);color:var(--text);box-shadow:var(--shadow)}#hdlg::backdrop{background:rgba(0,0,0,.45)}
+#hdlg .hb{padding:14px 18px 16px;overflow:auto;max-height:85vh;font-size:14px;line-height:1.45}#hdlg h3{margin:0 0 8px;color:var(--acc);font-size:18px;display:flex;justify-content:space-between;align-items:center}#hdlg h4{margin:12px 0 4px;color:var(--acc);font-size:14px}#hdlg p{margin:0 0 4px}#hdlg ul{margin:0;padding-left:18px}#hdlg li{margin:2px 0}#hclose{min-height:30px;width:30px;padding:0;font-size:18px;line-height:1}
 .themes svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.themes button{min-height:40px;padding:0 10px}
 /* Tablette */
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sunbar{grid-template-columns:auto minmax(0,1fr) auto}.sunbar .uv{grid-row:2;border:0;padding:8px 0 0;border-top:1px solid var(--border);justify-content:center}.sunbar .uv:not(.aqs){grid-column:1/3}.sunbar .aqs{grid-column:3}}
@@ -155,6 +158,21 @@ details.card[open]>summary{margin-bottom:6px}
 </head>
 <body>
 <div class="wrap">
+  <button id="help" title="Aide" aria-label="Aide" aria-haspopup="dialog">?</button>
+  <dialog id="hdlg" aria-labelledby="htitle"><div class="hb">
+    <h3><span id="htitle">Aide</span><button id="hclose" aria-label="Fermer">×</button></h3>
+    <h4>Choisir un lieu</h4>
+    <ul><li>Tape une ville dans la recherche et choisis une suggestion.</li><li>◎ utilise ta position actuelle (autorise la localisation).</li><li>Un clic sur la carte affiche la météo de ce point.</li><li>Le dernier lieu est retenu pour la prochaine ouverture.</li></ul>
+    <h4>Lire la météo</h4>
+    <ul><li>En haut : température, ressenti, max/min et mesures du moment (vent, humidité, pression, UV…).</li><li>Les pastilles à côté de l'icône signalent les alertes (vent, orages, fortes pluies, verglas, gel, froid, chaleur, brouillard, UV, pollution). Touche-les pour le détail. Elles sont calculées d'après les prévisions, ce ne sont pas des alertes officielles.</li><li>Touche ou survole un jour pour voir son détail.</li><li>« Prochaines 48 heures » et « Prévisions sur 14 jours » se déplient d'un toucher.</li><li>Touche les coordonnées pour passer de WGS84 à Lambert 72 puis Lambert 2008.</li></ul>
+    <h4>Carte</h4>
+    <ul><li>Onglets : température, vent, pluie, nuages ou radar pluie.</li><li>▶ fait défiler les prévisions heure par heure sur 48 h ; le curseur choisit l'heure.</li></ul>
+    <h4>Réglages</h4>
+    <ul><li>⚙ ouvre le choix du thème : clair, intermédiaire ou sombre.</li></ul>
+    <h4>Android</h4>
+    <ul><li>Widget : appui long sur l'écran d'accueil → Widgets → Our Météo. Il suit le dernier lieu ouvert dans l'app et se met à jour toutes les 30 min.</li><li>Razr : Réglages → Écran externe → autoriser Our Météo pour l'ouvrir sans déplier.</li></ul>
+    <p class="mut" style="margin-top:12px">Données gratuites : Open-Meteo, RainViewer, Nominatim.</p>
+  </div></dialog>
   <header>
     <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz4KICAgIDxtYXNrIGlkPSJtIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0xNTAgMzc4aDIxMmE2NiA2NiAwIDAgMCA2LTEzMSA5OCA5OCAwIDAgMC0xODYtMTYgNzggNzggMCAwIDAtMzIgMTQ3eiIgZmlsbD0iIzAwMCIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjQwIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9tYXNrPgogIDwvZGVmcz4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZWI4NGIiIHN0cm9rZS13aWR0aD0iMjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8ZyBtYXNrPSJ1cmwoI20pIj48Y2lyY2xlIGN4PSIzMDAiIGN5PSIxNTQiIHI9IjYyIi8+PHBhdGggZD0iTTMwMCA0MnYyMk0zOTQgNjBsLTE2IDE2TTQxMiAxNTRoLTIyTTIwNiA2MGwxNiAxNiIvPjwvZz4KICAgIDxwYXRoIGQ9Ik0xNTAgMzc4aDIxMmE2NiA2NiAwIDAgMCA2LTEzMSA5OCA5OCAwIDAgMC0xODYtMTYgNzggNzggMCAwIDAtMzIgMTQ3eiIvPgogICAgPHBhdGggZD0iTTE5NiA0MjZsLTEyIDIyTTI1OCA0MjZsLTEyIDIyTTMyMCA0MjZsLTEyIDIyIiBzdHJva2U9IiM0OWI2YzQiLz4KICA8L2c+Cjwvc3ZnPgo=" alt=""><h1>Our Météo</h1></div>
     <div class="tools">
@@ -686,6 +704,7 @@ function setTheme(t){
   if(state.fc)render();
 }
 {const g=$('#gear'),pop=$('#setpop'),show=o=>{pop.hidden=!o;g.setAttribute('aria-expanded',o)};g.onclick=e=>{e.stopPropagation();show(pop.hidden)};document.addEventListener('click',e=>{if(!pop.hidden&&!pop.contains(e.target))show(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){show(false);g.focus()}})}
+{const d=$('#hdlg');$('#help').onclick=()=>d.showModal();$('#hclose').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()})}
 document.querySelectorAll('[data-theme-btn]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.themeBtn===theme());b.onclick=()=>setTheme(b.dataset.themeBtn)});
 
 /* ---------- Recherche ---------- */
