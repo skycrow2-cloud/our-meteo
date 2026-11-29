@@ -116,7 +116,7 @@ details.card[open]>summary{margin-bottom:6px}
 .tt-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}.tt-h svg{width:38px;height:38px;flex:none}.tt-h strong{color:var(--acc)}.tt-h span{color:var(--mut)}
 .tt-g>div{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-top:1px solid var(--border)}.tt-g span{color:var(--mut)}.tt-g b{white-space:nowrap}
 .day{cursor:default;border-radius:6px}.day.on,.day:focus-visible{background:var(--acc-soft);outline:none}
-.settings{position:relative}#gear{min-height:42px;padding:0 10px;color:var(--acc);border-color:var(--glass-border)}#gear svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;transition:transform .3s}#gear[aria-expanded=true] svg{transform:rotate(60deg)}
+.settings{position:relative;display:flex}#geo,#gear{display:inline-grid;place-items:center;width:46px;height:46px;min-height:46px;padding:0;color:var(--acc)}#gear svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;transition:transform .3s}#gear[aria-expanded=true] svg{transform:rotate(60deg)}
 .setpop{position:absolute;right:0;top:calc(100% + 6px);z-index:1500;background:var(--glass-strong);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid var(--glass-border);border-radius:10px;box-shadow:var(--shadow);padding:8px}.setpop[hidden]{display:none}
 .themes svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.themes button{min-height:40px;padding:0 10px}
 /* Tablette */
@@ -140,7 +140,7 @@ details.card[open]>summary{margin-bottom:6px}
   .meter{grid-template-columns:6.5em minmax(0,1fr) 4.8em;font-size:13px}
   #tt{min-width:0;max-width:calc(100vw - 16px)}
 }
-#geo{display:inline-grid;place-items:center;width:44px;padding:0;color:var(--acc)}#geo svg{width:24px;height:24px}#geo.denied{color:var(--danger)}
+#geo svg{width:24px;height:24px}#geo.denied{color:var(--danger)}
 .mapbox.clouds .wx{filter:none;image-rendering:auto}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
 .wd7{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 6px;cursor:default}
