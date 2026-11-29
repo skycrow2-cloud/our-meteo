@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.5.2 — 29 novembre 2026
+- Qualité de l'air et pollens : explication de chaque indice (volet « Que signifient ces valeurs ? », info-bulles, aide).
+
 ## 1.5.1 — 29 novembre 2026
 - Aide : une seule barre de défilement, plus fine.
 

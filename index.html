@@ -113,6 +113,7 @@ details.card>summary::-webkit-details-marker{display:none}
 details.card>summary::after{content:'';width:10px;height:10px;border-right:2.5px solid var(--acc);border-bottom:2.5px solid var(--acc);transform:rotate(45deg);transition:transform .2s;margin-right:6px}
 details.card[open]>summary::after{transform:rotate(-135deg)}
 details.card[open]>summary{margin-bottom:6px}
+details.aqi{display:block;margin-top:8px;font-size:13px}details.aqi>summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-size:13px;font-weight:600;color:var(--acc2);min-height:24px}details.aqi>summary::-webkit-details-marker{display:none}details.aqi>summary::after{content:'';width:6px;height:6px;border-right:2px solid var(--acc2);border-bottom:2px solid var(--acc2);transform:rotate(45deg);transition:transform .2s;margin-top:-3px}details.aqi[open]>summary::after{transform:rotate(-135deg);margin-top:3px}details.aqi dl{margin:6px 0 0}details.aqi dt{font-weight:700;margin-top:6px}details.aqi dd{margin:2px 0 0;color:var(--mut);line-height:1.4}.meter span[title]{cursor:help;text-decoration:underline dotted var(--mut);text-underline-offset:3px}
 .fold{margin-top:10px}
 #tt{position:fixed;z-index:2000;display:none;pointer-events:none;min-width:230px;max-width:300px;background:var(--glass-strong);backdrop-filter:blur(14px) saturate(1.2);border:1px solid var(--glass-border);border-radius:10px;box-shadow:var(--shadow);padding:10px 12px;font-size:14px;color:var(--text)}
 .tt-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}.tt-h svg{width:38px;height:38px;flex:none}.tt-h strong{color:var(--acc)}.tt-h span{color:var(--mut)}
@@ -173,6 +174,8 @@ details.card[open]>summary{margin-bottom:6px}
     <ul><li>Tape une ville dans la recherche et choisis une suggestion.</li><li>◎ utilise ta position actuelle (autorise la localisation).</li><li>Un clic sur la carte affiche la météo de ce point.</li><li>Le dernier lieu est retenu pour la prochaine ouverture.</li></ul>
     <h4>Lire la météo</h4>
     <ul><li>En haut : température, ressenti, max/min et mesures du moment (vent, humidité, pression, UV…).</li><li>Les pastilles à côté de l'icône signalent les alertes (vent, orages, fortes pluies, verglas, gel, froid, chaleur, brouillard, UV, pollution). Touche-les pour le détail. Elles sont calculées d'après les prévisions, ce ne sont pas des alertes officielles.</li><li>Touche ou survole un jour pour voir son détail.</li><li>« Prochaines 48 heures » et « Prévisions sur 14 jours » se déplient d'un toucher.</li><li>Touche les coordonnées pour passer de WGS84 à Lambert 72 puis Lambert 2008.</li><li>La phase de la Lune, son éclairement et la prochaine pleine ou nouvelle lune sont à côté de la qualité de l'air ; la phase de chaque jour est dans son détail.</li><li>En option dans ⚙ : alertes d'évènements spatiaux (pastilles violettes) pour les aurores possibles (indice Kp de la NOAA), les pics d'étoiles filantes et les éclipses.</li></ul>
+    <h4>Qualité de l'air</h4>
+    <ul><li>L'indice européen résume la pollution : 0–20 bon, 20–40 correct, 40–60 modéré, 60–80 médiocre, 80–100 très médiocre, au-delà extrêmement médiocre.</li><li>PM2.5 et PM10 : particules fines ; O₃ : ozone ; NO₂ : dioxyde d'azote (trafic) ; SO₂ : dioxyde de soufre (industrie). « Que signifient ces valeurs ? » sous la carte de l'air explique chacun, avec la recommandation de l'OMS.</li></ul>
     <h4>Carte</h4>
     <ul><li>Onglets : température, vent, pluie, nuages, radar pluie ou Windy (carte animée de Windy.com, avec choix de la couche en haut à droite).</li><li>▶ fait défiler les prévisions heure par heure sur 48 h ; le curseur choisit l'heure.</li></ul>
     <h4>Webcams</h4>
@@ -290,6 +293,8 @@ const EN={
 "En option dans ⚙ : alertes d'évènements spatiaux (pastilles violettes) pour les aurores possibles (indice Kp de la NOAA), les pics d'étoiles filantes et les éclipses.":'Optional in ⚙: space event alerts (purple badges) for possible aurora (NOAA Kp index), meteor shower peaks and eclipses.',
 "Alertes d'évènements spatiaux (aurores, étoiles filantes, éclipses)":'Space event alerts (aurora, meteor showers, eclipses)',
 'Nouvelle lune':'New moon','Premier croissant':'Waxing crescent','Premier quartier':'First quarter','Gibbeuse croissante':'Waxing gibbous','Pleine lune':'Full moon','Gibbeuse décroissante':'Waning gibbous','Dernier quartier':'Last quarter','Dernier croissant':'Waning crescent',
+"L'indice européen résume la pollution : 0–20 bon, 20–40 correct, 40–60 modéré, 60–80 médiocre, 80–100 très médiocre, au-delà extrêmement médiocre.":'The European index sums up pollution: 0–20 good, 20–40 fair, 40–60 moderate, 60–80 poor, 80–100 very poor, above that extremely poor.',
+"PM2.5 et PM10 : particules fines ; O₃ : ozone ; NO₂ : dioxyde d'azote (trafic) ; SO₂ : dioxyde de soufre (industrie). « Que signifient ces valeurs ? » sous la carte de l'air explique chacun, avec la recommandation de l'OMS.":'PM2.5 and PM10: fine particles; O₃: ozone; NO₂: nitrogen dioxide (traffic); SO₂: sulphur dioxide (industry). “What do these values mean?” under the air card explains each one, with the WHO guideline.',
 'Données gratuites : Open-Meteo, RainViewer, Nominatim.':'Free data: Open-Meteo, RainViewer, Nominatim.','Android':'Android'
 };
 const ALNEN={Jaune:'Yellow',Orange:'Orange',Rouge:'Red'};
@@ -535,7 +540,9 @@ function sunHtml(d){
   </div>`;
 }
 function dayLen(a,b){const m=(new Date(b)-new Date(a))/60000;return Math.floor(m/60)+' h '+String(Math.round(m%60)).padStart(2,'0')}
-function meter(name,v,max,unit,col){const p=Math.min(100,(v??0)/max*100);return `<div class="meter"><span>${name}</span><div class="bar"><i style="width:${p}%;background:${col}"></i></div><span>${v==null?'—':Math.round(v)+' '+unit}</span></div>`}
+const AQDEF=[['Indice européen',"Indice de l'Agence européenne pour l'environnement : il retient le polluant le plus élevé du moment. 0–20 bon, 20–40 correct, 40–60 modéré, 60–80 médiocre, 80–100 très médiocre, au-delà extrêmement médiocre.",'European Environment Agency index: it takes the worst pollutant at the moment. 0–20 good, 20–40 fair, 40–60 moderate, 60–80 poor, 80–100 very poor, above that extremely poor.'],['PM2.5',"Particules fines de moins de 2,5 micromètres (trafic, chauffage au bois, industrie). Elles pénètrent jusqu'au fond des poumons et dans le sang. Recommandation OMS : 15 µg/m³ en moyenne sur 24 h.",'Fine particles under 2.5 micrometres (traffic, wood heating, industry). They reach deep into the lungs and the bloodstream. WHO guideline: 15 µg/m³ averaged over 24 h.'],['PM10','Particules de moins de 10 micromètres (poussières, trafic, chantiers, agriculture). Elles irritent le nez, la gorge et les bronches. Recommandation OMS : 45 µg/m³ sur 24 h.','Particles under 10 micrometres (dust, traffic, building sites, farming). They irritate the nose, throat and airways. WHO guideline: 45 µg/m³ over 24 h.'],['Ozone O₃',"Gaz formé par le soleil à partir des gaz d'échappement, surtout l'après-midi en été. Il irrite les yeux et les voies respiratoires. Recommandation OMS : 100 µg/m³ sur 8 h.",'Gas formed by sunlight from exhaust fumes, mostly on summer afternoons. It irritates the eyes and airways. WHO guideline: 100 µg/m³ over 8 h.'],['NO₂',"Dioxyde d'azote, émis surtout par les moteurs, en particulier diesel. Il enflamme les voies respiratoires. Recommandation OMS : 25 µg/m³ sur 24 h.",'Nitrogen dioxide, mainly from engines, especially diesel. It inflames the airways. WHO guideline: 25 µg/m³ over 24 h.'],['SO₂',"Dioxyde de soufre, issu de l'industrie et de la combustion de charbon ou de fioul. Il irrite les bronches. Recommandation OMS : 40 µg/m³ sur 24 h.",'Sulphur dioxide, from industry and burning coal or fuel oil. It irritates the airways. WHO guideline: 40 µg/m³ over 24 h.'],['µg/m³',"Microgrammes de polluant par mètre cube d'air.",'Micrograms of pollutant per cubic metre of air.'],['gr/m³',"Pollens : grains par mètre cube d'air. Au-delà d'environ 50 gr/m³, les allergiques le ressentent nettement.",'Pollen: grains per cubic metre of air. Above about 50 gr/m³, people with allergies clearly feel it.']];
+function aqInfo(keys){return `<details class="aqi"><summary>${LANG==='en'?'What do these values mean?':'Que signifient ces valeurs ?'}</summary><dl>${AQDEF.filter(d=>keys.includes(d[0])).map(d=>`<dt>${d[0]}</dt><dd>${esc(LANG==='en'?d[2]:d[1])}</dd>`).join('')}</dl></details>`}
+function meter(name,v,max,unit,col){const p=Math.min(100,(v??0)/max*100);const df=AQDEF.find(x=>x[0]===name);return `<div class="meter"><span${df?` title="${esc(LANG==='en'?df[2]:df[1])}"`:''}>${name}</span><div class="bar"><i style="width:${p}%;background:${col}"></i></div><span>${v==null?'—':Math.round(v)+' '+unit}</span></div>`}
 function gauge(v,max,segs,big,small){
   const cx=70,cy=66,R=52,pt=(t,r=R)=>{const a=Math.PI*(1-t);return[(cx+r*Math.cos(a)).toFixed(1),(cy-r*Math.sin(a)).toFixed(1)]};
   let prev=0,arcs='';
@@ -634,7 +641,7 @@ function alertsHtml(al){
   return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${a.space?SPC:ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
 }
 function setPinAlert(){const al=computeAlerts(),p=document.querySelector('.pin');if(p){p.classList.toggle('alert',al.length>0);p.style.setProperty('--c',al.length?ALV[al[0].lvl]:'')}}
-const APP_VERSION='1.5.1';
+const APP_VERSION='1.5.2';
 document.querySelectorAll('#ver,.appver').forEach(e=>e.textContent='Our Météo v'+APP_VERSION);
 const WINDY_KEY='';
 const wkey=()=>store.get('wkey')||WINDY_KEY;
@@ -672,13 +679,13 @@ function aqHtml(aq){
   const a=aq.current,v=a.european_aqi;
   const lv=v==null?['—','var(--mut)']:v<=20?['Bon','#49b6c4']:v<=40?['Correct','#6ebe78']:v<=60?['Modéré','#e8a33d']:v<=80?['Médiocre','#ff8a00']:v<=100?['Très médiocre','#d9695f']:['Extrêmement médiocre','#96283c'];
   return `<p class="mut" style="margin:0 0 4px">Indice européen ${v??'—'} · <strong style="color:${lv[1]}">${lv[0]}</strong> (0 = air excellent, 100+ = très pollué)</p>
-  ${meter('PM2.5',a.pm2_5,50,'µg/m³','var(--acc)')}${meter('PM10',a.pm10,100,'µg/m³','var(--acc)')}${meter('Ozone O₃',a.ozone,240,'µg/m³','var(--acc2)')}${meter('NO₂',a.nitrogen_dioxide,200,'µg/m³','var(--danger)')}${meter('SO₂',a.sulphur_dioxide,350,'µg/m³','var(--mut)')}`;
+  ${meter('PM2.5',a.pm2_5,50,'µg/m³','var(--acc)')}${meter('PM10',a.pm10,100,'µg/m³','var(--acc)')}${meter('Ozone O₃',a.ozone,240,'µg/m³','var(--acc2)')}${meter('NO₂',a.nitrogen_dioxide,200,'µg/m³','var(--danger)')}${meter('SO₂',a.sulphur_dioxide,350,'µg/m³','var(--mut)')}${aqInfo(['Indice européen','PM2.5','PM10','Ozone O₃','NO₂','SO₂','µg/m³'])}`;
 }
 function pollenHtml(aq){
   if(!aq||!aq.current)return '<p class="mut">Données indisponibles.</p>';
   const a=aq.current,P=[['Graminées','grass_pollen'],['Bouleau','birch_pollen'],['Aulne','alder_pollen'],['Armoise','mugwort_pollen'],['Ambroisie','ragweed_pollen'],['Olivier','olive_pollen']];
   if(P.every(([,k])=>a[k]==null))return '<p class="mut">Pollens disponibles uniquement en Europe, en saison.</p>';
-  return P.map(([n,k])=>meter(n,a[k],100,'gr/m³','var(--acc2)')).join('')+'<p class="mut" style="margin:6px 0 0">Hors saison, les valeurs sont proches de zéro.</p>';
+  return P.map(([n,k])=>meter(n,a[k],100,'gr/m³','var(--acc2)')).join('')+'<p class="mut" style="margin:6px 0 0">Hors saison, les valeurs sont proches de zéro.</p>'+aqInfo(['gr/m³']);
 }
 
 /* ---------- Graphique 48 h ---------- */
