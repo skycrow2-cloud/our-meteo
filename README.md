@@ -8,3 +8,9 @@ L'APK est compilé automatiquement par GitHub Actions à chaque modification du 
 
 - L'app affiche le site GitHub Pages dans une WebView (mises à jour du site sans réinstaller).
 - Widget « Our Météo » redimensionnable : compact (température + icône) ou complet (lieu, ciel, max/min, pluie). Il suit le dernier lieu choisi dans l'app et se rafraîchit toutes les 30 min.
+
+## Version et droits
+
+Version actuelle : voir [CHANGELOG.md](CHANGELOG.md).
+
+© 2026 A. Legat. Tous droits réservés.

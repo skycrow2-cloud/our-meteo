@@ -1,0 +1,17 @@
+# Historique des versions
+
+Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
+
+## 1.2.0 — 29 novembre 2026
+- Webcams dans un volet rétractable, flèche verte s'il y a des webcams, rouge sinon.
+
+## 1.1.0 — 29 novembre 2026
+- Thèmes regroupés derrière un engrenage ⚙.
+- Mobile : localiser à côté de la recherche, alertes à droite de l'icône météo, en-tête aligné.
+- Aide en ligne (bouton « ? »).
+- Webcams publiques à proximité (Windy, clé gratuite dans ⚙).
+- App Android (APK) avec widget redimensionnable, compatible écran externe Razr.
+- Numéro de version et copyright.
+
+## 1.0.0
+- Première version : prévisions Open-Meteo, carte et radar, qualité de l'air, pollens, alertes calculées.

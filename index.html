@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="A. Legat">
 <meta name="theme-color" content="#0e1217">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -122,6 +123,7 @@ details.card[open]>summary{margin-bottom:6px}
 .hero #help{top:3px;right:3px;width:18px;height:18px;min-height:18px;font-size:11px}
 #hdlg{max-width:min(560px,92vw);max-height:85vh;padding:0;border:1px solid var(--glass-border);border-radius:12px;background:var(--glass-strong);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);color:var(--text);box-shadow:var(--shadow)}#hdlg::backdrop{background:rgba(0,0,0,.45)}
 #hdlg .hb{padding:14px 18px 16px;overflow:auto;max-height:85vh;font-size:14px;line-height:1.45}#hdlg h3{margin:0 0 8px;color:var(--acc);font-size:18px;display:flex;justify-content:space-between;align-items:center}#hdlg h4{margin:12px 0 4px;color:var(--acc);font-size:14px}#hdlg p{margin:0 0 4px}#hdlg ul{margin:0;padding-left:18px}#hdlg li{margin:2px 0}#hclose{min-height:30px;width:30px;padding:0;font-size:18px;line-height:1}
+#dcams.ok>summary::after{border-color:#3fb950}#dcams.ko>summary::after{border-color:#e5484d}
 .cams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}.cam{display:block;padding:0;min-height:0;text-align:left;border-radius:10px;overflow:hidden;border:1px solid var(--border);background:var(--field);color:var(--text)}.cam img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--chart)}.cam div{padding:6px 9px 8px;font-size:13px}.cam b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cam span{color:var(--mut);font-size:12px}.camsrc{margin:8px 0 0;font-size:12px}
 #cdlg{width:min(900px,96vw);padding:0;border:1px solid var(--glass-border);border-radius:12px;background:var(--glass-strong);color:var(--text);box-shadow:var(--shadow)}#cdlg::backdrop{background:rgba(0,0,0,.6)}#cdlg .ch{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px 8px 14px}#cdlg .ch b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cdlg iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}#cdlg .cf{padding:6px 14px 10px;font-size:12px}
 .setpop label{display:block;margin-top:8px;font-size:12px;color:var(--mut)}.setpop input{margin-top:4px;font-size:13px;padding:6px 8px;width:230px}
@@ -173,12 +175,12 @@ details.card[open]>summary{margin-bottom:6px}
     <h4>Carte</h4>
     <ul><li>Onglets : température, vent, pluie, nuages ou radar pluie.</li><li>▶ fait défiler les prévisions heure par heure sur 48 h ; le curseur choisit l'heure.</li></ul>
     <h4>Webcams</h4>
-    <ul><li>Les webcams publiques les plus proches (30 km) s'affichent sous la qualité de l'air. Touche une image pour la voir en grand avec son historique de la journée.</li><li>Il faut une clé gratuite Windy : crée-la sur api.windy.com/keys puis colle-la dans ⚙.</li></ul>
+    <ul><li>Les webcams publiques les plus proches (30 km) se trouvent sous la qualité de l'air, dans un volet à déplier : flèche verte s'il y en a, rouge sinon. Touche une image pour la voir en grand avec son historique de la journée.</li><li>Il faut une clé gratuite Windy : crée-la sur api.windy.com/keys puis colle-la dans ⚙.</li></ul>
     <h4>Réglages</h4>
     <ul><li>⚙ ouvre le choix du thème : clair, intermédiaire ou sombre.</li></ul>
     <h4>Android</h4>
     <ul><li>Widget : appui long sur l'écran d'accueil → Widgets → Our Météo. Il suit le dernier lieu ouvert dans l'app et se met à jour toutes les 30 min.</li><li>Razr : Réglages → Écran externe → autoriser Our Météo pour l'ouvrir sans déplier.</li></ul>
-    <p class="mut" style="margin-top:12px">Données gratuites : Open-Meteo, RainViewer, Nominatim.</p>
+    <p class="mut" style="margin-top:12px">Données gratuites : Open-Meteo, RainViewer, Nominatim.<br><span class="appver"></span> · © 2026 A. Legat</p>
   </div></dialog>
   <header>
     <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz4KICAgIDxtYXNrIGlkPSJtIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0xNTAgMzc4aDIxMmE2NiA2NiAwIDAgMCA2LTEzMSA5OCA5OCAwIDAgMC0xODYtMTYgNzggNzggMCAwIDAtMzIgMTQ3eiIgZmlsbD0iIzAwMCIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjQwIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9tYXNrPgogIDwvZGVmcz4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZWI4NGIiIHN0cm9rZS13aWR0aD0iMjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8ZyBtYXNrPSJ1cmwoI20pIj48Y2lyY2xlIGN4PSIzMDAiIGN5PSIxNTQiIHI9IjYyIi8+PHBhdGggZD0iTTMwMCA0MnYyMk0zOTQgNjBsLTE2IDE2TTQxMiAxNTRoLTIyTTIwNiA2MGwxNiAxNiIvPjwvZz4KICAgIDxwYXRoIGQ9Ik0xNTAgMzc4aDIxMmE2NiA2NiAwIDAgMCA2LTEzMSA5OCA5OCAwIDAgMC0xODYtMTYgNzggNzggMCAwIDAtMzIgMTQ3eiIvPgogICAgPHBhdGggZD0iTTE5NiA0MjZsLTEyIDIyTTI1OCA0MjZsLTEyIDIyTTMyMCA0MjZsLTEyIDIyIiBzdHJva2U9IiM0OWI2YzQiLz4KICA8L2c+Cjwvc3ZnPgo=" alt=""><h1>Our Météo</h1></div>
@@ -200,7 +202,7 @@ details.card[open]>summary{margin-bottom:6px}
     </div>
   </header>
   <div id="app"><div class="msg">Chargement…</div></div>
-  <footer>Données : <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (prévisions, air, pollens) · noms de lieux <a href="https://nominatim.openstreetmap.org/" target="_blank" rel="noopener">Nominatim</a> · radar <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> · fond de carte © Esri, OpenStreetMap. Gratuit, usage non commercial.</footer>
+  <footer>Données : <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (prévisions, air, pollens) · noms de lieux <a href="https://nominatim.openstreetmap.org/" target="_blank" rel="noopener">Nominatim</a> · radar <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> · fond de carte © Esri, OpenStreetMap. Gratuit, usage non commercial.<br><span id="ver"></span> · © 2026 A. Legat. Tous droits réservés.</footer>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.11.0/proj4.js"></script>
@@ -326,7 +328,7 @@ function render(){
     <div><h2>Pollens</h2><div class="card">${pollenHtml(aq)}</div>
 </div>
   </div>
-  <h2>Webcams à proximité</h2><div class="card" id="cams"><div class="mut">Recherche des webcams…</div></div>`;
+  <details class="card fold" id="dcams"><summary>Webcams à proximité</summary><div id="cams"><div class="mut">Recherche des webcams…</div></div></details>`;
   bindDayTips();bindAlerts();loadCams();
   $('#ctxt').onclick=()=>{const o=['wgs','lb72','lb08'];state.crs=o[(o.indexOf(state.crs)+1)%3];store.set('crs',state.crs);$('#ctxt').textContent=coordTxt(state.place)};
   document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{state.tab=b.dataset.t;store.set('tab',state.tab);document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-selected',x===b));draw()});
@@ -443,28 +445,30 @@ function alertsHtml(al){
   return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
 }
 function setPinAlert(){const al=computeAlerts(),p=document.querySelector('.pin');if(p){p.classList.toggle('alert',al.length>0);p.style.setProperty('--c',al.length?ALV[al[0].lvl]:'')}}
+const APP_VERSION='1.2.0';
+document.querySelectorAll('#ver,.appver').forEach(e=>e.textContent='Our Météo v'+APP_VERSION);
 const WINDY_KEY='';
 const wkey=()=>store.get('wkey')||WINDY_KEY;
 let camTimer;
 async function loadCams(){
-  const box=$('#cams');if(!box)return;clearTimeout(camTimer);
+  const box=$('#cams');if(!box)return;clearTimeout(camTimer);const dc=$('#dcams'),st=ok=>{if(dc){dc.classList.toggle('ok',ok);dc.classList.toggle('ko',!ok)}};
   const k=wkey();
-  if(!k){box.innerHTML='<div class="mut">Pour afficher les webcams, colle une clé gratuite Windy dans ⚙ (<a href="https://api.windy.com/keys" target="_blank" rel="noopener">obtenir une clé</a>).</div>';return}
+  if(!k){st(false);box.innerHTML='<div class="mut">Pour afficher les webcams, colle une clé gratuite Windy dans ⚙ (<a href="https://api.windy.com/keys" target="_blank" rel="noopener">obtenir une clé</a>).</div>';return}
   const p=state.place,u=`https://api.windy.com/webcams/api/v3/webcams?nearby=${p.lat},${p.lon},30&limit=8&lang=fr&include=images,location,urls,player`;
   try{
     const r=await fetch(u,{headers:{'x-windy-api-key':k}});
-    if(r.status===401||r.status===403){box.innerHTML='<div class="mut">Clé Windy refusée. Vérifie-la dans ⚙.</div>';return}
+    if(r.status===401||r.status===403){st(false);box.innerHTML='<div class="mut">Clé Windy refusée. Vérifie-la dans ⚙.</div>';return}
     if(!r.ok){let m='';try{m=(await r.json()).message||''}catch(e){}throw new Error('HTTP '+r.status+(m?' : '+m:''))}
     const j=await r.json();if(state.place!==p||!$('#cams'))return;
     const cams=(j.webcams||[]).filter(c=>c.status!=='inactive'&&c.images?.current?.preview);
-    if(!cams.length){box.innerHTML='<div class="mut">Aucune webcam publique à moins de 30 km.</div>';return}
+    if(!cams.length){st(false);box.innerHTML='<div class="mut">Aucune webcam publique à moins de 30 km.</div>';return}
     const km=c=>{const R=6371,t=Math.PI/180,a=c.location.latitude*t,b=p.lat*t,dl=(c.location.longitude-p.lon)*t;return Math.round(R*Math.acos(Math.min(1,Math.sin(a)*Math.sin(b)+Math.cos(a)*Math.cos(b)*Math.cos(dl))))};
     const ago=d=>{const m=Math.round((Date.now()-new Date(d))/6e4);return m<60?`il y a ${m} min`:m<1440?`il y a ${Math.round(m/60)} h`:`il y a ${Math.round(m/1440)} j`};
-    cams.sort((a,b)=>km(a)-km(b));
+    cams.sort((a,b)=>km(a)-km(b));st(true);
     box.innerHTML=`<div class="cams">${cams.map((c,i)=>`<button class="cam" data-cam="${i}"><img src="${esc(c.images.current.preview)}" alt="" loading="lazy"><div><b>${esc(c.title)}</b><span>${km(c)} km · ${c.lastUpdatedOn?ago(c.lastUpdatedOn):''}</span></div></button>`).join('')}</div><p class="camsrc mut">Webcams fournies par <a href="https://www.windy.com/webcams" target="_blank" rel="noopener">Windy.com</a></p>`;
     box.querySelectorAll('[data-cam]').forEach(b=>b.onclick=()=>{const c=cams[+b.dataset.cam],d=$('#cdlg');$('#ctitle').textContent=c.title;$('#cframe').src=c.player?.day||c.player?.lifetime||'';$('#csrc').href=c.urls?.detail||'https://www.windy.com/webcams/'+c.webcamId;d.showModal()});
     camTimer=setTimeout(loadCams,9*60*1000); // les liens d'images expirent après 10 min (offre gratuite)
-  }catch(e){box.innerHTML=`<div class="mut">Webcams indisponibles pour le moment.<br><small>Détail : ${esc(e.message||String(e))}</small></div>`}
+  }catch(e){st(false);box.innerHTML=`<div class="mut">Webcams indisponibles pour le moment.<br><small>Détail : ${esc(e.message||String(e))}</small></div>`}
 }
 function bindAlerts(){
   const al=computeAlerts(),tt=$('#tt');
