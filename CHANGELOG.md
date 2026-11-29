@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.3.1 — 29 novembre 2026
+- Ligne Position / coordonnées plus petite et discrète.
+
 ## 1.3.0 — 29 novembre 2026
 - Version anglaise : choix FR / EN dans ⚙ (mémorisé).
 - Aide déplacée dans ⚙.

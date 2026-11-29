@@ -36,8 +36,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 85% 0%,var(--tint,var(--acc-soft)),transparent 60%);pointer-events:none}
 .hero.night{--tint:rgba(90,110,180,.22)}.hero.rain,.hero.storm{--tint:var(--acc2-soft)}.hero.cloud,.hero.snow{--tint:rgba(140,150,165,.2)}
 .place{font-size:17px;color:var(--mut)}
-.coords.main{font-size:17px;margin-top:0}.coords.main b{color:var(--acc);font-weight:700}
-.coords{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:4px;font-size:14px;font-variant-numeric:tabular-nums;color:var(--text)}
+.coords.main{margin-top:2px}.coords.main b{color:var(--mut);font-weight:600}
+.coords{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:2px;font-size:12px;font-variant-numeric:tabular-nums;color:var(--mut);opacity:.85}
 .seg{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}.seg button{min-height:30px;padding:0 9px;font-size:12px;border:0;border-radius:0;background:transparent;color:var(--mut)}
 .seg button+button{border-left:1px solid var(--border)}.seg button[aria-pressed=true]{background:var(--acc-soft);color:var(--acc);font-weight:700}
 .temp{font-size:clamp(56px,10vw,92px);font-weight:800;line-height:1;letter-spacing:-.03em;margin:8px 0;color:var(--acc)}
@@ -567,7 +567,7 @@ function alertsHtml(al){
   return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
 }
 function setPinAlert(){const al=computeAlerts(),p=document.querySelector('.pin');if(p){p.classList.toggle('alert',al.length>0);p.style.setProperty('--c',al.length?ALV[al[0].lvl]:'')}}
-const APP_VERSION='1.3.0';
+const APP_VERSION='1.3.1';
 document.querySelectorAll('#ver,.appver').forEach(e=>e.textContent='Our Météo v'+APP_VERSION);
 const WINDY_KEY='';
 const wkey=()=>store.get('wkey')||WINDY_KEY;
