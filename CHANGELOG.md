@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.4.1 — 29 novembre 2026
+- Carte : onglets en icônes (température, vent, pluie, nuages, radar), Windy à droite.
+
 ## 1.4.0 — 29 novembre 2026
 - Carte : onglet « Windy » (carte animée Windy.com, sans clé) avec choix de la couche.
 

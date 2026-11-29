@@ -49,6 +49,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 .stat b{display:block;font-size:17px;white-space:nowrap}.stat span{font-size:13px;color:var(--mut)}
 h2{font-size:18px;margin:14px 0 6px;color:var(--acc)}
 .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.tabs .lt{display:inline-grid;place-items:center;width:44px;padding:0}.tabs .lt svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.tabs .lw{margin-left:auto;font-weight:700}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
 .tabs button{flex:none}.tabs button[aria-selected=true]{background:var(--acc-soft);color:var(--acc);border-color:var(--acc)}
 .fig{position:relative;height:240px;margin-top:8px;background:var(--chart);border:1px solid var(--border);border-radius:8px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
@@ -434,7 +435,7 @@ function render(){
     <span class="wr"><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1C4 5 2 7.5 2 10.5a4 4 0 0 0 8 0C10 7.5 8 5 6 1z"/></svg>${d.precipitation_probability_max[i]??0} %</span></div>`}).join('')}</div>
   <h2>Carte</h2>
   <div class="card">
-    <div class="tabs" role="tablist">${Object.entries(LAYERS).map(([k,t])=>`<button role="tab" data-l="${k}" aria-selected="${k===state.layer}">${t.l}</button>`).join('')}</div>
+    <div class="tabs" role="tablist">${Object.entries(LAYERS).map(([k,t])=>`<button role="tab" data-l="${k}" aria-selected="${k===state.layer}" title="${t.l}" aria-label="${t.l}" class="${LICO[k]?'lt':'lw'}">${LICO[k]||t.l}</button>`).join('')}</div>
     <div class="mapbox"><div id="map"></div><div class="mbar" id="mbar"></div></div>
     <p class="mut" style="margin:4px 0 0">Cliquez sur la carte pour afficher la météo de ce point. Survolez la carte pour lire la valeur d'un point. ▶ fait défiler les prévisions heure par heure sur 48 h.</p>
   </div>
@@ -569,7 +570,7 @@ function alertsHtml(al){
   return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
 }
 function setPinAlert(){const al=computeAlerts(),p=document.querySelector('.pin');if(p){p.classList.toggle('alert',al.length>0);p.style.setProperty('--c',al.length?ALV[al[0].lvl]:'')}}
-const APP_VERSION='1.4.0';
+const APP_VERSION='1.4.1';
 document.querySelectorAll('#ver,.appver').forEach(e=>e.textContent='Our Météo v'+APP_VERSION);
 const WINDY_KEY='';
 const wkey=()=>store.get('wkey')||WINDY_KEY;
@@ -686,6 +687,7 @@ function initMap(){
   map.on('click',e=>load({name:'Position',sub:'',lat:+e.latlng.lat.toFixed(5),lon:+e.latlng.lng.toFixed(5)}));
   refreshLayer();
 }
+const LICO={temp:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 17.5V9"/></svg>',wind:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h10.5a2.5 2.5 0 1 0-2.5-2.5"/><path d="M3 12h15.5a2.5 2.5 0 1 1-2.5 2.5"/><path d="M3 16h7"/></svg>',rain:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.6 1.5A3.3 3.3 0 0 1 17 15"/><path d="M9 18l-1 2.5M13 18l-1 2.5M17 18l-1 2.5"/></svg>',cloud:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.6 1.6A3.7 3.7 0 0 1 17.5 18z"/></svg>',radar:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.6"/><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7a5 5 0 1 0 5 5"/><path d="M12 12l6.5-6.5"/></svg>'};
 const WOV=[['wind','Vent'],['gust','Rafales'],['rain','Pluie'],['temp','Température'],['clouds','Nuages'],['pressure','Pression'],['radar','Radar']];
 function showWindy(on){
   const box=$('.mapbox');if(!box)return;let w=box.querySelector('.windy');
