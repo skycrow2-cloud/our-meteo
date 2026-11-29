@@ -79,7 +79,7 @@ h2{font-size:18px;margin:14px 0 6px;color:var(--acc)}
 .achip{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--text);font-size:14px;font-weight:600}
 .achip .adot{animation:pulse2 1.6s infinite}@keyframes pulse2{50%{transform:scale(1.35)}}
 @media(prefers-reduced-motion:reduce){.pin.alert,.achip .adot{animation:none}}
-.trow{flex-wrap:wrap}@media(max-width:600px){.alerts{margin-left:0;flex-direction:row;flex-wrap:wrap;width:100%}}
+.trow{flex-wrap:wrap}@media(max-width:600px){.trow{flex-wrap:nowrap;gap:10px}.alerts{margin-left:auto;flex:0 1 auto;min-width:0;align-items:flex-end;gap:5px}.alerts.none{flex-direction:row;align-items:center;gap:6px;font-size:12px}.achip{min-height:26px;padding:0 9px;font-size:12px;gap:6px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.achip .adot{width:8px;height:8px}}
 /* Jours */
 .days{display:grid;gap:2px}
 .day{display:grid;grid-template-columns:7em 28px minmax(0,1fr) 5.5em;gap:10px;align-items:center;padding:4px 4px;border-bottom:1px solid var(--border)}
