@@ -133,6 +133,14 @@ details.card[open]>summary{margin-bottom:6px}
 }
 #geo{display:inline-grid;place-items:center;width:44px;padding:0;color:var(--acc)}#geo svg{width:24px;height:24px}#geo.denied{color:var(--danger)}
 .mapbox.clouds .wx{filter:none;image-rendering:auto}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.wd7{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 6px;cursor:default}
+.wd7.day,.wd7.day:last-child{border:1px solid var(--border);grid-template-columns:none}
+.wn{font-weight:700;font-size:14px}.wi svg{width:56px;height:60px}.wl{font-size:12px;color:var(--mut);line-height:1.2;min-height:2.4em;display:flex;align-items:center}
+.wt{display:flex;gap:8px;align-items:baseline;font-variant-numeric:tabular-nums}.wt b{font-size:20px;color:var(--acc)}.wt span{color:var(--mut)}
+.wr{display:flex;align-items:center;gap:3px;font-size:13px;color:var(--acc2)}.wr svg{width:10px;height:13px;fill:currentColor}
+.wd7.on,.wd7:focus-visible{background:var(--acc-soft);border-color:var(--acc)}
+@media(max-width:900px){.week{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(104px,1fr);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.wd7{scroll-snap-align:start}}
 </style>
 </head>
 <body>
@@ -248,6 +256,12 @@ function render(){
     </div>
   </section>
   ${sunHtml(d)}
+  <h2>Prévisions à 7 jours</h2>
+  <div class="week">${d.time.slice(0,7).map((t,i)=>{const w=wmo(d.weather_code[i]);return `<div class="wd7 day" data-d="${i}" tabindex="0">
+    <span class="wn">${i===0?"Auj.":i===1?'Demain':DJ[new Date(t+'T12:00').getDay()]+' '+t.slice(8,10)}</span>
+    <span class="wi">${icon(w[1],false)}</span><span class="wl">${w[0]}</span>
+    <span class="wt"><b>${Math.round(d.temperature_2m_max[i])}°</b><span>${Math.round(d.temperature_2m_min[i])}°</span></span>
+    <span class="wr"><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1C4 5 2 7.5 2 10.5a4 4 0 0 0 8 0C10 7.5 8 5 6 1z"/></svg>${d.precipitation_probability_max[i]??0} %</span></div>`}).join('')}</div>
   <h2>Carte</h2>
   <div class="card">
     <div class="tabs" role="tablist">${Object.entries(LAYERS).map(([k,t])=>`<button role="tab" data-l="${k}" aria-selected="${k===state.layer}">${t.l}</button>`).join('')}</div>
