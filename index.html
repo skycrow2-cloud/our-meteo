@@ -87,7 +87,7 @@ h2{font-size:18px;margin:14px 0 6px;color:var(--acc)}
 .meter{display:grid;grid-template-columns:8em minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:14px;padding:3px 0}
 .meter .bar{height:8px;background:var(--field);border-radius:4px;overflow:hidden}.meter .bar i{display:block;height:100%;border-radius:4px}
 .meter span:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.sunbar{margin-top:10px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:14px;align-items:center}
+.sunbar{margin-top:10px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;gap:14px;align-items:center}
 .sitem{display:flex;align-items:center;gap:8px}.sitem b{display:block;font-size:20px;color:var(--acc);line-height:1.1}.sitem .mut{display:block}
 .sico{width:40px;height:40px}.arc{width:100%;max-width:320px;height:70px;justify-self:center}.uv{padding-left:14px;border-left:1px solid var(--border)}
 @media(max-width:600px){.sunbar{grid-template-columns:1fr 1fr}.arc{grid-column:1/-1;grid-row:1}.uv{border:0;padding:0}}
@@ -111,7 +111,7 @@ details.card[open]>summary{margin-bottom:6px}
 .day{cursor:default;border-radius:6px}.day.on,.day:focus-visible{background:var(--acc-soft);outline:none}
 .themes svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.themes button{min-height:40px;padding:0 10px}
 /* Tablette */
-@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sunbar{grid-template-columns:auto minmax(0,1fr) auto}.sunbar .uv{grid-column:1/-1;border:0;padding:6px 0 0;border-top:1px solid var(--border);justify-content:center}}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sunbar{grid-template-columns:auto minmax(0,1fr) auto}.sunbar .uv{grid-row:2;border:0;padding:8px 0 0;border-top:1px solid var(--border);justify-content:center}.sunbar .uv:not(.aqs){grid-column:1/3}.sunbar .aqs{grid-column:3}}
 /* GSM */
 @media(max-width:600px){
   .wrap{padding:8px 8px 20px}
@@ -126,7 +126,7 @@ details.card[open]>summary{margin-bottom:6px}
   .mbar{left:6px;right:6px;bottom:22px;gap:6px}.mbar>*{padding:2px 8px}.play{flex:1 1 100%}.play input[type=range]{flex:1;width:auto}
   .tabs button{min-height:38px;padding:0 10px;font-size:14px}
   .fig{height:220px}
-  .sunbar{grid-template-columns:1fr 1fr;gap:8px}.arc{grid-column:1/-1;grid-row:1;height:60px}.sunbar .uv{grid-column:1/-1}
+  .sunbar{grid-template-columns:1fr 1fr;gap:8px}.arc{grid-column:1/-1;grid-row:1;height:60px}.sunbar .uv,.sunbar .uv:not(.aqs),.sunbar .aqs{grid-row:auto;grid-column:auto;flex-direction:column;gap:0;text-align:center}.sunbar .uv .gauge{width:104px;height:62px}
   .aqi .gauge{width:118px;height:71px}
   .meter{grid-template-columns:6.5em minmax(0,1fr) 4.8em;font-size:13px}
   #tt{min-width:0;max-width:calc(100vw - 16px)}
@@ -351,6 +351,7 @@ function sunHtml(d){
       <text x="100" y="66" text-anchor="middle" font-size="11" fill="${css('--mut')}">${dayLen(d.sunrise[0],d.sunset[0])} de jour</text></svg>
     <div class="sitem">${sunIco(false)}<div><span class="mut">Coucher</span><b>${fmtH(d.sunset[0])}</b></div></div>
     <div class="sitem uv">${gauge(state.fc.current.uv_index??0,12,UVSEG,(state.fc.current.uv_index??0).toFixed(1),'UV · max '+(d.uv_index_max[0]??0).toFixed(1))}<div><span class="mut">Indice UV</span><b>${uvTxt(state.fc.current.uv_index??0)}</b></div></div>
+    ${aqItem(state.aq)}
   </div>`;
 }
 function dayLen(a,b){const m=(new Date(b)-new Date(a))/60000;return Math.floor(m/60)+' h '+String(Math.round(m%60)).padStart(2,'0')}
@@ -367,11 +368,15 @@ function gauge(v,max,segs,big,small){
 }
 const UVSEG=[[2,'#6ebe78'],[5,'#f2c94c'],[7,'#ff8a00'],[10,'#d9695f'],[12,'#9b59b6']];
 const uvTxt=v=>v<3?'Faible':v<6?'Modéré':v<8?'Élevé':v<11?'Très élevé':'Extrême';
+const AQSEG=[[20,'#49b6c4'],[40,'#6ebe78'],[60,'#e8a33d'],[80,'#ff8a00'],[100,'#d9695f'],[120,'#96283c']];
+const aqLv=v=>v==null?['—','var(--mut)']:v<=20?['Bon','#49b6c4']:v<=40?['Correct','#6ebe78']:v<=60?['Modéré','#e8a33d']:v<=80?['Médiocre','#ff8a00']:v<=100?['Très médiocre','#d9695f']:['Extrêmement médiocre','#96283c'];
+function aqItem(aq){const v=aq?.current?.european_aqi,lv=aqLv(v);
+  return `<div class="sitem uv aqs">${gauge(v,120,AQSEG,v??'—','indice européen')}<div><span class="mut">Qualité de l'air</span><b style="color:${lv[1]}">${lv[0]}</b></div></div>`}
 function aqHtml(aq){
   if(!aq||!aq.current)return '<p class="mut">Données indisponibles pour ce lieu.</p>';
   const a=aq.current,v=a.european_aqi;
   const lv=v==null?['—','var(--mut)']:v<=20?['Bon','#49b6c4']:v<=40?['Correct','#6ebe78']:v<=60?['Modéré','#e8a33d']:v<=80?['Médiocre','#ff8a00']:v<=100?['Très médiocre','#d9695f']:['Extrêmement médiocre','#96283c'];
-  return `<div class="aqi">${gauge(v,120,[[20,'#49b6c4'],[40,'#6ebe78'],[60,'#e8a33d'],[80,'#ff8a00'],[100,'#d9695f'],[120,'#96283c']],v??'—','indice européen')}<span><strong style="color:${lv[1]};font-size:20px">${lv[0]}</strong><br><span class="mut">0 = air excellent, 100+ = très pollué</span></span></div>
+  return `<p class="mut" style="margin:0 0 4px">Indice européen ${v??'—'} · <strong style="color:${lv[1]}">${lv[0]}</strong> (0 = air excellent, 100+ = très pollué)</p>
   ${meter('PM2.5',a.pm2_5,50,'µg/m³','var(--acc)')}${meter('PM10',a.pm10,100,'µg/m³','var(--acc)')}${meter('Ozone O₃',a.ozone,240,'µg/m³','var(--acc2)')}${meter('NO₂',a.nitrogen_dioxide,200,'µg/m³','var(--danger)')}${meter('SO₂',a.sulphur_dioxide,350,'µg/m³','var(--mut)')}`;
 }
 function pollenHtml(aq){
