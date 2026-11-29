@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.5.1 — 29 novembre 2026
+- Aide : une seule barre de défilement, plus fine.
+
 ## 1.5.0 — 29 novembre 2026
 - Phase de la Lune (éclairement, prochaine pleine/nouvelle lune) et phase par jour.
 - Option ⚙ : alertes d'évènements spatiaux (aurores via indice Kp NOAA, étoiles filantes, éclipses).
