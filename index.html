@@ -149,6 +149,7 @@ details.card[open]>summary{margin-bottom:6px}
   #tt{min-width:0;max-width:calc(100vw - 16px)}
 }
 #geo svg{width:24px;height:24px}#geo.denied{color:var(--danger)}
+.windy{position:absolute;inset:0;z-index:1100;background:var(--chart)}.windy iframe{width:100%;height:100%;border:0;display:block}.windy select{position:absolute;top:8px;right:8px;z-index:2;width:auto;font:inherit;font-size:13px;padding:6px 8px;border-radius:8px;border:1px solid var(--glass-border);background:var(--glass-strong);color:var(--text)}
 .mapbox.clouds .wx{filter:none;image-rendering:auto}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
 .wd7{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 6px;cursor:default}
@@ -171,7 +172,7 @@ details.card[open]>summary{margin-bottom:6px}
     <h4>Lire la météo</h4>
     <ul><li>En haut : température, ressenti, max/min et mesures du moment (vent, humidité, pression, UV…).</li><li>Les pastilles à côté de l'icône signalent les alertes (vent, orages, fortes pluies, verglas, gel, froid, chaleur, brouillard, UV, pollution). Touche-les pour le détail. Elles sont calculées d'après les prévisions, ce ne sont pas des alertes officielles.</li><li>Touche ou survole un jour pour voir son détail.</li><li>« Prochaines 48 heures » et « Prévisions sur 14 jours » se déplient d'un toucher.</li><li>Touche les coordonnées pour passer de WGS84 à Lambert 72 puis Lambert 2008.</li></ul>
     <h4>Carte</h4>
-    <ul><li>Onglets : température, vent, pluie, nuages ou radar pluie.</li><li>▶ fait défiler les prévisions heure par heure sur 48 h ; le curseur choisit l'heure.</li></ul>
+    <ul><li>Onglets : température, vent, pluie, nuages, radar pluie ou Windy (carte animée de Windy.com, avec choix de la couche en haut à droite).</li><li>▶ fait défiler les prévisions heure par heure sur 48 h ; le curseur choisit l'heure.</li></ul>
     <h4>Webcams</h4>
     <ul><li>Les webcams publiques les plus proches (30 km) se trouvent sous la qualité de l'air, dans un volet à déplier : flèche verte s'il y en a, rouge sinon. Touche une image pour la voir en grand avec son historique de la journée.</li><li>Il faut une clé gratuite Windy : crée-la sur api.windy.com/keys puis colle-la dans ⚙.</li></ul>
     <h4>Réglages</h4>
@@ -242,7 +243,7 @@ const EN={
 'Prévisions à 7 jours':'7-day forecast','Carte':'Map','Prochaines 48 heures':'Next 48 hours','Prévisions sur 14 jours':'14-day forecast','Pollens':'Pollen','Webcams à proximité':'Nearby webcams',
 'Température':'Temperature','Vent':'Wind','Radar pluie':'Rain radar','UV':'UV','Visibilité':'Visibility','Ressentie':'Feels like','Cumul (mm)':'Total (mm)','Probabilité (%)':'Probability (%)',
 'Vent moyen':'Average wind','Rafales':'Gusts','Humidité relative':'Relative humidity','Couverture nuageuse':'Cloud cover','Pression niveau mer':'Sea-level pressure',
-'Lecture':'Play','Heure':'Time','Maintenant':'Now',
+'Lecture':'Play','Couche Windy':'Windy layer','Radar':'Radar','Heure':'Time','Maintenant':'Now',
 "Cliquez sur la carte pour afficher la météo de ce point. Survolez la carte pour lire la valeur d'un point. ▶ fait défiler les prévisions heure par heure sur 48 h.":'Click the map to show the weather at that point. Hover over the map to read the value at a point. ▶ plays the hour-by-hour forecast over 48 h.',
 'Fond © Esri, HERE, Garmin, © OpenStreetMap':'Basemap © Esri, HERE, Garmin, © OpenStreetMap','Radar indisponible pour le moment.':'Radar unavailable at the moment.',
 'Carte indisponible (bibliothèque non chargée).':'Map unavailable (library not loaded).','Limite gratuite atteinte : nouvel essai dans 1 min':'Free limit reached: retrying in 1 min',
@@ -273,7 +274,7 @@ const EN={
 'Touche ou survole un jour pour voir son détail.':'Tap or hover over a day to see its details.',
 "« Prochaines 48 heures » et « Prévisions sur 14 jours » se déplient d'un toucher.":'“Next 48 hours” and “14-day forecast” expand with a tap.',
 'Touche les coordonnées pour passer de WGS84 à Lambert 72 puis Lambert 2008.':'Tap the coordinates to switch from WGS84 to Lambert 72 and then Lambert 2008.',
-'Onglets : température, vent, pluie, nuages ou radar pluie.':'Tabs: temperature, wind, rain, clouds or rain radar.',
+'Onglets : température, vent, pluie, nuages, radar pluie ou Windy (carte animée de Windy.com, avec choix de la couche en haut à droite).':'Tabs: temperature, wind, rain, clouds, rain radar or Windy (animated Windy.com map, with layer choice at top right).',
 "▶ fait défiler les prévisions heure par heure sur 48 h ; le curseur choisit l'heure.":'▶ plays the hour-by-hour forecast over 48 h; the slider picks the time.',
 'Webcams':'Webcams',
 "Les webcams publiques les plus proches (30 km) se trouvent sous la qualité de l'air, dans un volet à déplier : flèche verte s'il y en a, rouge sinon. Touche une image pour la voir en grand avec son historique de la journée.":'The nearest public webcams (30 km) are below air quality, in a fold-out panel: green arrow if there are any, red if not. Tap an image to see it full size with the day’s history.',
@@ -379,7 +380,8 @@ const LAYERS={
   wind:{l:'Vent',k:'wind_speed_10m',u:' km/h',stops:[[0,[73,182,196]],[20,[110,190,120]],[40,[232,163,61]],[70,[217,105,95]],[100,[150,40,60]]],arrow:true},
   rain:{l:'Pluie',k:'precipitation',u:' mm',stops:[[0.05,[120,190,255]],[.5,[40,120,245]],[1.5,[73,182,196]],[3,[255,205,60]],[6,[232,140,40]],[12,[217,60,60]]]},
   cloud:{l:'Nuages',k:'cloud_cover',u:' %',stops:[[0,[0,0,0]],[100,[0,0,0]]]},
-  radar:{l:'Radar pluie'}
+  radar:{l:'Radar pluie'},
+  windy:{l:'Windy'}
 };
 
 async function load(place){
@@ -567,7 +569,7 @@ function alertsHtml(al){
   return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
 }
 function setPinAlert(){const al=computeAlerts(),p=document.querySelector('.pin');if(p){p.classList.toggle('alert',al.length>0);p.style.setProperty('--c',al.length?ALV[al[0].lvl]:'')}}
-const APP_VERSION='1.3.1';
+const APP_VERSION='1.4.0';
 document.querySelectorAll('#ver,.appver').forEach(e=>e.textContent='Our Météo v'+APP_VERSION);
 const WINDY_KEY='';
 const wkey=()=>store.get('wkey')||WINDY_KEY;
@@ -667,7 +669,7 @@ function setBase(){
   labels=L.tileLayer(u('Reference'),{maxNativeZoom:16,maxZoom:18,pane:'shadowPane'}).addTo(map);
 }
 function initMap(){
-  if(typeof L==='undefined'){$('#map').innerHTML='<div class="msg">Carte indisponible (bibliothèque non chargée).</div>';return}
+  if(typeof L==='undefined'){$('#map').innerHTML='<div class="msg">Carte indisponible (bibliothèque non chargée).</div>';showWindy(state.layer==='windy');return}
   if(map){windStop();map.remove();map=null}pcv=null;pctx=null;
   const {lat,lon}=state.place;
   const vw=state.view&&state.view.p===state.place?state.view:null;
@@ -684,10 +686,30 @@ function initMap(){
   map.on('click',e=>load({name:'Position',sub:'',lat:+e.latlng.lat.toFixed(5),lon:+e.latlng.lng.toFixed(5)}));
   refreshLayer();
 }
+const WOV=[['wind','Vent'],['gust','Rafales'],['rain','Pluie'],['temp','Température'],['clouds','Nuages'],['pressure','Pression'],['radar','Radar']];
+function showWindy(on){
+  const box=$('.mapbox');if(!box)return;let w=box.querySelector('.windy');
+  if(!on){if(w)w.remove();return}
+  if(!w){
+    w=document.createElement('div');w.className='windy';
+    const ov=store.get('windyOv')||'wind';
+    w.innerHTML=`<select aria-label="Couche Windy">${WOV.map(([k,l])=>`<option value="${k}"${k===ov?' selected':''}>${tr(l)}</option>`).join('')}</select><iframe title="Windy" loading="lazy" allowfullscreen></iframe>`;
+    box.appendChild(w);
+    w.querySelector('select').onchange=e=>{store.set('windyOv',e.target.value);setWindySrc(w)};
+  }
+  setWindySrc(w);
+}
+function setWindySrc(w){
+  const p=state.place,ov=w.querySelector('select').value,la=p.lat.toFixed(3),lo=p.lon.toFixed(3);
+  const u=`https://embed.windy.com/embed2.html?lat=${la}&lon=${lo}&detailLat=${la}&detailLon=${lo}&zoom=8&level=surface&overlay=${ov}&product=ecmwf&menu=&message=true&marker=true&calendar=now&pressure=&type=map&location=coordinates&detail=&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1`;
+  const f=w.querySelector('iframe');if(f.src!==u)f.src=u;
+}
 function refreshLayer(){
+  const wy=state.layer==='windy';showWindy(wy);
   if(!map)return;
-  stopRadar();windStop();if(state.layer==='radar')stopPlay();Object.values(radar.layers).forEach(l=>map.removeLayer(l));radar.layers={};grid.clearLayers();wxImg=null;labelGrp=null;
+  stopRadar();windStop();if(state.layer==='radar'||wy)stopPlay();Object.values(radar.layers).forEach(l=>map.removeLayer(l));radar.layers={};grid.clearLayers();wxImg=null;labelGrp=null;
   $('.mapbox')?.classList.toggle('clouds',state.layer==='cloud');
+  if(wy){setBar({},'');return}
   if(state.layer==='radar')startRadar();else loadGrid();
 }
 /* Champ météo continu : grille Open-Meteo interpolée et peinte comme une image */
