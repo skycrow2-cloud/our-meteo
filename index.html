@@ -65,8 +65,8 @@ h2{font-size:18px;margin:14px 0 6px;color:var(--acc)}
 .mk b{display:block;padding:3px 6px;border-radius:6px;white-space:nowrap;border:1px solid rgba(255,255,255,.35)}
 .mk svg{width:22px;height:22px}
 .leaflet-container{font-family:var(--font)}
-.leaflet-control-zoom a,.leaflet-bar a{background:var(--glass-strong)!important;color:var(--text)!important;border-color:var(--border)!important}
-.leaflet-control-attribution{background:var(--glass-strong)!important;color:var(--mut)!important;font-size:11px}
+.leaflet-bar{border:1px solid var(--glass-border)!important;border-radius:10px!important;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.18)!important;background:transparent!important}.leaflet-control-zoom a,.leaflet-bar a{background:var(--glass)!important;backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);color:var(--acc)!important;border-color:var(--glass-border)!important}.leaflet-bar a:hover{background:var(--acc-soft)!important}
+.leaflet-control-attribution{background:var(--glass)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--mut)!important;font-size:11px}
 .leaflet-control-attribution a{color:var(--acc2)!important}
 .wx{image-rendering:auto;filter:blur(2px)}.cloudy .wx{filter:blur(2px) contrast(1.15)}.arr{width:24px;height:24px;filter:drop-shadow(0 0 2px rgba(0,0,0,.9))}
 .lbl small{font-size:10px;font-weight:700}.lbl{display:flex;flex-direction:column;align-items:center;font:800 14px/1 var(--font);color:#fff;text-shadow:0 0 3px #000,0 0 2px #000,0 1px 2px #000;pointer-events:none;white-space:nowrap}
@@ -150,7 +150,7 @@ details.card[open]>summary{margin-bottom:6px}
   #tt{min-width:0;max-width:calc(100vw - 16px)}
 }
 #geo svg{width:24px;height:24px}#geo.denied{color:var(--danger)}
-.windy{position:absolute;inset:0;z-index:1100;background:var(--chart)}.windy iframe{width:100%;height:100%;border:0;display:block}.windy select{position:absolute;top:8px;right:8px;z-index:2;width:auto;font:inherit;font-size:13px;padding:6px 8px;border-radius:8px;border:1px solid var(--glass-border);background:var(--glass-strong);color:var(--text)}
+.windy{position:absolute;inset:0;z-index:1100;background:var(--chart)}.windy iframe{width:100%;height:100%;border:0;display:block}.windy select{position:absolute;top:8px;right:8px;z-index:2;width:auto;font:inherit;font-size:13px;padding:6px 8px;border-radius:999px;border:1px solid var(--glass-border);background:var(--glass);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .mapbox.clouds .wx{filter:none;image-rendering:auto}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
 .wd7{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 6px;cursor:default}
@@ -382,7 +382,7 @@ const LAYERS={
   rain:{l:'Pluie',k:'precipitation',u:' mm',stops:[[0.05,[120,190,255]],[.5,[40,120,245]],[1.5,[73,182,196]],[3,[255,205,60]],[6,[232,140,40]],[12,[217,60,60]]]},
   cloud:{l:'Nuages',k:'cloud_cover',u:' %',stops:[[0,[0,0,0]],[100,[0,0,0]]]},
   radar:{l:'Radar pluie'},
-  windy:{l:'Windy'}
+  windy:{l:'© Windy'}
 };
 
 async function load(place){
@@ -570,7 +570,7 @@ function alertsHtml(al){
   return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
 }
 function setPinAlert(){const al=computeAlerts(),p=document.querySelector('.pin');if(p){p.classList.toggle('alert',al.length>0);p.style.setProperty('--c',al.length?ALV[al[0].lvl]:'')}}
-const APP_VERSION='1.4.2';
+const APP_VERSION='1.4.3';
 document.querySelectorAll('#ver,.appver').forEach(e=>e.textContent='Our Météo v'+APP_VERSION);
 const WINDY_KEY='';
 const wkey=()=>store.get('wkey')||WINDY_KEY;

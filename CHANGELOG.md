@@ -2,6 +2,10 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.4.3 — 29 novembre 2026
+- Onglet « © Windy ».
+- Boutons sur la carte translucides (zoom, choix de couche Windy, attribution).
+
 ## 1.4.2 — 29 novembre 2026
 - Radar pluie : barre de défilement de l'heure, aussi pendant la lecture.
 - Texte d'explication sous la carte plus petit.
