@@ -119,13 +119,12 @@ details.card[open]>summary{margin-bottom:6px}
 .day{cursor:default;border-radius:6px}.day.on,.day:focus-visible{background:var(--acc-soft);outline:none}
 .settings{position:relative;display:flex}#geo,#gear{display:inline-grid;place-items:center;width:46px;height:46px;min-height:46px;padding:0;color:var(--acc)}#gear svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;transition:transform .3s}#gear[aria-expanded=true] svg{transform:rotate(60deg)}
 .setpop{position:absolute;right:0;top:calc(100% + 6px);z-index:1500;background:var(--glass-strong);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid var(--glass-border);border-radius:10px;box-shadow:var(--shadow);padding:8px}.setpop[hidden]{display:none}
-.wrap{position:relative}#help{position:absolute;top:4px;right:max(3vw,10px);z-index:5;width:20px;height:20px;min-height:20px;font-size:12px;padding:0;border-radius:50%;font-weight:800;line-height:1;color:var(--acc);border:1px solid var(--glass-border);background:var(--field)}
-.hero #help{top:3px;right:3px;width:18px;height:18px;min-height:18px;font-size:11px}
 #hdlg{max-width:min(560px,92vw);max-height:85vh;padding:0;border:1px solid var(--glass-border);border-radius:12px;background:var(--glass-strong);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);color:var(--text);box-shadow:var(--shadow)}#hdlg::backdrop{background:rgba(0,0,0,.45)}
 #hdlg .hb{padding:14px 18px 16px;overflow:auto;max-height:85vh;font-size:14px;line-height:1.45}#hdlg h3{margin:0 0 8px;color:var(--acc);font-size:18px;display:flex;justify-content:space-between;align-items:center}#hdlg h4{margin:12px 0 4px;color:var(--acc);font-size:14px}#hdlg p{margin:0 0 4px}#hdlg ul{margin:0;padding-left:18px}#hdlg li{margin:2px 0}#hclose{min-height:30px;width:30px;padding:0;font-size:18px;line-height:1}
 #dcams.ok>summary::after{border-color:#3fb950}#dcams.ko>summary::after{border-color:#e5484d}
-.cams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}.cam{display:block;padding:0;min-height:0;text-align:left;border-radius:10px;overflow:hidden;border:1px solid var(--border);background:var(--field);color:var(--text)}.cam img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--chart)}.cam div{padding:6px 9px 8px;font-size:13px}.cam b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cam span{color:var(--mut);font-size:12px}.camsrc{margin:8px 0 0;font-size:12px}
+.cams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}.cam{display:block;padding:0;min-height:0;text-align:left;border-radius:10px;overflow:hidden;border:1px solid var(--border);background:var(--field);color:var(--text)}.cam img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--chart)}.cam div{padding:6px 9px 8px;font-size:13px}.cam b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cam span{color:var(--mut);font-size:12px}.camsrc{margin:8px 0 0;font-size:12px}
 #cdlg{width:min(900px,96vw);padding:0;border:1px solid var(--glass-border);border-radius:12px;background:var(--glass-strong);color:var(--text);box-shadow:var(--shadow)}#cdlg::backdrop{background:rgba(0,0,0,.6)}#cdlg .ch{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px 8px 14px}#cdlg .ch b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cdlg iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}#cdlg .cf{padding:6px 14px 10px;font-size:12px}
+.setpop a{color:var(--acc2)}.setpop .seg{display:flex;width:max-content}.langs button{min-height:32px;padding:0 14px;font-weight:700}#help{display:flex;align-items:center;gap:8px;width:100%;margin-top:10px;min-height:34px;font-size:14px;justify-content:center}#help b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1px solid var(--glass-border);color:var(--acc);font-size:11px}
 .setpop label{display:block;margin-top:8px;font-size:12px;color:var(--mut)}.setpop input{margin-top:4px;font-size:13px;padding:6px 8px;width:230px}
 .themes svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.themes button{min-height:40px;padding:0 10px}
 /* Tablette */
@@ -164,7 +163,6 @@ details.card[open]>summary{margin-bottom:6px}
 </head>
 <body>
 <div class="wrap">
-  <button id="help" title="Aide" aria-label="Aide" aria-haspopup="dialog">?</button>
   <dialog id="cdlg"><div class="ch"><b id="ctitle"></b><button id="cclose" aria-label="Fermer" style="min-height:30px;width:30px;padding:0;font-size:18px">×</button></div><iframe id="cframe" title="Webcam" allowfullscreen></iframe><div class="cf mut">Webcam fournie par <a href="https://www.windy.com/webcams" target="_blank" rel="noopener">Windy.com</a> · <a id="csrc" target="_blank" rel="noopener">voir la page</a></div></dialog>
   <dialog id="hdlg" aria-labelledby="htitle"><div class="hb">
     <h3><span id="htitle">Aide</span><button id="hclose" aria-label="Fermer">×</button></h3>
@@ -177,7 +175,7 @@ details.card[open]>summary{margin-bottom:6px}
     <h4>Webcams</h4>
     <ul><li>Les webcams publiques les plus proches (30 km) se trouvent sous la qualité de l'air, dans un volet à déplier : flèche verte s'il y en a, rouge sinon. Touche une image pour la voir en grand avec son historique de la journée.</li><li>Il faut une clé gratuite Windy : crée-la sur api.windy.com/keys puis colle-la dans ⚙.</li></ul>
     <h4>Réglages</h4>
-    <ul><li>⚙ ouvre le choix du thème : clair, intermédiaire ou sombre.</li></ul>
+    <ul><li>⚙ ouvre le choix du thème (clair, intermédiaire ou sombre), de la langue (FR / EN), la clé webcams et cette aide.</li></ul>
     <h4>Android</h4>
     <ul><li>Widget : appui long sur l'écran d'accueil → Widgets → Our Météo. Il suit le dernier lieu ouvert dans l'app et se met à jour toutes les 30 min.</li><li>Razr : Réglages → Écran externe → autoriser Our Météo pour l'ouvrir sans déplier.</li></ul>
     <p class="mut" style="margin-top:12px">Données gratuites : Open-Meteo, RainViewer, Nominatim.<br><span class="appver"></span> · © 2026 A. Legat</p>
@@ -195,8 +193,13 @@ details.card[open]>summary{margin-bottom:6px}
       <button data-theme-btn="grey" title="Intermédiaire" aria-label="Thème intermédiaire"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17A8.5 8.5 0 0 0 12 3.5z" fill="currentColor"/></svg></button>
       <button data-theme-btn="dark" title="Sombre" aria-label="Thème sombre"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></button>
     </span>
+    <span class="seg langs" role="group" aria-label="Langue" style="margin-top:8px">
+      <button data-lang-btn="fr" title="Français" aria-label="Français">FR</button>
+      <button data-lang-btn="en" title="English" aria-label="English">EN</button>
+    </span>
     <label for="wkey">Clé Webcams Windy (gratuite, <a href="https://api.windy.com/keys" target="_blank" rel="noopener">api.windy.com</a>)</label>
     <input id="wkey" placeholder="Colle ta clé ici" autocomplete="off" spellcheck="false">
+    <button id="help" aria-haspopup="dialog"><b>?</b><span>Aide</span></button>
     </div>
     </div>
     </div>
@@ -208,6 +211,125 @@ details.card[open]>summary{margin-bottom:6px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.11.0/proj4.js"></script>
 <script>
 {
+/* ---------- Langue : français (par défaut) / anglais ---------- */
+const LANG=(()=>{try{return JSON.parse(localStorage.getItem('lang'))==='en'?'en':'fr'}catch(e){return 'fr'}})();
+const LOC=LANG==='en'?'en-GB':'fr-BE';
+document.documentElement.lang=LANG;
+const EN={
+// Ciel
+'Ciel dégagé':'Clear sky','Plutôt dégagé':'Mainly clear','Partiellement nuageux':'Partly cloudy','Couvert':'Overcast','Brouillard':'Fog','Brouillard givrant':'Freezing fog',
+'Bruine légère':'Light drizzle','Bruine':'Drizzle','Bruine forte':'Heavy drizzle','Bruine verglaçante':'Freezing drizzle','Pluie faible':'Light rain','Pluie':'Rain','Pluie forte':'Heavy rain',
+'Pluie verglaçante':'Freezing rain','Neige faible':'Light snow','Neige':'Snow','Neige forte':'Heavy snow','Grains de neige':'Snow grains','Averses':'Showers','Fortes averses':'Heavy showers',
+'Averses de neige':'Snow showers','Orage':'Thunderstorm','Orage avec grêle':'Thunderstorm with hail',
+// En-tête, réglages, aide
+'Rechercher une ville…':'Search for a city…','Rechercher une ville':'Search for a city','Ma position':'My location','Position refusée':'Location denied','Réglages':'Settings','Aide':'Help','Fermer':'Close',
+'Thème':'Theme','Clair':'Light','Intermédiaire':'Medium','Sombre':'Dark','Thème clair':'Light theme','Thème intermédiaire':'Medium theme','Thème sombre':'Dark theme','Langue':'Language',
+'Clé Webcams Windy (gratuite,':'Windy Webcams key (free,','Colle ta clé ici':'Paste your key here','Aucun résultat':'No results',
+// Lieu
+'Recherche du nom du lieu…':'Looking up place name…','Lieu sans nom':'Unnamed place','Nom du lieu indisponible':'Place name unavailable','Position :':'Location:',
+'Cliquer pour changer : WGS84 → LB72 → LB2008':'Click to switch: WGS84 → LB72 → LB2008',
+// Carte du moment
+'Humidité':'Humidity','Pression':'Pressure','Indice UV':'UV index','Précipitations':'Precipitation','Nuages':'Clouds','Aucune alerte':'No warnings',
+'Lever':'Sunrise','Coucher':'Sunset',"Qualité de l'air":'Air quality','indice européen':'European index',
+'Faible':'Low','Modéré':'Moderate','Élevé':'High','Très élevé':'Very high','Extrême':'Extreme','Forte':'Heavy',
+'Bon':'Good','Correct':'Fair','Médiocre':'Poor','Très médiocre':'Very poor','Extrêmement médiocre':'Extremely poor',
+// Alertes
+'Vent violent':'Strong wind','Fortes pluies':'Heavy rain','Orages':'Thunderstorms','Orages avec grêle possibles':'Thunderstorms with possible hail','Orages prévus':'Thunderstorms expected',
+'Verglas':'Black ice','Pluie ou bruine verglaçante prévue':'Freezing rain or drizzle expected','Chutes de neige prévues':'Snowfall expected','Visibilité réduite':'Reduced visibility',
+'Grand froid':'Severe cold','Gel':'Frost','Chaleur':'Heat','UV élevés':'High UV','Pollution':'Pollution',
+"Calculée d'après les prévisions, pas une alerte officielle.":'Calculated from the forecast, not an official warning.',
+// Sections
+'Prévisions à 7 jours':'7-day forecast','Carte':'Map','Prochaines 48 heures':'Next 48 hours','Prévisions sur 14 jours':'14-day forecast','Pollens':'Pollen','Webcams à proximité':'Nearby webcams',
+'Température':'Temperature','Vent':'Wind','Radar pluie':'Rain radar','UV':'UV','Visibilité':'Visibility','Ressentie':'Feels like','Cumul (mm)':'Total (mm)','Probabilité (%)':'Probability (%)',
+'Vent moyen':'Average wind','Rafales':'Gusts','Humidité relative':'Relative humidity','Couverture nuageuse':'Cloud cover','Pression niveau mer':'Sea-level pressure',
+'Lecture':'Play','Heure':'Time','Maintenant':'Now',
+"Cliquez sur la carte pour afficher la météo de ce point. Survolez la carte pour lire la valeur d'un point. ▶ fait défiler les prévisions heure par heure sur 48 h.":'Click the map to show the weather at that point. Hover over the map to read the value at a point. ▶ plays the hour-by-hour forecast over 48 h.',
+'Fond © Esri, HERE, Garmin, © OpenStreetMap':'Basemap © Esri, HERE, Garmin, © OpenStreetMap','Radar indisponible pour le moment.':'Radar unavailable at the moment.',
+'Carte indisponible (bibliothèque non chargée).':'Map unavailable (library not loaded).','Limite gratuite atteinte : nouvel essai dans 1 min':'Free limit reached: retrying in 1 min',
+// Jour
+'Max / min':'Max / min','Risque de pluie':'Chance of rain','Vent max':'Max wind','UV max':'Max UV','Soleil':'Sun',
+// Air, pollens
+'(0 = air excellent, 100+ = très pollué)':'(0 = excellent air, 100+ = very polluted)','Données indisponibles pour ce lieu.':'Data unavailable for this place.','Données indisponibles.':'Data unavailable.',
+'Graminées':'Grass','Bouleau':'Birch','Aulne':'Alder','Armoise':'Mugwort','Ambroisie':'Ragweed','Olivier':'Olive',
+'Hors saison, les valeurs sont proches de zéro.':'Out of season, values are close to zero.','Pollens disponibles uniquement en Europe, en saison.':'Pollen data only available in Europe, in season.',
+// Webcams
+'Recherche des webcams…':'Looking for webcams…','Aucune webcam publique à moins de 30 km.':'No public webcam within 30 km.','Clé Windy refusée. Vérifie-la dans ⚙.':'Windy key rejected. Check it in ⚙.',
+'Webcams indisponibles pour le moment.':'Webcams unavailable at the moment.','Webcams fournies par':'Webcams provided by','Webcam fournie par':'Webcam provided by','voir la page':'open page','Webcam':'Webcam',
+'Pour afficher les webcams, colle une clé gratuite Windy dans ⚙ (':'To show webcams, paste a free Windy key in ⚙ (','obtenir une clé':'get a key',
+// Erreurs, limites
+'Données indisponibles':'Data unavailable','Vérifiez votre connexion internet puis réessayez.':'Check your internet connection and try again.','Réessayer':'Retry','Réessayer maintenant':'Retry now',
+'Trop de demandes en peu de temps':'Too many requests in a short time','Le service gratuit Open-Meteo limite le nombre de requêtes par minute.':'The free Open-Meteo service limits the number of requests per minute.',
+'Chargement…':'Loading…',
+// Pied de page
+'Données :':'Data:','(prévisions, air, pollens) · noms de lieux':'(forecast, air, pollen) · place names','· radar':'· radar',
+'· fond de carte © Esri, OpenStreetMap. Gratuit, usage non commercial.':'· basemap © Esri, OpenStreetMap. Free, non-commercial use.',
+'· © 2026 A. Legat. Tous droits réservés.':'· © 2026 A. Legat. All rights reserved.',
+// Aide
+'Choisir un lieu':'Choose a place','Tape une ville dans la recherche et choisis une suggestion.':'Type a city in the search box and pick a suggestion.',
+'◎ utilise ta position actuelle (autorise la localisation).':'◎ uses your current location (allow location access).','Un clic sur la carte affiche la météo de ce point.':'Clicking the map shows the weather at that point.',
+'Le dernier lieu est retenu pour la prochaine ouverture.':'The last place is remembered for next time.','Lire la météo':'Reading the weather',
+'En haut : température, ressenti, max/min et mesures du moment (vent, humidité, pression, UV…).':'At the top: temperature, feels-like, max/min and current readings (wind, humidity, pressure, UV…).',
+"Les pastilles à côté de l'icône signalent les alertes (vent, orages, fortes pluies, verglas, gel, froid, chaleur, brouillard, UV, pollution). Touche-les pour le détail. Elles sont calculées d'après les prévisions, ce ne sont pas des alertes officielles.":'The badges next to the icon show warnings (wind, thunderstorms, heavy rain, black ice, frost, cold, heat, fog, UV, pollution). Tap them for details. They are calculated from the forecast and are not official warnings.',
+'Touche ou survole un jour pour voir son détail.':'Tap or hover over a day to see its details.',
+"« Prochaines 48 heures » et « Prévisions sur 14 jours » se déplient d'un toucher.":'“Next 48 hours” and “14-day forecast” expand with a tap.',
+'Touche les coordonnées pour passer de WGS84 à Lambert 72 puis Lambert 2008.':'Tap the coordinates to switch from WGS84 to Lambert 72 and then Lambert 2008.',
+'Onglets : température, vent, pluie, nuages ou radar pluie.':'Tabs: temperature, wind, rain, clouds or rain radar.',
+"▶ fait défiler les prévisions heure par heure sur 48 h ; le curseur choisit l'heure.":'▶ plays the hour-by-hour forecast over 48 h; the slider picks the time.',
+'Webcams':'Webcams',
+"Les webcams publiques les plus proches (30 km) se trouvent sous la qualité de l'air, dans un volet à déplier : flèche verte s'il y en a, rouge sinon. Touche une image pour la voir en grand avec son historique de la journée.":'The nearest public webcams (30 km) are below air quality, in a fold-out panel: green arrow if there are any, red if not. Tap an image to see it full size with the day’s history.',
+'Il faut une clé gratuite Windy : crée-la sur api.windy.com/keys puis colle-la dans ⚙.':'A free Windy key is needed: create it at api.windy.com/keys and paste it in ⚙.',
+'⚙ ouvre le choix du thème : clair, intermédiaire ou sombre.':'⚙ opens the theme (light, medium or dark) and language (FR / EN) choice.',
+'⚙ ouvre le choix du thème (clair, intermédiaire ou sombre), de la langue (FR / EN), la clé webcams et cette aide.':'⚙ opens the theme (light, medium or dark), language (FR / EN), webcam key and this help.',
+'Widget : appui long sur l\'écran d\'accueil → Widgets → Our Météo. Il suit le dernier lieu ouvert dans l\'app et se met à jour toutes les 30 min.':'Widget: long-press the home screen → Widgets → Our Météo. It follows the last place opened in the app and refreshes every 30 min.',
+'Razr : Réglages → Écran externe → autoriser Our Météo pour l\'ouvrir sans déplier.':'Razr: Settings → External display → allow Our Météo to open it without unfolding.',
+'Données gratuites : Open-Meteo, RainViewer, Nominatim.':'Free data: Open-Meteo, RainViewer, Nominatim.','Android':'Android'
+};
+const ALNEN={Jaune:'Yellow',Orange:'Orange',Rouge:'Red'};
+const tr=s=>LANG==='en'?(EN[s]??s):s;
+const RULES=[
+ [/^Ressenti (.+?) · Max (.+?) \/ Min (.+)$/,'Feels like $1 · Max $2 / Min $3'],
+ [/^Chargement des données pour (.+)…$/,'Loading data for $1…'],
+ [/^Nouvel essai automatique dans (\d+) s…$/,'Automatic retry in $1 s…'],
+ [/^Rafales jusqu'à (.+?) km\/h vers (.+)$/,'Gusts up to $1 km/h around $2'],
+ [/^Jusqu'à (.+?) mm en une journée$/,'Up to $1 mm in one day'],
+ [/^Minimum (.+?)° : risque de gel$/,'Minimum $1°: frost risk'],
+ [/^Indice UV (.+?) : protection indispensable$/,'UV index $1: protection essential'],
+ [/^Indice qualité de l'air (.+)$/,'Air quality index $1'],
+ [/^Vigilance (jaune|orange|rouge)$/,(m,c)=>ALNEN[c[0].toUpperCase()+c.slice(1)]+' warning'],
+ [/^Vent · rafales (.+)$/,'Wind · gusts $1'],
+ [/^Vent venant du (.+)$/,'Wind from $1'],
+ [/^Indice européen (.+?) ·$/,'European index $1 ·'],
+ [/^indice européen (.+)$/,'European index $1'],
+ [/^(\d+) h (\d+) de jour$/,'$1 h $2 of daylight'],
+ [/^(.*?)il y a (\d+) (min|h|j)$/,(m,a,n,u)=>a+n+' '+(u==='j'?'d':u)+' ago'],
+ [/^(.+) ici : (.+)$/,(m,a,b)=>tr(a)+' here: '+b],
+ [/^(.*?)· unité : (.*)$/,(m,a,b)=>(a.trim()?tr(a.trim())+' ':'')+'· unit: '+b],
+ [/^([—·]\s*)?(.+?) :$/,(m,a,b)=>(a||'')+tr(b)+':'],
+ [/^(.*) \(hors Belgique\)$/,'$1 (outside Belgium)'],
+ [/^(.*) \(prévision\)$/,'$1 (forecast)'],
+ [/^Détail : (.*)$/,'Details: $1'],
+ [/^HTTP (\d+) : (.*)$/,'HTTP $1: $2']
+];
+function trText(s){
+  if(EN[s]!=null)return EN[s];
+  for(const [re,rep] of RULES){if(re.test(s))return s.replace(re,rep)}
+  if(s.includes(' · ')){const p=s.split(' · '),q=p.map(x=>EN[x]??x);if(q.some((x,i)=>x!==p[i]))return q.join(' · ')}
+  return null;
+}
+function trNode(n){
+  if(n.nodeType===3){
+    const raw=n.nodeValue,s=raw.trim();if(!s||!/[A-Za-zÀ-ÿ]/.test(s))return;
+    const t=trText(s);if(t!=null&&t!==s)n.nodeValue=raw.replace(s,t);return;
+  }
+  if(n.nodeType!==1||n.closest('script,style'))return;
+  for(const a of ['title','aria-label','placeholder','alt']){const v=n.getAttribute(a);if(v){const t=trText(v.trim());if(t!=null&&t!==v)n.setAttribute(a,t)}}
+  if(n.nodeName==='TEXTAREA'||n.nodeName==='INPUT')return;
+  for(const c of n.childNodes)trNode(c);
+}
+if(LANG==='en'){
+  const run=()=>{trNode(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type==='childList')m.addedNodes.forEach(trNode);else trNode(m.target)}}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['title','aria-label','placeholder']})};
+  if(document.body)run();else document.addEventListener('DOMContentLoaded',run);
+}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
@@ -227,10 +349,10 @@ function icon(kind,night){
     storm:cl+`<path d="M58 94l-10 14h12l-6 10" stroke="${css('--warn')}" ${st}/>`};
   return `<svg viewBox="0 0 110 120" aria-hidden="true">${map[kind]||cl}</svg>`;
 }
-const dirTxt=d=>['N','NE','E','SE','S','SO','O','NO'][Math.round(d/45)%8];
+const dirTxt=d=>(LANG==='en'?['N','NE','E','SE','S','SW','W','NW']:['N','NE','E','SE','S','SO','O','NO'])[Math.round(d/45)%8];
 const fmtH=t=>t.slice(11,16);
-const DJ=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
-const dayName=(t,i)=>i===0?"Aujourd'hui":i===1?'Demain':DJ[new Date(t+'T12:00').getDay()]+' '+t.slice(8,10)+'/'+t.slice(5,7);
+const DJ=LANG==='en'?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
+const dayName=(t,i)=>i===0?(LANG==='en'?'Today':"Aujourd'hui"):i===1?(LANG==='en'?'Tomorrow':'Demain'):DJ[new Date(t+'T12:00').getDay()]+' '+t.slice(8,10)+'/'+t.slice(5,7);
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 let state={place:null,fc:null,aq:null,tab:'temp',layer:'temp',frame:0,crs:'wgs'};
@@ -304,7 +426,7 @@ function render(){
   ${sunHtml(d)}
   <h2>Prévisions à 7 jours</h2>
   <div class="week">${d.time.slice(0,7).map((t,i)=>{const w=wmo(d.weather_code[i]);return `<div class="wd7 day" data-d="${i}" tabindex="0">
-    <span class="wn">${i===0?"Auj.":i===1?'Demain':DJ[new Date(t+'T12:00').getDay()]+' '+t.slice(8,10)}</span>
+    <span class="wn">${i===0?(LANG==='en'?'Today':"Auj."):i===1?(LANG==='en'?'Tomorrow':'Demain'):DJ[new Date(t+'T12:00').getDay()]+' '+t.slice(8,10)}</span>
     <span class="wi">${icon(w[1],false)}</span><span class="wl">${w[0]}</span>
     <span class="wt"><b>${Math.round(d.temperature_2m_max[i])}°</b><span>${Math.round(d.temperature_2m_min[i])}°</span></span>
     <span class="wr"><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1C4 5 2 7.5 2 10.5a4 4 0 0 0 8 0C10 7.5 8 5 6 1z"/></svg>${d.precipitation_probability_max[i]??0} %</span></div>`}).join('')}</div>
@@ -345,7 +467,7 @@ if(typeof proj4!=='undefined'){
 async function revGeo(p){
   const set=t=>{p.label=t;if(state.place===p){const el=$('#plabel');if(el)el.textContent=t;store.set('place',p)}};
   try{
-    const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${p.lat}&lon=${p.lon}&zoom=16&accept-language=fr`).then(r=>r.json());
+    const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${p.lat}&lon=${p.lon}&zoom=16&accept-language=${LANG}`).then(r=>r.json());
     const a=r.address||{},loc=a.village||a.town||a.city||a.municipality||a.hamlet||a.suburb||r.name;
     const t=[a.road&&loc?a.road+', '+loc:loc,a.county||a.state,a.country].filter(Boolean).join(' · ');
     if(t){set(t);return}
@@ -357,13 +479,13 @@ async function revGeo(p){
   }catch(e){set('Nom du lieu indisponible')}
 }
 function coordTxt(p){
-  const f=n=>Math.round(n).toLocaleString('fr-BE');
+  const f=n=>Math.round(n).toLocaleString(LOC);
   if(state.crs!=='wgs'&&typeof proj4!=='undefined'){
     const [x,y]=proj4('EPSG:4326',state.crs==='lb72'?'EPSG:31370':'EPSG:3812',[p.lon,p.lat]);
     const out=p.lat<49.3||p.lat>51.6||p.lon<2.3||p.lon>6.6;
     return `${state.crs==='lb72'?'LB72':'LB2008'} · X ${f(x)} m · Y ${f(y)} m${out?' (hors Belgique)':''}`;
   }
-  return `${Math.abs(p.lat).toFixed(5)}° ${p.lat<0?'S':'N'}, ${Math.abs(p.lon).toFixed(5)}° ${p.lon<0?'O':'E'}`;
+  return `${Math.abs(p.lat).toFixed(5)}° ${p.lat<0?'S':'N'}, ${Math.abs(p.lon).toFixed(5)}° ${p.lon<0?(LANG==='en'?'W':'O'):'E'}`;
 }
 function dayTip(i){
   const d=state.fc.daily,w=wmo(d.weather_code[i]);
@@ -445,7 +567,7 @@ function alertsHtml(al){
   return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
 }
 function setPinAlert(){const al=computeAlerts(),p=document.querySelector('.pin');if(p){p.classList.toggle('alert',al.length>0);p.style.setProperty('--c',al.length?ALV[al[0].lvl]:'')}}
-const APP_VERSION='1.2.0';
+const APP_VERSION='1.3.0';
 document.querySelectorAll('#ver,.appver').forEach(e=>e.textContent='Our Météo v'+APP_VERSION);
 const WINDY_KEY='';
 const wkey=()=>store.get('wkey')||WINDY_KEY;
@@ -454,7 +576,7 @@ async function loadCams(){
   const box=$('#cams');if(!box)return;clearTimeout(camTimer);const dc=$('#dcams'),st=ok=>{if(dc){dc.classList.toggle('ok',ok);dc.classList.toggle('ko',!ok)}};
   const k=wkey();
   if(!k){st(false);box.innerHTML='<div class="mut">Pour afficher les webcams, colle une clé gratuite Windy dans ⚙ (<a href="https://api.windy.com/keys" target="_blank" rel="noopener">obtenir une clé</a>).</div>';return}
-  const p=state.place,u=`https://api.windy.com/webcams/api/v3/webcams?nearby=${p.lat},${p.lon},30&limit=8&lang=fr&include=images,location,urls,player`;
+  const p=state.place,u=`https://api.windy.com/webcams/api/v3/webcams?nearby=${p.lat},${p.lon},30&limit=8&lang=${LANG}&include=images,location,urls,player`;
   try{
     const r=await fetch(u,{headers:{'x-windy-api-key':k}});
     if(r.status===401||r.status===403){st(false);box.innerHTML='<div class="mut">Clé Windy refusée. Vérifie-la dans ⚙.</div>';return}
@@ -694,7 +816,7 @@ function updatePlayer(){
   const g=gridData,r=$('#gr'),t=$('#gt');if(!g||!r)return;
   r.max=g.n-1;r.value=state.frame;
   const d=new Date(g.times[g.i0+state.frame]+':00Z'),today=new Date().toDateString()===d.toDateString();
-  t.textContent=(state.frame===0?'Maintenant':(today?"Auj. ":DJ[d.getDay()]+' ')+d.toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'}));
+  t.textContent=(state.frame===0?tr('Maintenant'):(today?(LANG==='en'?'Today ':"Auj. "):DJ[d.getDay()]+' ')+d.toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'}));
 }
 function setFrame(f){if(!gridData)return;state.frame=f;buildCur();paintGrid();updatePlayer()}
 function stopPlay(){clearInterval(playT);playT=null;const b=$('#gp');if(b)b.textContent='▶'}
@@ -731,7 +853,7 @@ function showFrame(i){
   if(!radar.layers[f.path])radar.layers[f.path]=L.tileLayer(`${radar.host}${f.path}/256/{z}/{x}/{y}/2/1_1.png`,{opacity:0,maxNativeZoom:7,maxZoom:18,attribution:'Radar © RainViewer'}).addTo(map);
   Object.entries(radar.layers).forEach(([p,l])=>l.setOpacity(p===f.path?.75:0));
   radar.idx=i;const d=new Date(f.time*1000),rt=$('#rt');
-  if(rt)rt.textContent=d.toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'})+(f.time*1000>Date.now()?' (prévision)':'');
+  if(rt)rt.textContent=d.toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'})+(f.time*1000>Date.now()?' (prévision)':'');
 }
 function stopRadar(){clearInterval(radar.timer);radar.timer=null}
 /* ---------- Thèmes : clair, gris, sombre (comme GPX 3D) ---------- */
@@ -741,16 +863,16 @@ function setTheme(t){
   if(state.fc)render();
 }
 {const g=$('#gear'),pop=$('#setpop'),show=o=>{pop.hidden=!o;g.setAttribute('aria-expanded',o)};g.onclick=e=>{e.stopPropagation();show(pop.hidden)};document.addEventListener('click',e=>{if(!pop.hidden&&!pop.contains(e.target))show(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){show(false);g.focus()}})}
-{const hb=$('#help'),wr=$('.wrap'),place=()=>{const h=$('.hero');const t=h||wr;if(hb.parentNode!==t)t.prepend(hb)};new MutationObserver(place).observe($('#app'),{childList:true,subtree:true});place()}
 {const d=$('#cdlg'),close=()=>{d.close()};$('#cclose').onclick=close;d.addEventListener('close',()=>{$('#cframe').src='about:blank'});d.addEventListener('click',e=>{if(e.target===d)close()});
 const k=$('#wkey');k.value=store.get('wkey')||'';k.onchange=()=>{store.set('wkey',k.value.trim());if(state.fc)loadCams()}}
-{const d=$('#hdlg');$('#help').onclick=()=>d.showModal();$('#hclose').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()})}
+{const d=$('#hdlg');$('#help').onclick=()=>{$('#setpop').hidden=true;$('#gear').setAttribute('aria-expanded',false);d.showModal()};$('#hclose').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()})}
+document.querySelectorAll('[data-lang-btn]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.langBtn===LANG);b.onclick=()=>{if(b.dataset.langBtn!==LANG){store.set('lang',b.dataset.langBtn);location.reload()}}});
 document.querySelectorAll('[data-theme-btn]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.themeBtn===theme());b.onclick=()=>setTheme(b.dataset.themeBtn)});
 
 /* ---------- Recherche ---------- */
 let timer;
 $('#q').addEventListener('input',e=>{clearTimeout(timer);const v=e.target.value.trim();if(v.length<2){$('#sugg').style.display='none';return}
-  timer=setTimeout(async()=>{try{const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(v)}&count=6&language=fr&format=json`).then(r=>r.json());
+  timer=setTimeout(async()=>{try{const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(v)}&count=6&language=${LANG}&format=json`).then(r=>r.json());
     const res=r.results||[],sg=$('#sugg');
     sg.innerHTML=res.length?res.map((p,i)=>`<button data-i="${i}">${esc(p.name)} <span class="mut">${esc([p.admin1,p.country].filter(Boolean).join(', '))}</span></button>`).join(''):'<div class="msg" style="padding:12px">Aucun résultat</div>';
     sg.style.display='block';

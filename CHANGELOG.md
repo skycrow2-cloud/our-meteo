@@ -2,6 +2,11 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.3.0 — 29 novembre 2026
+- Version anglaise : choix FR / EN dans ⚙ (mémorisé).
+- Aide déplacée dans ⚙.
+- Webcams sur deux colonnes en mobile.
+
 ## 1.2.0 — 29 novembre 2026
 - Webcams dans un volet rétractable, flèche verte s'il y a des webcams, rouge sinon.
 
