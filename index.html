@@ -454,7 +454,7 @@ async function loadCams(){
   try{
     const r=await fetch(u,{headers:{'x-windy-api-key':k}});
     if(r.status===401||r.status===403){box.innerHTML='<div class="mut">Clé Windy refusée. Vérifie-la dans ⚙.</div>';return}
-    if(!r.ok)throw new Error(r.status);
+    if(!r.ok){let m='';try{m=(await r.json()).message||''}catch(e){}throw new Error('HTTP '+r.status+(m?' : '+m:''))}
     const j=await r.json();if(state.place!==p||!$('#cams'))return;
     const cams=(j.webcams||[]).filter(c=>c.status!=='inactive'&&c.images?.current?.preview);
     if(!cams.length){box.innerHTML='<div class="mut">Aucune webcam publique à moins de 30 km.</div>';return}
@@ -464,7 +464,7 @@ async function loadCams(){
     box.innerHTML=`<div class="cams">${cams.map((c,i)=>`<button class="cam" data-cam="${i}"><img src="${esc(c.images.current.preview)}" alt="" loading="lazy"><div><b>${esc(c.title)}</b><span>${km(c)} km · ${c.lastUpdatedOn?ago(c.lastUpdatedOn):''}</span></div></button>`).join('')}</div><p class="camsrc mut">Webcams fournies par <a href="https://www.windy.com/webcams" target="_blank" rel="noopener">Windy.com</a></p>`;
     box.querySelectorAll('[data-cam]').forEach(b=>b.onclick=()=>{const c=cams[+b.dataset.cam],d=$('#cdlg');$('#ctitle').textContent=c.title;$('#cframe').src=c.player?.day||c.player?.lifetime||'';$('#csrc').href=c.urls?.detail||'https://www.windy.com/webcams/'+c.webcamId;d.showModal()});
     camTimer=setTimeout(loadCams,9*60*1000); // les liens d'images expirent après 10 min (offre gratuite)
-  }catch(e){box.innerHTML='<div class="mut">Webcams indisponibles pour le moment.</div>'}
+  }catch(e){box.innerHTML=`<div class="mut">Webcams indisponibles pour le moment.<br><small>Détail : ${esc(e.message||String(e))}</small></div>`}
 }
 function bindAlerts(){
   const al=computeAlerts(),tt=$('#tt');
