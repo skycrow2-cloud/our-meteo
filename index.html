@@ -437,7 +437,7 @@ function render(){
   <div class="card">
     <div class="tabs" role="tablist">${Object.entries(LAYERS).map(([k,t])=>`<button role="tab" data-l="${k}" aria-selected="${k===state.layer}" title="${t.l}" aria-label="${t.l}" class="${LICO[k]?'lt':'lw'}">${LICO[k]||t.l}</button>`).join('')}</div>
     <div class="mapbox"><div id="map"></div><div class="mbar" id="mbar"></div></div>
-    <p class="mut" style="margin:4px 0 0">Cliquez sur la carte pour afficher la météo de ce point. Survolez la carte pour lire la valeur d'un point. ▶ fait défiler les prévisions heure par heure sur 48 h.</p>
+    <p class="mut" style="margin:4px 0 0;font-size:12px;opacity:.85">Cliquez sur la carte pour afficher la météo de ce point. Survolez la carte pour lire la valeur d'un point. ▶ fait défiler les prévisions heure par heure sur 48 h.</p>
   </div>
   <details class="card fold" id="d48"><summary>Prochaines 48 heures</summary>
     <div class="tabs" role="tablist">${Object.entries(TABS).map(([k,t])=>`<button role="tab" data-t="${k}" aria-selected="${k===state.tab}">${t.l}</button>`).join('')}</div>
@@ -570,7 +570,7 @@ function alertsHtml(al){
   return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
 }
 function setPinAlert(){const al=computeAlerts(),p=document.querySelector('.pin');if(p){p.classList.toggle('alert',al.length>0);p.style.setProperty('--c',al.length?ALV[al[0].lvl]:'')}}
-const APP_VERSION='1.4.1';
+const APP_VERSION='1.4.2';
 document.querySelectorAll('#ver,.appver').forEach(e=>e.textContent='Our Météo v'+APP_VERSION);
 const WINDY_KEY='';
 const wkey=()=>store.get('wkey')||WINDY_KEY;
@@ -867,8 +867,9 @@ async function startRadar(){
     const r=await fetch('https://api.rainviewer.com/public/weather-maps.json').then(r=>r.json());
     if(state.layer!=='radar')return;
     radar.host=r.host;radar.frames=[...(r.radar.past||[]),...(r.radar.nowcast||[])];radar.idx=(r.radar.past||[]).length-1;
-    setBar({},`<div class="play"><button id="rp" aria-label="Lecture">▶</button><span id="rt"></span></div><div class="scale"><span>Faible</span><i style="background:linear-gradient(90deg,#9be1ff,#1e6fff,#e8a33d,#e5484d,#c040c0)"></i><span>Forte</span></div>`);
+    setBar({},`<div class="play"><button id="rp" aria-label="Lecture">▶</button><input type="range" id="rr" min="0" max="${radar.frames.length-1}" value="${radar.idx}" aria-label="Heure"><span id="rt"></span></div><div class="scale"><span>Faible</span><i style="background:linear-gradient(90deg,#9be1ff,#1e6fff,#e8a33d,#e5484d,#c040c0)"></i><span>Forte</span></div>`);
     $('#rp').onclick=()=>{if(radar.timer){stopRadar();$('#rp').textContent='▶'}else{$('#rp').textContent='❚❚';radar.timer=setInterval(()=>showFrame((radar.idx+1)%radar.frames.length),700)}};
+    $('#rr').oninput=e=>{stopRadar();$('#rp').textContent='▶';showFrame(+e.target.value)};
     showFrame(radar.idx);
   }catch(e){setBar({},'<span>Radar indisponible pour le moment.</span>')}
 }
@@ -876,7 +877,7 @@ function showFrame(i){
   const f=radar.frames[i];if(!f||!map)return;
   if(!radar.layers[f.path])radar.layers[f.path]=L.tileLayer(`${radar.host}${f.path}/256/{z}/{x}/{y}/2/1_1.png`,{opacity:0,maxNativeZoom:7,maxZoom:18,attribution:'Radar © RainViewer'}).addTo(map);
   Object.entries(radar.layers).forEach(([p,l])=>l.setOpacity(p===f.path?.75:0));
-  radar.idx=i;const d=new Date(f.time*1000),rt=$('#rt');
+  radar.idx=i;const d=new Date(f.time*1000),rt=$('#rt'),rr=$('#rr');if(rr)rr.value=i;
   if(rt)rt.textContent=d.toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'})+(f.time*1000>Date.now()?' (prévision)':'');
 }
 function stopRadar(){clearInterval(radar.timer);radar.timer=null}
