@@ -72,7 +72,14 @@ h2{font-size:18px;margin:14px 0 6px;color:var(--acc)}
 .play input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:var(--border)}.play input[type=range]::-moz-range-track{height:3px;border-radius:2px;background:var(--border)}
 .play input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:var(--acc);margin-top:-4.5px;border:0}.play input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--acc);border:0}
 #gt{min-width:7em;font-weight:700;color:var(--acc)}
-.pin{width:16px;height:16px;border-radius:50%;background:var(--acc);border:3px solid #0e1217;box-shadow:0 0 0 2px var(--acc)}
+.pin{width:16px;height:16px;border-radius:50%;background:var(--acc);border:3px solid #0e1217;box-shadow:0 0 0 2px var(--acc)}.pin.alert{background:var(--c);box-shadow:0 0 0 2px var(--c);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 2px var(--c),0 0 0 2px var(--c)}70%{box-shadow:0 0 0 2px var(--c),0 0 0 14px transparent}100%{box-shadow:0 0 0 2px var(--c),0 0 0 2px transparent}}
+.alerts{display:flex;flex-direction:column;gap:6px;margin-left:auto;align-self:center;align-items:flex-start}.alerts.none{flex-direction:row;align-items:center;gap:8px;color:var(--mut);font-size:14px}
+.adot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}.adot.big{width:16px;height:16px}
+.achip{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--text);font-size:14px;font-weight:600}
+.achip .adot{animation:pulse2 1.6s infinite}@keyframes pulse2{50%{transform:scale(1.35)}}
+@media(prefers-reduced-motion:reduce){.pin.alert,.achip .adot{animation:none}}
+.trow{flex-wrap:wrap}@media(max-width:600px){.alerts{margin-left:0;flex-direction:row;flex-wrap:wrap;width:100%}}
 /* Jours */
 .days{display:grid;gap:2px}
 .day{display:grid;grid-template-columns:7em 28px minmax(0,1fr) 5.5em;gap:10px;align-items:center;padding:4px 4px;border-bottom:1px solid var(--border)}
@@ -242,7 +249,7 @@ function render(){
         <div style="position:relative;z-index:1">
       ${place.name==='Position'?`<div class="place" id="plabel">${esc(place.label||'Recherche du nom du lieu…')}</div>`:`<div class="place">${esc(place.name)}${place.sub?' · '+esc(place.sub):''}</div>`}
       <div class="coords${place.name==='Position'?' main':''}"><span>${place.name==='Position'?'<b>Position :</b> ':''}<span id="ctxt">${coordTxt(place)}</span></span><span class="seg" role="group" aria-label="Système de coordonnées">${CRS.map(c=>`<button data-crs="${c.id}" aria-pressed="${c.id===state.crs}">${c.l}</button>`).join('')}</span></div>
-      <div class="trow"><div class="temp">${Math.round(c.temperature_2m)}°</div><div class="ico">${icon(kind,night)}</div></div>
+      <div class="trow"><div class="temp">${Math.round(c.temperature_2m)}°</div><div class="ico">${icon(kind,night)}</div>${alertsHtml(computeAlerts())}</div>
       <div class="cond">${lab}</div>
       <div class="sub">Ressenti ${Math.round(c.apparent_temperature)}° · Max ${Math.round(d.temperature_2m_max[0])}° / Min ${Math.round(d.temperature_2m_min[0])}°</div>
     </div>
@@ -282,7 +289,7 @@ function render(){
     <div><h2>Pollens</h2><div class="card">${pollenHtml(aq)}</div>
 </div>
   </div>`;
-  bindDayTips();
+  bindDayTips();bindAlerts();
   document.querySelectorAll('[data-crs]').forEach(b=>b.onclick=()=>{state.crs=b.dataset.crs;store.set('crs',state.crs);document.querySelectorAll('[data-crs]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#ctxt').textContent=coordTxt(state.place)});
   document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{state.tab=b.dataset.t;store.set('tab',state.tab);document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-selected',x===b));draw()});
   document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{state.layer=b.dataset.l;store.set('layer',state.layer);document.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-selected',x===b));refreshLayer()});
@@ -370,6 +377,39 @@ const UVSEG=[[2,'#6ebe78'],[5,'#f2c94c'],[7,'#ff8a00'],[10,'#d9695f'],[12,'#9b59
 const uvTxt=v=>v<3?'Faible':v<6?'Modéré':v<8?'Élevé':v<11?'Très élevé':'Extrême';
 const AQSEG=[[20,'#49b6c4'],[40,'#6ebe78'],[60,'#e8a33d'],[80,'#ff8a00'],[100,'#d9695f'],[120,'#96283c']];
 const aqLv=v=>v==null?['—','var(--mut)']:v<=20?['Bon','#49b6c4']:v<=40?['Correct','#6ebe78']:v<=60?['Modéré','#e8a33d']:v<=80?['Médiocre','#ff8a00']:v<=100?['Très médiocre','#d9695f']:['Extrêmement médiocre','#96283c'];
+/* Vigilances calculées à partir des prévisions (seuils inspirés des vigilances météo, non officielles) */
+function computeAlerts(){
+  const fc=state.fc,h=fc.hourly,d=fc.daily,out=[],add=(lvl,t,txt)=>out.push({lvl,t,txt});
+  let i0=h.time.findIndex(x=>x>=fc.current.time.slice(0,13));if(i0<0)i0=0;
+  const nx=k=>h[k].slice(i0,i0+24).filter(v=>v!=null),when=(k,v)=>fmtH(h.time[i0+h[k].slice(i0,i0+24).indexOf(v)]);
+  const g=nx('wind_gusts_10m'),gm=Math.max(0,...g);
+  if(gm>=60)add(gm>=100?3:gm>=80?2:1,'Vent violent',`Rafales jusqu'à ${Math.round(gm)} km/h vers ${when('wind_gusts_10m',gm)}`);
+  const pr=Math.max(d.precipitation_sum[0]??0,d.precipitation_sum[1]??0);
+  if(pr>=15)add(pr>=50?3:pr>=30?2:1,'Fortes pluies',`Jusqu'à ${pr.toFixed(0)} mm en une journée`);
+  const codes=[d.weather_code[0],d.weather_code[1]];
+  if(codes.some(c=>c>=95))add(codes.some(c=>c>=96)?3:2,'Orages',codes.some(c=>c>=96)?'Orages avec grêle possibles':'Orages prévus');
+  if(codes.some(c=>[56,57,66,67].includes(c)))add(2,'Verglas','Pluie ou bruine verglaçante prévue');
+  if(codes.some(c=>[71,73,75,77,85,86].includes(c)))add(codes.some(c=>[75,86].includes(c))?2:1,'Neige','Chutes de neige prévues');
+  if(codes.some(c=>c===45||c===48))add(1,'Brouillard',codes.includes(48)?'Brouillard givrant':'Visibilité réduite');
+  const tn=Math.min(d.temperature_2m_min[0],d.temperature_2m_min[1]),tx=Math.max(d.temperature_2m_max[0],d.temperature_2m_max[1]);
+  if(tn<=-5)add(tn<=-10?2:1,'Grand froid',`Minimum ${Math.round(tn)}°`);else if(tn<=0)add(1,'Gel',`Minimum ${Math.round(tn)}° : risque de gel`);
+  if(tx>=30)add(tx>=35?2:1,'Chaleur',`Maximum ${Math.round(tx)}°`);
+  const uv=d.uv_index_max[0]??0;if(uv>=8)add(uv>=11?2:1,'UV élevés',`Indice UV ${uv.toFixed(0)} : protection indispensable`);
+  const aqi=state.aq?.current?.european_aqi;if(aqi>80)add(aqi>100?2:1,'Pollution',`Indice qualité de l'air ${aqi}`);
+  return out.sort((a,b)=>b.lvl-a.lvl);
+}
+const ALV=['','#f2c94c','#ff8a00','#e5484d'],ALN=['','Jaune','Orange','Rouge'];
+function alertsHtml(al){
+  if(!al.length)return `<div class="alerts none"><span class="adot" style="background:#6ebe78"></span>Aucune alerte</div>`;
+  return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
+}
+function setPinAlert(){const al=computeAlerts(),p=document.querySelector('.pin');if(p){p.classList.toggle('alert',al.length>0);p.style.setProperty('--c',al.length?ALV[al[0].lvl]:'')}}
+function bindAlerts(){
+  const al=computeAlerts(),tt=$('#tt');
+  document.querySelectorAll('[data-al]').forEach(b=>{const a=al[+b.dataset.al];
+    const show=()=>{tt.innerHTML=`<div class="tt-h"><span class="adot big" style="background:${ALV[a.lvl]}"></span><div><strong>${esc(a.t)}</strong><br><span>Vigilance ${ALN[a.lvl].toLowerCase()}</span></div></div><div>${esc(a.txt)}</div><div class="mut" style="margin-top:6px">Calculée d'après les prévisions, pas une alerte officielle.</div>`;tt.style.display='block';const r=b.getBoundingClientRect();tt.style.left=Math.max(8,Math.min(innerWidth-tt.offsetWidth-8,r.left))+'px';tt.style.top=(r.bottom+8)+'px'};
+    b.onmouseenter=show;b.onfocus=show;b.onclick=show;b.onmouseleave=b.onblur=()=>tt.style.display='none'});
+}
 function aqItem(aq){const v=aq?.current?.european_aqi,lv=aqLv(v);
   return `<div class="sitem uv aqs">${gauge(v,120,AQSEG,v??'—','indice européen')}<div><span class="mut">Qualité de l'air</span><b style="color:${lv[1]}">${lv[0]}</b></div></div>`}
 function aqHtml(aq){
@@ -447,6 +487,7 @@ function initMap(){
   setBase();
   grid=L.layerGroup().addTo(map);
   pin=L.marker([lat,lon],{icon:L.divIcon({className:'',html:'<div class="pin"></div>',iconSize:[16,16],iconAnchor:[8,8]}),zIndexOffset:1000}).addTo(map);
+  setPinAlert();
   map.on('moveend',()=>{clearTimeout(mtimer);mtimer=setTimeout(()=>{if(state.layer!=='radar')loadGrid()},350)});
   map.on('moveend',()=>{state.view={p:state.place,c:map.getCenter(),z:map.getZoom()}});
   map.on('movestart zoomstart',windStop);
