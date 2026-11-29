@@ -118,7 +118,8 @@ details.card[open]>summary{margin-bottom:6px}
 .day{cursor:default;border-radius:6px}.day.on,.day:focus-visible{background:var(--acc-soft);outline:none}
 .settings{position:relative;display:flex}#geo,#gear{display:inline-grid;place-items:center;width:46px;height:46px;min-height:46px;padding:0;color:var(--acc)}#gear svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;transition:transform .3s}#gear[aria-expanded=true] svg{transform:rotate(60deg)}
 .setpop{position:absolute;right:0;top:calc(100% + 6px);z-index:1500;background:var(--glass-strong);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid var(--glass-border);border-radius:10px;box-shadow:var(--shadow);padding:8px}.setpop[hidden]{display:none}
-.wrap{position:relative}#help{position:absolute;top:4px;right:max(3vw,10px);z-index:5;width:24px;height:24px;min-height:24px;padding:0;border-radius:50%;font-size:13px;font-weight:800;line-height:1;color:var(--acc);border:1px solid var(--glass-border);background:var(--field)}
+.wrap{position:relative}#help{position:absolute;top:4px;right:max(3vw,10px);z-index:5;width:20px;height:20px;min-height:20px;font-size:12px;padding:0;border-radius:50%;font-weight:800;line-height:1;color:var(--acc);border:1px solid var(--glass-border);background:var(--field)}
+.hero #help{top:3px;right:3px;width:18px;height:18px;min-height:18px;font-size:11px}
 #hdlg{max-width:min(560px,92vw);max-height:85vh;padding:0;border:1px solid var(--glass-border);border-radius:12px;background:var(--glass-strong);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);color:var(--text);box-shadow:var(--shadow)}#hdlg::backdrop{background:rgba(0,0,0,.45)}
 #hdlg .hb{padding:14px 18px 16px;overflow:auto;max-height:85vh;font-size:14px;line-height:1.45}#hdlg h3{margin:0 0 8px;color:var(--acc);font-size:18px;display:flex;justify-content:space-between;align-items:center}#hdlg h4{margin:12px 0 4px;color:var(--acc);font-size:14px}#hdlg p{margin:0 0 4px}#hdlg ul{margin:0;padding-left:18px}#hdlg li{margin:2px 0}#hclose{min-height:30px;width:30px;padding:0;font-size:18px;line-height:1}
 .themes svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.themes button{min-height:40px;padding:0 10px}
@@ -704,6 +705,7 @@ function setTheme(t){
   if(state.fc)render();
 }
 {const g=$('#gear'),pop=$('#setpop'),show=o=>{pop.hidden=!o;g.setAttribute('aria-expanded',o)};g.onclick=e=>{e.stopPropagation();show(pop.hidden)};document.addEventListener('click',e=>{if(!pop.hidden&&!pop.contains(e.target))show(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){show(false);g.focus()}})}
+{const hb=$('#help'),wr=$('.wrap'),place=()=>{const h=$('.hero');const t=h||wr;if(hb.parentNode!==t)t.prepend(hb)};new MutationObserver(place).observe($('#app'),{childList:true,subtree:true});place()}
 {const d=$('#hdlg');$('#help').onclick=()=>d.showModal();$('#hclose').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()})}
 document.querySelectorAll('[data-theme-btn]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.themeBtn===theme());b.onclick=()=>setTheme(b.dataset.themeBtn)});
 
