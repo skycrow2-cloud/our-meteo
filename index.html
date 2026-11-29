@@ -132,6 +132,7 @@ details.card[open]>summary{margin-bottom:6px}
   #tt{min-width:0;max-width:calc(100vw - 16px)}
 }
 #geo{display:inline-grid;place-items:center;width:44px;padding:0;color:var(--acc)}#geo svg{width:24px;height:24px}#geo.denied{color:var(--danger)}
+.mapbox.clouds .wx{filter:none;image-rendering:auto}
 </style>
 </head>
 <body>
@@ -438,6 +439,7 @@ function initMap(){
 function refreshLayer(){
   if(!map)return;
   stopRadar();windStop();if(state.layer==='radar')stopPlay();Object.values(radar.layers).forEach(l=>map.removeLayer(l));radar.layers={};grid.clearLayers();wxImg=null;labelGrp=null;
+  $('.mapbox')?.classList.toggle('clouds',state.layer==='cloud');
   if(state.layer==='radar')startRadar();else loadGrid();
 }
 /* Champ météo continu : grille Open-Meteo interpolée et peinte comme une image */
@@ -478,6 +480,12 @@ function limitMsg(){
   const hv=$('#hv');if(hv){hv.style.display='';hv.textContent='Limite gratuite atteinte : nouvel essai dans 1 min'}
   clearTimeout(retryT);retryT=setTimeout(()=>{if(state.layer!=='radar')loadGrid()},61e3);
 }
+// bruit fractal (value noise) pour la texture des nuages
+const hash=(x,y)=>{const h=Math.sin(x*127.1+y*311.7)*43758.5453;return h-Math.floor(h)};
+const sstep=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
+function vnoise(x,y){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
+  const a=hash(xi,yi),b=hash(xi+1,yi),c=hash(xi,yi+1),d=hash(xi+1,yi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+function fbm(x,y){let s=0,amp=.5,f=1;for(let o=0;o<5;o++){s+=amp*vnoise(x*f+o*17.3,y*f-o*9.1);f*=2.03;amp*=.5}return s/.97}
 function sample(k,fx,fy){ // interpolation bicubique Catmull-Rom : champ lisse, sans effet de grille
   const g=gridData,C=g.cols,R=g.rows,c=Math.floor(fx),r=Math.floor(fy),tx=fx-c,ty=fy-r;
   const v=(rr,cc)=>g.cur[Math.max(0,Math.min(R-1,rr))*C+Math.max(0,Math.min(C-1,cc))][k]??0;
@@ -491,12 +499,19 @@ function sampleLL(k,lat,lng){const g=gridData,fx=(lng-g.lo0)/g.step,fy=(g.la1-la
 let labelGrp;
 function paintGrid(){
   const lay=LAYERS[state.layer],g=gridData;if(!g||!g.cur||!lay||!lay.k||!map)return;
-  const W=Math.min(600,g.cols*30),H=Math.round(W*(g.rows/g.cols)),cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  const isCl=lay.k==='cloud_cover',W=isCl?Math.min(900,g.cols*60):Math.min(600,g.cols*30),H=Math.round(W*(g.rows/g.cols)),cv=document.createElement('canvas');cv.width=W;cv.height=H;
   const ctx=cv.getContext('2d'),img=ctx.createImageData(W,H),dark=isDark(),TS=tStops();
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){
     const v=sample(lay.k,x/(W-1)*(g.cols-1),y/(H-1)*(g.rows-1));
     let col,al;
-    if(lay.k==='cloud_cover'){const t=Math.max(0,Math.min(1,v/100));col=dark?lerp([120,135,155],[250,251,253],t):lerp([120,130,145],[45,55,70],t);al=v<5?0:70+t*175}
+    if(isCl){ // rendu « satellite » : texture fractale ancrée sur la carte, modulée par la couverture nuageuse
+      const fx=x/(W-1)*(g.cols-1),fy=y/(H-1)*(g.rows-1),lon=g.lo0+fx*g.step,lat=g.la1-fy*g.step;
+      const n=fbm(lon/g.step*2.2,lat/g.step*2.2),d=v/100,val=d*1.12+(n-.5)*1.05;
+      const a=sstep(.32,.82,val),br=sstep(.45,1.05,val);
+      col=dark?lerp([150,158,170],[255,255,255],br):lerp([150,160,175],[70,82,100],br);al=a*(dark?235:200);
+      const pr=sample('precipitation',fx,fy);
+      const rp=sstep(.05,.7,pr)*(.55+.45*n);if(rp>0){const t=sstep(.5,4,pr),rc=lerp([110,185,255],[35,85,225],t);col=lerp(col,rc,rp*.85);al=Math.max(al,rp*(150+t*80))}
+    }
     else if(lay.k==='precipitation'){if(v<.05){al=0;col=[0,0,0]}else{col=ramp(lay.stops,v);al=Math.min(215,120+v*60)}}
     else if(lay.k==='temperature_2m'){col=ramp(TS,v);al=185}
     else{col=ramp(lay.stops,v);al=150}
@@ -570,8 +585,8 @@ function setBar(lay,extra=''){
   const bar=$('#mbar');if(!bar)return;
   if(!lay.stops){bar.innerHTML=extra;return}
   const s=lay.k==='temperature_2m'?tStops():lay.stops,mn=Math.round(s[0][0]),mx=Math.round(s.at(-1)[0]);
-  const grad=lay.k==='cloud_cover'?(isDark()?'rgba(120,135,155,.3),rgba(250,251,253,.95)':'rgba(120,130,145,.3),rgba(45,55,70,.95)'):s.map(([v,c])=>rgb(c)).join(',');
-  bar.innerHTML=`<div class="scale"><span>${mn}${lay.u}</span><i style="background:linear-gradient(90deg,${grad})"></i><span>${mx}${lay.u}</span></div><div id="hv" style="display:none"></div>`;
+  const grad=lay.k==='cloud_cover'?(isDark()?'rgba(150,158,170,.2),rgba(255,255,255,.95)':'rgba(150,160,175,.2),rgba(70,82,100,.9)'):s.map(([v,c])=>rgb(c)).join(',');
+  bar.innerHTML=`${lay.k==='cloud_cover'?'<div class="scale"><span>Pluie</span><i style="width:50px;background:linear-gradient(90deg,#5aaaff,#285ae6)"></i></div>':''}<div class="scale"><span>${mn}${lay.u}</span><i style="background:linear-gradient(90deg,${grad})"></i><span>${mx}${lay.u}</span></div><div id="hv" style="display:none"></div>`;
   bar.insertAdjacentHTML('afterbegin',`<div class="play"><button id="gp" aria-label="Lecture">${playT?'❚❚':'▶'}</button><input type="range" id="gr" min="0" max="0" value="0" aria-label="Heure"><span id="gt"></span></div>`);
   $('#gp').onclick=togglePlay;$('#gr').oninput=e=>{stopPlay();setFrame(+e.target.value)};updatePlayer();
 }
