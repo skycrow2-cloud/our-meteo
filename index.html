@@ -320,9 +320,10 @@ function coordTxt(p){
   const f=n=>Math.round(n).toLocaleString('fr-BE');
   if(state.crs!=='wgs'&&typeof proj4!=='undefined'){
     const [x,y]=proj4('EPSG:4326',state.crs==='lb72'?'EPSG:31370':'EPSG:3812',[p.lon,p.lat]);
-    return `X ${f(x)} m · Y ${f(y)} m`;
+    const out=p.lat<49.3||p.lat>51.6||p.lon<2.3||p.lon>6.6;
+    return `X ${f(x)} m · Y ${f(y)} m${out?' (hors Belgique)':''}`;
   }
-  return `${p.lat.toFixed(5)}° N, ${p.lon.toFixed(5)}° E`;
+  return `${Math.abs(p.lat).toFixed(5)}° ${p.lat<0?'S':'N'}, ${Math.abs(p.lon).toFixed(5)}° ${p.lon<0?'O':'E'}`;
 }
 function dayTip(i){
   const d=state.fc.daily,w=wmo(d.weather_code[i]);
@@ -480,7 +481,7 @@ function setBase(){
 }
 function initMap(){
   if(typeof L==='undefined'){$('#map').innerHTML='<div class="msg">Carte indisponible (bibliothèque non chargée).</div>';return}
-  if(map){windStop();map.remove();map=null}pcv=null;
+  if(map){windStop();map.remove();map=null}pcv=null;pctx=null;
   const {lat,lon}=state.place;
   const vw=state.view&&state.view.p===state.place?state.view:null;
   map=L.map('map',{zoomControl:true,attributionControl:true}).setView(vw?vw.c:[lat,lon],vw?vw.z:7);
@@ -592,7 +593,7 @@ function paintGrid(){
 }
 /* Vent animé : particules qui suivent le champ de vent (style carte des courants) */
 let windKey='',pcv=null,pctx,parts=[],raf=null,latY=[],lonA=0,lonB=0,PW=0,PH=0,dpr=1;
-function windStop(){cancelAnimationFrame(raf);raf=null;windKey='';if(pctx)pctx.clearRect(0,0,pcv.width,pcv.height)}
+function windStop(){cancelAnimationFrame(raf);raf=null;windKey='';if(pctx&&pcv)pctx.clearRect(0,0,pcv.width,pcv.height)}
 function windSync(){
   if(state.layer!=='wind'||!gridData||!map){windStop();return}
   const vk=map.getCenter().toString()+map.getZoom()+map.getSize().toString();
