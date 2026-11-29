@@ -641,7 +641,7 @@ function alertsHtml(al){
   return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${a.space?SPC:ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
 }
 function setPinAlert(){const al=computeAlerts(),p=document.querySelector('.pin');if(p){p.classList.toggle('alert',al.length>0);p.style.setProperty('--c',al.length?ALV[al[0].lvl]:'')}}
-const APP_VERSION='1.5.2';
+const APP_VERSION='1.5.3';
 document.querySelectorAll('#ver,.appver').forEach(e=>e.textContent='Our Météo v'+APP_VERSION);
 const WINDY_KEY='';
 const wkey=()=>store.get('wkey')||WINDY_KEY;
@@ -683,9 +683,15 @@ function aqHtml(aq){
 }
 function pollenHtml(aq){
   if(!aq||!aq.current)return '<p class="mut">Données indisponibles.</p>';
-  const a=aq.current,P=[['Graminées','grass_pollen'],['Bouleau','birch_pollen'],['Aulne','alder_pollen'],['Armoise','mugwort_pollen'],['Ambroisie','ragweed_pollen'],['Olivier','olive_pollen']];
+  // Saisons approximatives en Europe de l'Ouest (mois 1-12)
+  const a=aq.current,P=[['Aulne','alder_pollen',1,3],['Bouleau','birch_pollen',3,5],['Olivier','olive_pollen',4,6],['Graminées','grass_pollen',5,8],['Armoise','mugwort_pollen',7,9],['Ambroisie','ragweed_pollen',8,10]];
   if(P.every(([,k])=>a[k]==null))return '<p class="mut">Pollens disponibles uniquement en Europe, en saison.</p>';
-  return P.map(([n,k])=>meter(n,a[k],100,'gr/m³','var(--acc2)')).join('')+'<p class="mut" style="margin:6px 0 0">Hors saison, les valeurs sont proches de zéro.</p>'+aqInfo(['gr/m³']);
+  const m=new Date().getMonth()+1,MO=i=>new Date(2026,i-1,1).toLocaleDateString(LOC,{month:'short'});
+  const on=P.filter(([,k,d,f])=>(m>=d&&m<=f)||(a[k]??0)>=5).sort((x,y)=>(a[y[1]]??0)-(a[x[1]]??0)),off=P.filter(x=>!on.includes(x));
+  const row=([n,k,d,f])=>meter(n,a[k],100,'gr/m³','var(--acc2)').replace('<div class="meter">',`<div class="meter" title="${Lg('Saison','Season')} : ${MO(d)} – ${MO(f)}">`);
+  return (on.length?on.map(row).join(''):`<p class="mut" style="margin:0">${Lg('Aucun pollen en saison en ce moment.','No pollen in season right now.')}</p>`)
+    +(off.length?`<details class="aqi"><summary>${Lg('Hors saison','Out of season')} (${off.length})</summary>${off.map(row).join('')}</details>`:'')
+    +aqInfo(['gr/m³']);
 }
 
 /* ---------- Graphique 48 h ---------- */

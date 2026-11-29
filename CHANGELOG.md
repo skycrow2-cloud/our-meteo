@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.5.3 — 29 novembre 2026
+- Pollens : ceux de saison en premier (triés), les autres dans un volet « Hors saison ».
+
 ## 1.5.2 — 29 novembre 2026
 - Qualité de l'air et pollens : explication de chaque indice (volet « Que signifient ces valeurs ? », info-bulles, aide).
 
