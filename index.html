@@ -91,12 +91,12 @@ h2{font-size:18px;margin:14px 0 6px;color:var(--acc)}
 .rngw{display:grid;grid-template-columns:2.8em minmax(0,1fr) 2.8em;gap:8px;align-items:center;font-variant-numeric:tabular-nums}
 .rngw span:last-child{text-align:right;font-weight:600}.rngw span:first-child{color:var(--mut)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 12px}
-.aqi{display:flex;align-items:center;gap:14px;margin-bottom:6px}.gauge{width:140px;height:84px;flex:none}.uv .gauge{width:118px;height:71px}
+.aqi{display:flex;align-items:center;gap:14px;margin-bottom:6px}.gauge{width:140px;height:84px;flex:none}.uv .gauge{width:118px;height:71px}.sunbar .uv{grid-row:2;border:0;padding:10px 0 0;border-top:1px solid var(--border);justify-content:center}.sunbar .uv:not(.aqs):not(.moonit){grid-column:1}.sunbar .aqs{grid-column:2}.sunbar .moonit{grid-column:3}.moonit .moon{flex:none}.moonit b{font-size:16px}.mnext{font-size:12px}
 .particles{position:absolute;left:0;top:0;pointer-events:none}
 .meter{display:grid;grid-template-columns:8em minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:14px;padding:3px 0}
 .meter .bar{height:8px;background:var(--field);border-radius:4px;overflow:hidden}.meter .bar i{display:block;height:100%;border-radius:4px}
 .meter span:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.sunbar{margin-top:10px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;gap:14px;align-items:center}
+.sunbar{margin-top:10px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
 .sitem{display:flex;align-items:center;gap:8px}.sitem b{display:block;font-size:20px;color:var(--acc);line-height:1.1}.sitem .mut{display:block}
 .sico{width:40px;height:40px}.arc{width:100%;max-width:320px;height:70px;justify-self:center}.uv{padding-left:14px;border-left:1px solid var(--border)}
 @media(max-width:600px){.sunbar{grid-template-columns:1fr 1fr}.arc{grid-column:1/-1;grid-row:1}.uv{border:0;padding:0}}
@@ -126,10 +126,11 @@ details.card[open]>summary{margin-bottom:6px}
 .cams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}.cam{display:block;padding:0;min-height:0;text-align:left;border-radius:10px;overflow:hidden;border:1px solid var(--border);background:var(--field);color:var(--text)}.cam img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--chart)}.cam div{padding:6px 9px 8px;font-size:13px}.cam b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cam span{color:var(--mut);font-size:12px}.camsrc{margin:8px 0 0;font-size:12px}
 #cdlg{width:min(900px,96vw);padding:0;border:1px solid var(--glass-border);border-radius:12px;background:var(--glass-strong);color:var(--text);box-shadow:var(--shadow)}#cdlg::backdrop{background:rgba(0,0,0,.6)}#cdlg .ch{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px 8px 14px}#cdlg .ch b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cdlg iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}#cdlg .cf{padding:6px 14px 10px;font-size:12px}
 .setpop a{color:var(--acc2)}.setpop .seg{display:flex;width:max-content}.langs button{min-height:32px;padding:0 14px;font-weight:700}#help{display:flex;align-items:center;gap:8px;width:100%;margin-top:10px;min-height:34px;font-size:14px;justify-content:center}#help b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1px solid var(--glass-border);color:var(--acc);font-size:11px}
+.setpop label.chk{display:flex;gap:8px;align-items:flex-start;max-width:240px;color:var(--text);font-size:13px;cursor:pointer}.setpop label.chk input{width:auto;margin:2px 0 0;accent-color:var(--acc)}
 .setpop label{display:block;margin-top:8px;font-size:12px;color:var(--mut)}.setpop input{margin-top:4px;font-size:13px;padding:6px 8px;width:230px}
 .themes svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.themes button{min-height:40px;padding:0 10px}
 /* Tablette */
-@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sunbar{grid-template-columns:auto minmax(0,1fr) auto}.sunbar .uv{grid-row:2;border:0;padding:8px 0 0;border-top:1px solid var(--border);justify-content:center}.sunbar .uv:not(.aqs){grid-column:1/3}.sunbar .aqs{grid-column:3}}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 /* GSM */
 @media(max-width:600px){
   .wrap{padding:8px 8px 20px}
@@ -144,7 +145,7 @@ details.card[open]>summary{margin-bottom:6px}
   .mbar{left:6px;right:6px;bottom:22px;gap:6px}.mbar>*{padding:2px 8px}.play{flex:1 1 100%}.play input[type=range]{flex:1;width:auto}
   .tabs button{min-height:38px;padding:0 10px;font-size:14px}
   .fig{height:220px}
-  .sunbar{grid-template-columns:1fr 1fr;gap:8px}.arc{grid-column:1/-1;grid-row:1;height:60px}.sunbar .uv,.sunbar .uv:not(.aqs),.sunbar .aqs{grid-row:auto;grid-column:auto;flex-direction:column;gap:0;text-align:center}.sunbar .uv .gauge{width:104px;height:62px}
+  .sunbar{grid-template-columns:1fr 1fr;gap:8px}.arc{grid-column:1/-1;grid-row:1;height:60px}.sunbar .uv,.sunbar .uv:not(.aqs):not(.moonit),.sunbar .aqs{grid-row:auto;grid-column:auto;flex-direction:column;gap:0;text-align:center}.sunbar .uv .gauge{width:104px;height:62px}.sunbar .moonit{grid-column:1/-1;flex-direction:row;gap:10px;justify-content:center;text-align:left}
   .aqi .gauge{width:118px;height:71px}
   .meter{grid-template-columns:6.5em minmax(0,1fr) 4.8em;font-size:13px}
   #tt{min-width:0;max-width:calc(100vw - 16px)}
@@ -171,7 +172,7 @@ details.card[open]>summary{margin-bottom:6px}
     <h4>Choisir un lieu</h4>
     <ul><li>Tape une ville dans la recherche et choisis une suggestion.</li><li>◎ utilise ta position actuelle (autorise la localisation).</li><li>Un clic sur la carte affiche la météo de ce point.</li><li>Le dernier lieu est retenu pour la prochaine ouverture.</li></ul>
     <h4>Lire la météo</h4>
-    <ul><li>En haut : température, ressenti, max/min et mesures du moment (vent, humidité, pression, UV…).</li><li>Les pastilles à côté de l'icône signalent les alertes (vent, orages, fortes pluies, verglas, gel, froid, chaleur, brouillard, UV, pollution). Touche-les pour le détail. Elles sont calculées d'après les prévisions, ce ne sont pas des alertes officielles.</li><li>Touche ou survole un jour pour voir son détail.</li><li>« Prochaines 48 heures » et « Prévisions sur 14 jours » se déplient d'un toucher.</li><li>Touche les coordonnées pour passer de WGS84 à Lambert 72 puis Lambert 2008.</li></ul>
+    <ul><li>En haut : température, ressenti, max/min et mesures du moment (vent, humidité, pression, UV…).</li><li>Les pastilles à côté de l'icône signalent les alertes (vent, orages, fortes pluies, verglas, gel, froid, chaleur, brouillard, UV, pollution). Touche-les pour le détail. Elles sont calculées d'après les prévisions, ce ne sont pas des alertes officielles.</li><li>Touche ou survole un jour pour voir son détail.</li><li>« Prochaines 48 heures » et « Prévisions sur 14 jours » se déplient d'un toucher.</li><li>Touche les coordonnées pour passer de WGS84 à Lambert 72 puis Lambert 2008.</li><li>La phase de la Lune, son éclairement et la prochaine pleine ou nouvelle lune sont à côté de la qualité de l'air ; la phase de chaque jour est dans son détail.</li><li>En option dans ⚙ : alertes d'évènements spatiaux (pastilles violettes) pour les aurores possibles (indice Kp de la NOAA), les pics d'étoiles filantes et les éclipses.</li></ul>
     <h4>Carte</h4>
     <ul><li>Onglets : température, vent, pluie, nuages, radar pluie ou Windy (carte animée de Windy.com, avec choix de la couche en haut à droite).</li><li>▶ fait défiler les prévisions heure par heure sur 48 h ; le curseur choisit l'heure.</li></ul>
     <h4>Webcams</h4>
@@ -201,6 +202,7 @@ details.card[open]>summary{margin-bottom:6px}
     </span>
     <label for="wkey">Clé Webcams Windy (gratuite, <a href="https://api.windy.com/keys" target="_blank" rel="noopener">api.windy.com</a>)</label>
     <input id="wkey" placeholder="Colle ta clé ici" autocomplete="off" spellcheck="false">
+    <label class="chk"><input type="checkbox" id="spacechk"> Alertes d'évènements spatiaux (aurores, étoiles filantes, éclipses)</label>
     <button id="help" aria-haspopup="dialog"><b>?</b><span>Aide</span></button>
     </div>
     </div>
@@ -284,6 +286,10 @@ const EN={
 '⚙ ouvre le choix du thème (clair, intermédiaire ou sombre), de la langue (FR / EN), la clé webcams et cette aide.':'⚙ opens the theme (light, medium or dark), language (FR / EN), webcam key and this help.',
 'Widget : appui long sur l\'écran d\'accueil → Widgets → Our Météo. Il suit le dernier lieu ouvert dans l\'app et se met à jour toutes les 30 min.':'Widget: long-press the home screen → Widgets → Our Météo. It follows the last place opened in the app and refreshes every 30 min.',
 'Razr : Réglages → Écran externe → autoriser Our Météo pour l\'ouvrir sans déplier.':'Razr: Settings → External display → allow Our Météo to open it without unfolding.',
+"La phase de la Lune, son éclairement et la prochaine pleine ou nouvelle lune sont à côté de la qualité de l'air ; la phase de chaque jour est dans son détail.":"The Moon phase, illumination and next full or new moon are next to air quality; each day's phase is in its details.",
+"En option dans ⚙ : alertes d'évènements spatiaux (pastilles violettes) pour les aurores possibles (indice Kp de la NOAA), les pics d'étoiles filantes et les éclipses.":'Optional in ⚙: space event alerts (purple badges) for possible aurora (NOAA Kp index), meteor shower peaks and eclipses.',
+"Alertes d'évènements spatiaux (aurores, étoiles filantes, éclipses)":'Space event alerts (aurora, meteor showers, eclipses)',
+'Nouvelle lune':'New moon','Premier croissant':'Waxing crescent','Premier quartier':'First quarter','Gibbeuse croissante':'Waxing gibbous','Pleine lune':'Full moon','Gibbeuse décroissante':'Waning gibbous','Dernier quartier':'Last quarter','Dernier croissant':'Waning crescent',
 'Données gratuites : Open-Meteo, RainViewer, Nominatim.':'Free data: Open-Meteo, RainViewer, Nominatim.','Android':'Android'
 };
 const ALNEN={Jaune:'Yellow',Orange:'Orange',Rouge:'Red'};
@@ -454,7 +460,7 @@ function render(){
 </div>
   </div>
   <details class="card fold" id="dcams"><summary>Webcams à proximité</summary><div id="cams"><div class="mut">Recherche des webcams…</div></div></details>`;
-  bindDayTips();bindAlerts();loadCams();
+  bindDayTips();bindAlerts();loadCams();loadSpace();
   $('#ctxt').onclick=()=>{const o=['wgs','lb72','lb08'];state.crs=o[(o.indexOf(state.crs)+1)%3];store.set('crs',state.crs);$('#ctxt').textContent=coordTxt(state.place)};
   document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{state.tab=b.dataset.t;store.set('tab',state.tab);document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-selected',x===b));draw()});
   document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{state.layer=b.dataset.l;store.set('layer',state.layer);document.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-selected',x===b));refreshLayer()});
@@ -497,7 +503,7 @@ function dayTip(i){
   <div class="tt-g">${row('Max / min',`${Math.round(d.temperature_2m_max[i])}° / ${Math.round(d.temperature_2m_min[i])}°`)}
   ${row('Pluie',`${(d.precipitation_sum[i]??0).toFixed(1)} mm`)}${row('Risque de pluie',`${d.precipitation_probability_max[i]??0} %`)}
   ${row('Vent max',`${Math.round(d.wind_speed_10m_max[i]??0)} km/h`)}${row('UV max',`${(d.uv_index_max[i]??0).toFixed(1)} · ${uvTxt(d.uv_index_max[i]??0)}`)}
-  ${row('Soleil',`${fmtH(d.sunrise[i])} → ${fmtH(d.sunset[i])}`)}</div>`;
+  ${row('Soleil',`${fmtH(d.sunrise[i])} → ${fmtH(d.sunset[i])}`)}${(()=>{const a=moonAge(Date.parse(d.time[i]+'T22:00'));return row(Lg('Lune','Moon'),`${moonName(a)} · ${Math.round(moonIll(a)*100)} %`)})()}</div>`;
 }
 function bindDayTips(){
   let tt=$('#tt');if(!tt){tt=document.createElement('div');tt.id='tt';tt.setAttribute('role','tooltip');document.body.appendChild(tt)}
@@ -525,6 +531,7 @@ function sunHtml(d){
     <div class="sitem">${sunIco(false)}<div><span class="mut">Coucher</span><b>${fmtH(d.sunset[0])}</b></div></div>
     <div class="sitem uv">${gauge(state.fc.current.uv_index??0,12,UVSEG,(state.fc.current.uv_index??0).toFixed(1),'UV · max '+(d.uv_index_max[0]??0).toFixed(1))}<div><span class="mut">Indice UV</span><b>${uvTxt(state.fc.current.uv_index??0)}</b></div></div>
     ${aqItem(state.aq)}
+    ${moonItem()}
   </div>`;
 }
 function dayLen(a,b){const m=(new Date(b)-new Date(a))/60000;return Math.floor(m/60)+' h '+String(Math.round(m%60)).padStart(2,'0')}
@@ -562,15 +569,72 @@ function computeAlerts(){
   if(tx>=30)add(tx>=35?2:1,'Chaleur',`Maximum ${Math.round(tx)}°`);
   const uv=d.uv_index_max[0]??0;if(uv>=8)add(uv>=11?2:1,'UV élevés',`Indice UV ${uv.toFixed(0)} : protection indispensable`);
   const aqi=state.aq?.current?.european_aqi;if(aqi>80)add(aqi>100?2:1,'Pollution',`Indice qualité de l'air ${aqi}`);
-  return out.sort((a,b)=>b.lvl-a.lvl);
+  return out.sort((a,b)=>b.lvl-a.lvl).concat(spaceOn()?state.space||[]:[]);
 }
 const ALV=['','#f2c94c','#ff8a00','#e5484d'],ALN=['','Jaune','Orange','Rouge'];
+/* ---------- Lune (calcul local, sans service externe) ---------- */
+const SYN=29.530588853,Lg=(fr,en)=>LANG==='en'?en:fr;
+const moonAge=t=>{const jd=t/864e5+2440587.5;return((jd-2451550.1)%SYN+SYN)%SYN};
+const moonIll=a=>(1-Math.cos(2*Math.PI*a/SYN))/2;
+const MPH=['Nouvelle lune','Premier croissant','Premier quartier','Gibbeuse croissante','Pleine lune','Gibbeuse décroissante','Dernier quartier','Dernier croissant'];
+const moonName=a=>tr(MPH[Math.floor(a/SYN*8+.5)%8]);
+function moonSvg(a,size=44){
+  const r=18,c=24,k=Math.cos(2*Math.PI*a/SYN),wax=a<SYN/2,rx=(r*Math.abs(k)).toFixed(2);
+  const outer=wax?1:0,term=k>0?(wax?0:1):(wax?1:0);
+  const lit=`M${c} ${c-r}A${r} ${r} 0 0 ${outer} ${c} ${c+r}A${rx} ${r} 0 0 ${term} ${c} ${c-r}z`;
+  return `<svg viewBox="0 0 48 48" width="${size}" height="${size}" class="moon" aria-hidden="true"><circle cx="${c}" cy="${c}" r="${r}" fill="${css('--grid')}" stroke="${css('--mut')}" stroke-width="1" opacity=".9"/><path d="${lit}" fill="#f3e7c6"/><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="#f3e7c6" stroke-opacity=".35" stroke-width="1"/></svg>`;
+}
+const fmtD=d=>d.toLocaleDateString(LOC,{weekday:'short',day:'numeric',month:'short'});
+function moonItem(){
+  const now=Date.now(),a=moonAge(now),full=(SYN/2-a+SYN)%SYN,nw=(SYN-a)%SYN;
+  const next=full<nw?[Lg('Pleine lune','Full moon'),full]:[Lg('Nouvelle lune','New moon'),nw];
+  return `<div class="sitem uv moonit" title="${Lg('Âge de la lune','Moon age')} : ${a.toFixed(1)} ${Lg('j','d')}">${moonSvg(a)}<div><span class="mut">${Lg('Lune','Moon')} · ${Math.round(moonIll(a)*100)} %</span><b>${moonName(a)}</b><span class="mut mnext">${next[0]} ${fmtD(new Date(now+next[1]*864e5))}</span></div></div>`;
+}
+/* ---------- Évènements spatiaux (option) ---------- */
+const SHOWERS=[['Quadrantides','Quadrantids',0,3,110],['Lyrides','Lyrids',3,22,18],['Êta Aquarides','Eta Aquariids',4,6,50],['Perséides','Perseids',7,12,100],['Orionides','Orionids',9,21,20],['Léonides','Leonids',10,17,15],['Géminides','Geminids',11,14,150],['Ursides','Ursids',11,22,10]];
+const ECLIPSES=[
+  ['2026-08-12','sun',Lg('Éclipse totale de Soleil (totale en Espagne et en Islande, très forte éclipse partielle en Belgique et en France)','Total solar eclipse (total in Spain and Iceland, deep partial eclipse in Belgium and France)')],
+  ['2026-08-28','moon',Lg('Éclipse partielle de Lune, visible en Europe','Partial lunar eclipse, visible from Europe')],
+  ['2027-08-02','sun',Lg('Éclipse totale de Soleil (totale dans le sud de l\'Espagne et en Afrique du Nord, partielle dans le reste de l\'Europe)','Total solar eclipse (total in southern Spain and North Africa, partial across the rest of Europe)')],
+  ['2028-12-31','moon',Lg('Éclipse totale de Lune, visible en Europe','Total lunar eclipse, visible from Europe')]
+];
+const SPC='#9b6cff';let spaceCache=null;
+const spaceOn=()=>!!store.get('space');
+async function loadSpace(){
+  state.space=[];if(!spaceOn()||!state.place)return;
+  const out=[],add=(t,txt)=>out.push({lvl:1,space:true,t,txt});
+  const now=new Date(),day=864e5,lat=state.place.lat;
+  // Étoiles filantes : du jour avant le pic au lendemain
+  for(const [fr,en,m,dd,zhr] of SHOWERS)for(const y of [now.getFullYear()-1,now.getFullYear(),now.getFullYear()+1]){
+    const pk=new Date(y,m,dd,22),dlt=(pk-now)/day;
+    if(dlt>-1.2&&dlt<2.5)add(Lg('Étoiles filantes','Meteor shower')+' · '+Lg(fr,en),Lg(`Pic des ${fr} la nuit du ${fmtD(pk)} : jusqu'à ${zhr} météores/h par ciel parfait. Lune éclairée à ${Math.round(moonIll(moonAge(+pk))*100)} %.`,`${en} peak on the night of ${fmtD(pk)}: up to ${zhr} meteors/h under perfect skies. Moon ${Math.round(moonIll(moonAge(+pk))*100)} % lit.`));
+  }
+  // Éclipses : jusqu'à 3 jours avant
+  for(const [d,k,txt] of ECLIPSES){const t=new Date(d+'T12:00'),dlt=(t-now)/day;if(dlt>-1&&dlt<3.5)add(k==='sun'?Lg('Éclipse de Soleil','Solar eclipse'):Lg('Éclipse de Lune','Lunar eclipse'),fmtD(t)+' : '+txt+(k==='sun'?Lg(' Ne jamais regarder le Soleil sans lunettes d\'éclipse certifiées.',' Never look at the Sun without certified eclipse glasses.'):''))}
+  // Activité géomagnétique (NOAA SWPC) : indice Kp prévu
+  try{
+    if(!spaceCache||Date.now()-spaceCache.t>3600e3){
+      const j=await fetch('https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json').then(r=>r.json());
+      const rows=Array.isArray(j[0])?j.slice(1).map(r=>Object.fromEntries(j[0].map((h,i)=>[h,r[i]]))):j;
+      spaceCache={t:Date.now(),rows};
+    }
+    const lim=Date.now()+36*3600e3,fut=spaceCache.rows.map(r=>({t:Date.parse(String(r.time_tag).replace(' ','T')+(String(r.time_tag).endsWith('Z')?'':'Z')),kp:+r.kp})).filter(r=>r.t>=Date.now()-3*3600e3&&r.t<=lim&&isFinite(r.kp));
+    if(fut.length){
+      const mx=fut.reduce((a,b)=>b.kp>a.kp?b:a),kp=Math.round(mx.kp*10)/10,G=kp>=9?'G5':kp>=8?'G4':kp>=7?'G3':kp>=6?'G2':'G1';
+      const need=Math.max(3,Math.min(9,Math.round((67-Math.abs(lat))/2.3))),when=new Date(mx.t).toLocaleString(LOC,{weekday:'short',hour:'2-digit',minute:'2-digit'});
+      if(kp>=need)add(Lg('Aurores possibles','Aurora possible'),Lg(`Kp prévu ${kp} (${G}) vers ${when} : aurores possibles à ta latitude. Regarde vers le nord, loin des lumières.`,`Forecast Kp ${kp} (${G}) around ${when}: aurora possible at your latitude. Look north, away from lights.`));
+      else if(kp>=5)add(Lg('Tempête géomagnétique','Geomagnetic storm'),Lg(`Kp prévu ${kp} (${G}) vers ${when}. Aurores visibles plus au nord : il faudrait Kp ${need} ici.`,`Forecast Kp ${kp} (${G}) around ${when}. Aurora visible further north: Kp ${need} would be needed here.`));
+    }
+  }catch(e){}
+  state.space=out;
+  const el=$('.alerts');if(el&&state.fc){el.outerHTML=alertsHtml(computeAlerts());bindAlerts();setPinAlert()}
+}
 function alertsHtml(al){
   if(!al.length)return `<div class="alerts none"><span class="adot" style="background:#6ebe78"></span>Aucune alerte</div>`;
-  return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
+  return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${a.space?SPC:ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
 }
 function setPinAlert(){const al=computeAlerts(),p=document.querySelector('.pin');if(p){p.classList.toggle('alert',al.length>0);p.style.setProperty('--c',al.length?ALV[al[0].lvl]:'')}}
-const APP_VERSION='1.4.3';
+const APP_VERSION='1.5.0';
 document.querySelectorAll('#ver,.appver').forEach(e=>e.textContent='Our Météo v'+APP_VERSION);
 const WINDY_KEY='';
 const wkey=()=>store.get('wkey')||WINDY_KEY;
@@ -598,7 +662,7 @@ async function loadCams(){
 function bindAlerts(){
   const al=computeAlerts(),tt=$('#tt');
   document.querySelectorAll('[data-al]').forEach(b=>{const a=al[+b.dataset.al];
-    const show=()=>{tt.innerHTML=`<div class="tt-h"><span class="adot big" style="background:${ALV[a.lvl]}"></span><div><strong>${esc(a.t)}</strong><br><span>Vigilance ${ALN[a.lvl].toLowerCase()}</span></div></div><div>${esc(a.txt)}</div><div class="mut" style="margin-top:6px">Calculée d'après les prévisions, pas une alerte officielle.</div>`;tt.style.display='block';const r=b.getBoundingClientRect();tt.style.left=Math.max(8,Math.min(innerWidth-tt.offsetWidth-8,r.left))+'px';tt.style.top=(r.bottom+8)+'px'};
+    const show=()=>{tt.innerHTML=`<div class="tt-h"><span class="adot big" style="background:${a.space?SPC:ALV[a.lvl]}"></span><div><strong>${esc(a.t)}</strong><br><span>${a.space?Lg('Évènement spatial','Space event'):'Vigilance '+ALN[a.lvl].toLowerCase()}</span></div></div><div>${esc(a.txt)}</div><div class="mut" style="margin-top:6px">${a.space?Lg('Sources : NOAA SWPC (indice Kp) et calendriers astronomiques.','Sources: NOAA SWPC (Kp index) and astronomical calendars.'):"Calculée d'après les prévisions, pas une alerte officielle."}</div>`;tt.style.display='block';const r=b.getBoundingClientRect();tt.style.left=Math.max(8,Math.min(innerWidth-tt.offsetWidth-8,r.left))+'px';tt.style.top=(r.bottom+8)+'px'};
     b.onmouseenter=show;b.onfocus=show;b.onclick=show;b.onmouseleave=b.onblur=()=>tt.style.display='none'});
 }
 function aqItem(aq){const v=aq?.current?.european_aqi,lv=aqLv(v);
@@ -889,6 +953,7 @@ function setTheme(t){
 }
 {const g=$('#gear'),pop=$('#setpop'),show=o=>{pop.hidden=!o;g.setAttribute('aria-expanded',o)};g.onclick=e=>{e.stopPropagation();show(pop.hidden)};document.addEventListener('click',e=>{if(!pop.hidden&&!pop.contains(e.target))show(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){show(false);g.focus()}})}
 {const d=$('#cdlg'),close=()=>{d.close()};$('#cclose').onclick=close;d.addEventListener('close',()=>{$('#cframe').src='about:blank'});d.addEventListener('click',e=>{if(e.target===d)close()});
+const sc=$('#spacechk');sc.checked=spaceOn();sc.onchange=()=>{store.set('space',sc.checked);if(state.fc)loadSpace()};
 const k=$('#wkey');k.value=store.get('wkey')||'';k.onchange=()=>{store.set('wkey',k.value.trim());if(state.fc)loadCams()}}
 {const d=$('#hdlg');$('#help').onclick=()=>{$('#setpop').hidden=true;$('#gear').setAttribute('aria-expanded',false);d.showModal()};$('#hclose').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()})}
 document.querySelectorAll('[data-lang-btn]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.langBtn===LANG);b.onclick=()=>{if(b.dataset.langBtn!==LANG){store.set('lang',b.dataset.langBtn);location.reload()}}});
