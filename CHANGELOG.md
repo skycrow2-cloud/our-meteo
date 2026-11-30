@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.6.4 — 30 novembre 2026
+- Carte : frontières des pays plus visibles (pointillés au-dessus des couleurs, Natural Earth).
+
 ## 1.6.3 — 30 novembre 2026
 - Bandeau : affiche « Aucun évènement majeur en cours » au lieu de disparaître quand rien n'est en cours.
 

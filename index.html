@@ -74,6 +74,7 @@ h2{font-size:18px;margin:14px 0 6px;color:var(--acc)}
 .play input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:var(--border)}.play input[type=range]::-moz-range-track{height:3px;border-radius:2px;background:var(--border)}
 .play input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:var(--acc);margin-top:-4.5px;border:0}.play input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--acc);border:0}
 #gt{min-width:7em;font-weight:700;color:var(--acc)}
+.bord{stroke:var(--text);stroke-opacity:.7;stroke-width:1.6px;stroke-dasharray:5 3;fill:none}
 .pin{width:16px;height:16px;border-radius:50%;background:var(--acc);border:3px solid #0e1217;box-shadow:0 0 0 2px var(--acc)}.pin.alert{background:var(--c);box-shadow:0 0 0 2px var(--c);animation:pulse 1.6s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 2px var(--c),0 0 0 2px var(--c)}70%{box-shadow:0 0 0 2px var(--c),0 0 0 14px transparent}100%{box-shadow:0 0 0 2px var(--c),0 0 0 2px transparent}}
 .alerts{display:flex;flex-direction:column;gap:6px;margin-left:18px;align-self:center;align-items:flex-start}.alerts.none{flex-direction:row;align-items:center;gap:8px;color:var(--mut);font-size:14px}
@@ -186,7 +187,7 @@ details.aqi{display:block;margin-top:8px;font-size:13px}details.aqi>summary{disp
     <h4>Qualité de l'air</h4>
     <ul><li>L'indice européen résume la pollution : 0–20 bon, 20–40 correct, 40–60 modéré, 60–80 médiocre, 80–100 très médiocre, au-delà extrêmement médiocre.</li><li>PM2.5 et PM10 : particules fines ; O₃ : ozone ; NO₂ : dioxyde d'azote (trafic) ; SO₂ : dioxyde de soufre (industrie). « Que signifient ces valeurs ? » sous la carte de l'air explique chacun, avec la recommandation de l'OMS.</li></ul>
     <h4>Carte</h4>
-    <ul><li>Onglets : température, vent, pluie, nuages, radar pluie ou Windy (carte animée de Windy.com, avec choix de la couche en haut à droite).</li><li>▶ fait défiler les prévisions heure par heure sur 48 h ; le curseur choisit l'heure.</li></ul>
+    <ul><li>Onglets : température, vent, pluie, nuages, radar pluie ou Windy (carte animée de Windy.com, avec choix de la couche en haut à droite).</li><li>▶ fait défiler les prévisions heure par heure sur 48 h ; le curseur choisit l'heure.</li><li>Les frontières des pays sont tracées en pointillés par-dessus les couleurs.</li></ul>
     <h4>Webcams</h4>
     <ul><li>Les webcams publiques les plus proches (30 km) se trouvent sous la qualité de l'air, dans un volet à déplier : flèche verte s'il y en a, rouge sinon. Touche une image pour la voir en grand avec son historique de la journée.</li><li>Il faut une clé gratuite Windy : crée-la sur api.windy.com/keys puis colle-la dans ⚙.</li></ul>
     <h4>Réglages</h4>
@@ -293,6 +294,7 @@ const EN={
 'Touche les coordonnées pour passer de WGS84 à Lambert 72 puis Lambert 2008.':'Tap the coordinates to switch from WGS84 to Lambert 72 and then Lambert 2008.',
 'Onglets : température, vent, pluie, nuages, radar pluie ou Windy (carte animée de Windy.com, avec choix de la couche en haut à droite).':'Tabs: temperature, wind, rain, clouds, rain radar or Windy (animated Windy.com map, with layer choice at top right).',
 "▶ fait défiler les prévisions heure par heure sur 48 h ; le curseur choisit l'heure.":'▶ plays the hour-by-hour forecast over 48 h; the slider picks the time.',
+"Les frontières des pays sont tracées en pointillés par-dessus les couleurs.":'Country borders are drawn as dashed lines over the colours.',
 'Webcams':'Webcams',
 "Les webcams publiques les plus proches (30 km) se trouvent sous la qualité de l'air, dans un volet à déplier : flèche verte s'il y en a, rouge sinon. Touche une image pour la voir en grand avec son historique de la journée.":'The nearest public webcams (30 km) are below air quality, in a fold-out panel: green arrow if there are any, red if not. Tap an image to see it full size with the day’s history.',
 'Il faut une clé gratuite Windy : crée-la sur api.windy.com/keys puis colle-la dans ⚙.':'A free Windy key is needed: create it at api.windy.com/keys and paste it in ⚙.',
@@ -707,7 +709,7 @@ function alertsHtml(al){
   return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${a.space?SPC:ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
 }
 function setPinAlert(){const al=computeAlerts(),p=document.querySelector('.pin');if(p){p.classList.toggle('alert',al.length>0);p.style.setProperty('--c',al.length?ALV[al[0].lvl]:'')}}
-const APP_VERSION='1.6.3';
+const APP_VERSION='1.6.4';
 document.querySelectorAll('#ver,.appver').forEach(e=>e.textContent='Our Météo v'+APP_VERSION);
 const WINDY_KEY='';
 const wkey=()=>store.get('wkey')||WINDY_KEY;
@@ -812,6 +814,15 @@ function setBase(){
   base=L.tileLayer(u('Base'),{maxNativeZoom:16,maxZoom:18,attribution:'Fond © Esri, HERE, Garmin, © OpenStreetMap'}).addTo(map);
   labels=L.tileLayer(u('Reference'),{maxNativeZoom:16,maxZoom:18,pane:'shadowPane'}).addTo(map);
 }
+let bordJson;
+async function addBorders(){
+  try{
+    if(!bordJson)bordJson=await (await fetch('https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@master/geojson/ne_50m_admin_0_boundary_lines_land.geojson')).json();
+    if(!map)return;
+    if(!map.getPane('bord')){const p=map.createPane('bord');p.style.zIndex=450;p.style.pointerEvents='none'}
+    L.geoJSON(bordJson,{pane:'bord',interactive:false,className:'bord'}).addTo(map);
+  }catch(e){}
+}
 function initMap(){
   if(typeof L==='undefined'){$('#map').innerHTML='<div class="msg">Carte indisponible (bibliothèque non chargée).</div>';showWindy(state.layer==='windy');return}
   if(map){windStop();map.remove();map=null}pcv=null;pctx=null;
@@ -819,6 +830,7 @@ function initMap(){
   const vw=state.view&&state.view.p===state.place?state.view:null;
   map=L.map('map',{zoomControl:true,attributionControl:true}).setView(vw?vw.c:[lat,lon],vw?vw.z:7);
   setBase();
+  addBorders();
   grid=L.layerGroup().addTo(map);
   pin=L.marker([lat,lon],{icon:L.divIcon({className:'',html:'<div class="pin"></div>',iconSize:[16,16],iconAnchor:[8,8]}),zIndexOffset:1000}).addTo(map);
   setPinAlert();
