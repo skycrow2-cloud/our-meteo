@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.6.5 — 30 novembre 2026
+- Soleil : arc redevenu un vrai demi-cercle ; « Coucher » aligné à droite sur mobile (paysage compris).
+
 ## 1.6.4 — 30 novembre 2026
 - Carte : frontières des pays plus visibles (pointillés au-dessus des couleurs, Natural Earth).
 
