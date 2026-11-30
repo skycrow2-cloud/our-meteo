@@ -119,7 +119,7 @@ details.aqi{display:block;margin-top:8px;font-size:13px}details.aqi>summary{disp
 .tkw{flex:1;overflow:hidden;min-width:0;height:100%;display:flex;align-items:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
 .tkt{display:inline-flex;flex:none;align-items:center;white-space:nowrap;animation:tk 60s linear infinite;will-change:transform}.ticker:hover .tkt,.ticker:focus-within .tkt{animation-play-state:paused}
 @keyframes tk{from{transform:translateX(var(--sx,100vw))}to{transform:translateX(-100%)}}
-.tki{display:inline-flex;flex:none;align-items:center;gap:6px;color:var(--text);text-decoration:none}.tki:hover{color:var(--acc)}.tki b{font-weight:700}.tki i{width:8px;height:8px;border-radius:50%;flex:none}.tks{flex:none;color:var(--mut);margin:0 14px}
+.tki{display:inline-flex;flex:none;align-items:center;gap:6px;color:var(--text);text-decoration:none}.tki:hover{color:var(--acc)}.tki b{font-weight:700}.tki i{width:8px;height:8px;border-radius:50%;flex:none}.tks{flex:none;color:var(--mut);margin:0 14px}.tkw0{-webkit-mask-image:none;mask-image:none}.tkq{padding-right:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(prefers-reduced-motion:reduce){.tkt{animation:none}.tkw{overflow-x:auto}}
 .fold{margin-top:10px}
 #tt{position:fixed;z-index:2000;display:none;pointer-events:none;min-width:230px;max-width:300px;background:var(--glass-strong);backdrop-filter:blur(14px) saturate(1.2);border:1px solid var(--glass-border);border-radius:10px;box-shadow:var(--shadow);padding:10px 12px;font-size:14px;color:var(--text)}
@@ -182,7 +182,7 @@ details.aqi{display:block;margin-top:8px;font-size:13px}details.aqi>summary{disp
     <h4>Lire la météo</h4>
     <ul><li>En haut : température, ressenti, max/min et mesures du moment (vent, humidité, pression, UV…).</li><li>Les pastilles à côté de l'icône signalent les alertes (vent, orages, fortes pluies, verglas, gel, froid, chaleur, brouillard, UV, pollution). Touche-les pour le détail. Elles sont calculées d'après les prévisions, ce ne sont pas des alertes officielles.</li><li>Touche ou survole un jour pour voir son détail.</li><li>« Prochaines 48 heures » et « Prévisions sur 14 jours » se déplient d'un toucher.</li><li>Touche les coordonnées pour passer de WGS84 à Lambert 72 puis Lambert 2008.</li><li>La phase de la Lune, son éclairement et la prochaine pleine ou nouvelle lune sont à côté de la qualité de l'air ; la phase de chaque jour est dans son détail.</li><li>En option dans ⚙ : alertes d'évènements spatiaux (pastilles violettes) pour les aurores possibles (indice Kp de la NOAA), les pics d'étoiles filantes et les éclipses.</li></ul>
     <h4>Dans le monde</h4>
-    <ul><li>Le bandeau sous la recherche fait défiler les évènements météo majeurs en cours : cyclones, inondations, sécheresses et feux de forêt en alerte orange ou rouge (source GDACS, système d'alerte de l'ONU et de l'Union européenne). Survole-le pour l'arrêter, touche un évènement pour son rapport. Il se désactive dans ⚙.</li></ul>
+    <ul><li>Le bandeau sous la recherche fait défiler les évènements météo majeurs en cours : cyclones, inondations, sécheresses et feux de forêt en alerte orange ou rouge (source GDACS, système d'alerte de l'ONU et de l'Union européenne). Survole-le pour l'arrêter, touche un évènement pour son rapport. S'il n'y en a aucun, il l'indique. Il se désactive dans ⚙.</li></ul>
     <h4>Qualité de l'air</h4>
     <ul><li>L'indice européen résume la pollution : 0–20 bon, 20–40 correct, 40–60 modéré, 60–80 médiocre, 80–100 très médiocre, au-delà extrêmement médiocre.</li><li>PM2.5 et PM10 : particules fines ; O₃ : ozone ; NO₂ : dioxyde d'azote (trafic) ; SO₂ : dioxyde de soufre (industrie). « Que signifient ces valeurs ? » sous la carte de l'air explique chacun, avec la recommandation de l'OMS.</li></ul>
     <h4>Carte</h4>
@@ -306,8 +306,8 @@ const EN={
 'Nouvelle lune':'New moon','Premier croissant':'Waxing crescent','Premier quartier':'First quarter','Gibbeuse croissante':'Waxing gibbous','Pleine lune':'Full moon','Gibbeuse décroissante':'Waning gibbous','Dernier quartier':'Last quarter','Dernier croissant':'Waning crescent',
 "L'indice européen résume la pollution : 0–20 bon, 20–40 correct, 40–60 modéré, 60–80 médiocre, 80–100 très médiocre, au-delà extrêmement médiocre.":'The European index sums up pollution: 0–20 good, 20–40 fair, 40–60 moderate, 60–80 poor, 80–100 very poor, above that extremely poor.',
 "PM2.5 et PM10 : particules fines ; O₃ : ozone ; NO₂ : dioxyde d'azote (trafic) ; SO₂ : dioxyde de soufre (industrie). « Que signifient ces valeurs ? » sous la carte de l'air explique chacun, avec la recommandation de l'OMS.":'PM2.5 and PM10: fine particles; O₃: ozone; NO₂: nitrogen dioxide (traffic); SO₂: sulphur dioxide (industry). “What do these values mean?” under the air card explains each one, with the WHO guideline.',
-"Le bandeau sous la recherche fait défiler les évènements météo majeurs en cours : cyclones, inondations, sécheresses et feux de forêt en alerte orange ou rouge (source GDACS, système d'alerte de l'ONU et de l'Union européenne). Survole-le pour l'arrêter, touche un évènement pour son rapport. Il se désactive dans ⚙.":'The strip below the search box scrolls current major weather events: cyclones, floods, droughts and wildfires on orange or red alert (source GDACS, the UN and EU alert system). Hover to pause it, tap an event for its report. It can be turned off in ⚙.',
-'Dans le monde':'Worldwide','Bandeau des évènements météo majeurs dans le monde':'Strip of major weather events worldwide',
+"Le bandeau sous la recherche fait défiler les évènements météo majeurs en cours : cyclones, inondations, sécheresses et feux de forêt en alerte orange ou rouge (source GDACS, système d'alerte de l'ONU et de l'Union européenne). Survole-le pour l'arrêter, touche un évènement pour son rapport. S'il n'y en a aucun, il l'indique. Il se désactive dans ⚙.":'The strip below the search box scrolls current major weather events: cyclones, floods, droughts and wildfires on orange or red alert (source GDACS, the UN and EU alert system). Hover to pause it, tap an event for its report. If there are none, it says so. It can be turned off in ⚙.',
+'Dans le monde':'Worldwide','Aucun évènement majeur en cours':'No major event under way','Bandeau des évènements météo majeurs dans le monde':'Strip of major weather events worldwide',
 'Données gratuites : Open-Meteo, RainViewer, Nominatim.':'Free data: Open-Meteo, RainViewer, Nominatim.','Android':'Android'
 };
 const ALNEN={Jaune:'Yellow',Orange:'Orange',Rouge:'Red'};
@@ -654,9 +654,9 @@ const TK_TYPES={TC:['Cyclone tropical','Tropical cyclone'],FL:['Inondations','Fl
 const TK_LV={Red:['#e5484d','rouge','red'],Orange:['#ff8a00','orange','orange'],Green:['#6ebe78','verte','green']};
 const tickerOn=()=>store.get('ticker')!==false;
 let tkTimer,tkUpd;
-function tkSize(){const el=$('#ticker'),t=el&&el.querySelector('.tkt'),w=el&&el.querySelector('.tkw');if(!t||!w)return;
-  t.style.setProperty('--sx',w.clientWidth+'px');t.style.animationDuration=Math.max(15,(w.clientWidth+t.scrollWidth)/60)+'s';
-  el.querySelector('.tkl').title=tkUpd?Lg('Mis à jour à ','Updated at ')+tkUpd.toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'})+Lg(' · actualisé toutes les 30 min',' · refreshed every 30 min'):''}
+function tkSize(){const el=$('#ticker'),t=el&&el.querySelector('.tkt'),w=el&&el.querySelector('.tkw'),l=el&&el.querySelector('.tkl');if(!l)return;
+  if(t&&w){t.style.setProperty('--sx',w.clientWidth+'px');t.style.animationDuration=Math.max(15,(w.clientWidth+t.scrollWidth)/60)+'s'}
+  l.title=tkUpd?Lg('Mis à jour à ','Updated at ')+tkUpd.toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'})+Lg(' · actualisé toutes les 30 min',' · refreshed every 30 min'):''}
 addEventListener('resize',()=>{clearTimeout(tkSize.t);tkSize.t=setTimeout(tkSize,200)});
 const regionName=(iso2,fallback)=>{try{return iso2?new Intl.DisplayNames([LANG],{type:'region'}).of(iso2.toUpperCase()):fallback}catch(e){return fallback}};
 async function tkGdacs(){
@@ -680,11 +680,15 @@ async function tkEonet(){
 async function loadTicker(){
   const el=$('#ticker');if(!el)return;clearTimeout(tkTimer);
   if(!tickerOn()){el.hidden=true;return}
-  let items=[],src='GDACS';
-  try{items=await tkGdacs()}catch(e){}
-  if(!items.length){try{items=await tkEonet();src='NASA EONET'}catch(e){}}
+  let items=[],src='GDACS',ok=false;
+  try{items=await tkGdacs();ok=true}catch(e){}
+  if(!items.length){try{items=await tkEonet();src='NASA EONET';ok=true}catch(e){}}
   tkTimer=setTimeout(loadTicker,30*60e3);
-  if(!items.length){el.hidden=true;return}
+  if(!items.length){
+    // Aucune source joignable : bandeau masqué ; sources OK mais rien en cours : message fixe
+    if(!ok){el.hidden=true;return}
+    el.innerHTML=`<span class="tkl" title="">${Lg('Dans le monde','Worldwide')}</span><div class="tkw tkw0"><span class="tkq">${Lg('Aucun évènement majeur en cours','No major event under way')}</span></div>`;
+    el.hidden=false;tkUpd=new Date();tkSize();return}
   const one=it=>{const lv=TK_LV[it.lv]||TK_LV.Orange,ty=TK_TYPES[it.type]||[it.type||'',it.type||''];
     const txt=[it.name,it.where,it.extra].filter(Boolean).join(' · ');
     return `<a class="tki" href="${esc(it.url)}" target="_blank" rel="noopener" title="${Lg('Alerte','Alert')} ${LANG==='en'?lv[2]:lv[1]} · ${src}"><i style="background:${lv[0]}"></i><b>${Lg(ty[0],ty[1])}</b>${txt?' '+esc(txt):''}</a>`};
@@ -703,7 +707,7 @@ function alertsHtml(al){
   return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${a.space?SPC:ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
 }
 function setPinAlert(){const al=computeAlerts(),p=document.querySelector('.pin');if(p){p.classList.toggle('alert',al.length>0);p.style.setProperty('--c',al.length?ALV[al[0].lvl]:'')}}
-const APP_VERSION='1.6.2';
+const APP_VERSION='1.6.3';
 document.querySelectorAll('#ver,.appver').forEach(e=>e.textContent='Our Météo v'+APP_VERSION);
 const WINDY_KEY='';
 const wkey=()=>store.get('wkey')||WINDY_KEY;
