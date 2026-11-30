@@ -49,7 +49,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 .stat b{display:block;font-size:17px;white-space:nowrap}.stat span{font-size:13px;color:var(--mut)}
 h2{font-size:18px;margin:14px 0 6px;color:var(--acc)}
 .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
-.tabs .lt{display:inline-grid;place-items:center;width:44px;padding:0}.tabs .lt svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.tabs .lw{margin-left:auto;font-weight:700}
+.tabs .lt{display:inline-grid;place-items:center;width:44px;padding:0}.tabs .lt svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.tabs .lw{font-weight:700}.tabs .minfo{margin-left:auto;margin-right:2px;width:26px;min-height:26px;height:26px;align-self:center;padding:0;border-radius:50%;font:italic 700 13px Georgia,serif;color:var(--acc2);border-color:var(--glass-border);background:transparent}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
 .tabs button{flex:none}.tabs button[aria-selected=true]{background:var(--acc-soft);color:var(--acc);border-color:var(--acc)}
 .fig{position:relative;height:240px;margin-top:8px;background:var(--chart);border:1px solid var(--border);border-radius:8px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
@@ -151,7 +151,7 @@ details.aqi{display:block;margin-top:8px;font-size:13px}details.aqi>summary{disp
   .card{padding:8px}h2{font-size:17px;margin:12px 0 5px}
   .mapbox{height:75vh;min-height:420px}
   .mbar{left:6px;right:6px;bottom:22px;gap:6px}.mbar>*{padding:2px 8px}.play{flex:1 1 100%}.play input[type=range]{flex:1;width:auto}
-  .tabs button{min-height:38px;padding:0 10px;font-size:14px}
+  .tabs button{min-height:38px;padding:0 10px;font-size:14px}.tabs{gap:5px}.tabs .lt{width:40px}.tabs .lw{padding:0 9px}
   .fig{height:220px}
   .sunbar{grid-template-columns:1fr 1fr;gap:8px}.arc{grid-column:1/-1;grid-row:1;height:60px}.sunbar .uv,.sunbar .uv:not(.aqs):not(.moonit),.sunbar .aqs{grid-row:auto;grid-column:auto;flex-direction:column;gap:0;text-align:center}.sunbar .uv .gauge{width:104px;height:62px}.sunbar .moonit{grid-column:1/-1;flex-direction:row;gap:10px;justify-content:center;text-align:left}
   .aqi .gauge{width:118px;height:71px}
@@ -459,9 +459,8 @@ function render(){
     <span class="wr"><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1C4 5 2 7.5 2 10.5a4 4 0 0 0 8 0C10 7.5 8 5 6 1z"/></svg>${d.precipitation_probability_max[i]??0} %</span></div>`}).join('')}</div>
   <h2>Carte</h2>
   <div class="card">
-    <div class="tabs" role="tablist">${Object.entries(LAYERS).map(([k,t])=>`<button role="tab" data-l="${k}" aria-selected="${k===state.layer}" title="${t.l}" aria-label="${t.l}" class="${LICO[k]?'lt':'lw'}">${LICO[k]||t.l}</button>`).join('')}</div>
+    <div class="tabs" role="tablist">${Object.entries(LAYERS).map(([k,t])=>`${k==='windy'?`<button class="minfo" id="minfo" aria-label="${Lg('Aide carte','Map help')}">i</button>`:''}<button role="tab" data-l="${k}" aria-selected="${k===state.layer}" title="${t.l}" aria-label="${t.l}" class="${LICO[k]?'lt':'lw'}">${LICO[k]||t.l}</button>`).join('')}</div>
     <div class="mapbox"><div id="map"></div><div class="mbar" id="mbar"></div></div>
-    <p class="mut" style="margin:4px 0 0;font-size:12px;opacity:.85">Cliquez sur la carte pour afficher la météo de ce point. Survolez la carte pour lire la valeur d'un point. ▶ fait défiler les prévisions heure par heure sur 48 h.</p>
   </div>
   <details class="card fold" id="d48"><summary>Prochaines 48 heures</summary>
     <div class="tabs" role="tablist">${Object.entries(TABS).map(([k,t])=>`<button role="tab" data-t="${k}" aria-selected="${k===state.tab}">${t.l}</button>`).join('')}</div>
@@ -478,7 +477,7 @@ function render(){
 </div>
   </div>
   <details class="card fold" id="dcams"><summary>Webcams à proximité</summary><div id="cams"><div class="mut">Recherche des webcams…</div></div></details>`;
-  bindDayTips();bindAlerts();loadCams();loadSpace();
+  bindDayTips();bindAlerts();loadCams();loadSpace();{const b=$('#minfo'),tt=$('#tt');if(b&&tt){const show=()=>{tt.innerHTML=`<div style="white-space:nowrap">${Lg('Clic : météo du point · Survol : valeur · ▶ : 48 h','Click: weather here · Hover: value · ▶: 48 h')}</div>`;tt.style.display='block';const r=b.getBoundingClientRect();tt.style.left=Math.max(8,Math.min(innerWidth-tt.offsetWidth-8,r.right-tt.offsetWidth))+'px';tt.style.top=(r.bottom+8)+'px'};b.onmouseenter=show;b.onfocus=show;b.onclick=show;b.onmouseleave=b.onblur=()=>tt.style.display='none'}}
   $('#ctxt').onclick=()=>{const o=['wgs','lb72','lb08'];state.crs=o[(o.indexOf(state.crs)+1)%3];store.set('crs',state.crs);$('#ctxt').textContent=coordTxt(state.place)};
   document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{state.tab=b.dataset.t;store.set('tab',state.tab);document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-selected',x===b));draw()});
   document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{state.layer=b.dataset.l;store.set('layer',state.layer);document.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-selected',x===b));refreshLayer()});
@@ -704,7 +703,7 @@ function alertsHtml(al){
   return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${a.space?SPC:ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
 }
 function setPinAlert(){const al=computeAlerts(),p=document.querySelector('.pin');if(p){p.classList.toggle('alert',al.length>0);p.style.setProperty('--c',al.length?ALV[al[0].lvl]:'')}}
-const APP_VERSION='1.6.1';
+const APP_VERSION='1.6.2';
 document.querySelectorAll('#ver,.appver').forEach(e=>e.textContent='Our Météo v'+APP_VERSION);
 const WINDY_KEY='';
 const wkey=()=>store.get('wkey')||WINDY_KEY;
