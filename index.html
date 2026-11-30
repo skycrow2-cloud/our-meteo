@@ -114,6 +114,13 @@ details.card>summary::after{content:'';width:10px;height:10px;border-right:2.5px
 details.card[open]>summary::after{transform:rotate(-135deg)}
 details.card[open]>summary{margin-bottom:6px}
 details.aqi{display:block;margin-top:8px;font-size:13px}details.aqi>summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-size:13px;font-weight:600;color:var(--acc2);min-height:24px}details.aqi>summary::-webkit-details-marker{display:none}details.aqi>summary::after{content:'';width:6px;height:6px;border-right:2px solid var(--acc2);border-bottom:2px solid var(--acc2);transform:rotate(45deg);transition:transform .2s;margin-top:-3px}details.aqi[open]>summary::after{transform:rotate(-135deg);margin-top:3px}details.aqi dl{margin:6px 0 0}details.aqi dt{font-weight:700;margin-top:6px}details.aqi dd{margin:2px 0 0;color:var(--mut);line-height:1.4}.meter span[title]{cursor:help;text-decoration:underline dotted var(--mut);text-underline-offset:3px}
+.ticker{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:0 0 0 10px;height:32px;border:1px solid var(--border);border-radius:999px;background:var(--panel);overflow:hidden;font-size:13px}
+.ticker[hidden]{display:none}.tkl{flex:none;font-weight:700;color:var(--acc);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.tkw{flex:1;overflow:hidden;min-width:0;height:100%;display:flex;align-items:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.tkt{display:inline-flex;flex:none;align-items:center;white-space:nowrap;animation:tk 60s linear infinite;will-change:transform}.ticker:hover .tkt,.ticker:focus-within .tkt{animation-play-state:paused}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tki{display:inline-flex;flex:none;align-items:center;gap:6px;color:var(--text);text-decoration:none}.tki:hover{color:var(--acc)}.tki b{font-weight:700}.tki i{width:8px;height:8px;border-radius:50%;flex:none}.tks{flex:none;color:var(--mut);margin:0 14px}
+@media(prefers-reduced-motion:reduce){.tkt{animation:none}.tkw{overflow-x:auto}}
 .fold{margin-top:10px}
 #tt{position:fixed;z-index:2000;display:none;pointer-events:none;min-width:230px;max-width:300px;background:var(--glass-strong);backdrop-filter:blur(14px) saturate(1.2);border:1px solid var(--glass-border);border-radius:10px;box-shadow:var(--shadow);padding:10px 12px;font-size:14px;color:var(--text)}
 .tt-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}.tt-h svg{width:38px;height:38px;flex:none}.tt-h strong{color:var(--acc)}.tt-h span{color:var(--mut)}
@@ -174,6 +181,8 @@ details.aqi{display:block;margin-top:8px;font-size:13px}details.aqi>summary{disp
     <ul><li>Tape une ville dans la recherche et choisis une suggestion.</li><li>◎ utilise ta position actuelle (autorise la localisation).</li><li>Un clic sur la carte affiche la météo de ce point.</li><li>Le dernier lieu est retenu pour la prochaine ouverture.</li></ul>
     <h4>Lire la météo</h4>
     <ul><li>En haut : température, ressenti, max/min et mesures du moment (vent, humidité, pression, UV…).</li><li>Les pastilles à côté de l'icône signalent les alertes (vent, orages, fortes pluies, verglas, gel, froid, chaleur, brouillard, UV, pollution). Touche-les pour le détail. Elles sont calculées d'après les prévisions, ce ne sont pas des alertes officielles.</li><li>Touche ou survole un jour pour voir son détail.</li><li>« Prochaines 48 heures » et « Prévisions sur 14 jours » se déplient d'un toucher.</li><li>Touche les coordonnées pour passer de WGS84 à Lambert 72 puis Lambert 2008.</li><li>La phase de la Lune, son éclairement et la prochaine pleine ou nouvelle lune sont à côté de la qualité de l'air ; la phase de chaque jour est dans son détail.</li><li>En option dans ⚙ : alertes d'évènements spatiaux (pastilles violettes) pour les aurores possibles (indice Kp de la NOAA), les pics d'étoiles filantes et les éclipses.</li></ul>
+    <h4>Dans le monde</h4>
+    <ul><li>Le bandeau sous la recherche fait défiler les évènements météo majeurs en cours : cyclones, inondations, sécheresses et feux de forêt en alerte orange ou rouge (source GDACS, système d'alerte de l'ONU et de l'Union européenne). Survole-le pour l'arrêter, touche un évènement pour son rapport. Il se désactive dans ⚙.</li></ul>
     <h4>Qualité de l'air</h4>
     <ul><li>L'indice européen résume la pollution : 0–20 bon, 20–40 correct, 40–60 modéré, 60–80 médiocre, 80–100 très médiocre, au-delà extrêmement médiocre.</li><li>PM2.5 et PM10 : particules fines ; O₃ : ozone ; NO₂ : dioxyde d'azote (trafic) ; SO₂ : dioxyde de soufre (industrie). « Que signifient ces valeurs ? » sous la carte de l'air explique chacun, avec la recommandation de l'OMS.</li></ul>
     <h4>Carte</h4>
@@ -205,12 +214,14 @@ details.aqi{display:block;margin-top:8px;font-size:13px}details.aqi>summary{disp
     </span>
     <label for="wkey">Clé Webcams Windy (gratuite, <a href="https://api.windy.com/keys" target="_blank" rel="noopener">api.windy.com</a>)</label>
     <input id="wkey" placeholder="Colle ta clé ici" autocomplete="off" spellcheck="false">
+    <label class="chk"><input type="checkbox" id="tickchk"> Bandeau des évènements météo majeurs dans le monde</label>
     <label class="chk"><input type="checkbox" id="spacechk"> Alertes d'évènements spatiaux (aurores, étoiles filantes, éclipses)</label>
     <button id="help" aria-haspopup="dialog"><b>?</b><span>Aide</span></button>
     </div>
     </div>
     </div>
   </header>
+  <div id="ticker" class="ticker" hidden></div>
   <div id="app"><div class="msg">Chargement…</div></div>
   <footer>Données : <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (prévisions, air, pollens) · noms de lieux <a href="https://nominatim.openstreetmap.org/" target="_blank" rel="noopener">Nominatim</a> · radar <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> · fond de carte © Esri, OpenStreetMap. Gratuit, usage non commercial.<br><span id="ver"></span> · © 2026 A. Legat. Tous droits réservés.</footer>
 </div>
@@ -295,6 +306,8 @@ const EN={
 'Nouvelle lune':'New moon','Premier croissant':'Waxing crescent','Premier quartier':'First quarter','Gibbeuse croissante':'Waxing gibbous','Pleine lune':'Full moon','Gibbeuse décroissante':'Waning gibbous','Dernier quartier':'Last quarter','Dernier croissant':'Waning crescent',
 "L'indice européen résume la pollution : 0–20 bon, 20–40 correct, 40–60 modéré, 60–80 médiocre, 80–100 très médiocre, au-delà extrêmement médiocre.":'The European index sums up pollution: 0–20 good, 20–40 fair, 40–60 moderate, 60–80 poor, 80–100 very poor, above that extremely poor.',
 "PM2.5 et PM10 : particules fines ; O₃ : ozone ; NO₂ : dioxyde d'azote (trafic) ; SO₂ : dioxyde de soufre (industrie). « Que signifient ces valeurs ? » sous la carte de l'air explique chacun, avec la recommandation de l'OMS.":'PM2.5 and PM10: fine particles; O₃: ozone; NO₂: nitrogen dioxide (traffic); SO₂: sulphur dioxide (industry). “What do these values mean?” under the air card explains each one, with the WHO guideline.',
+"Le bandeau sous la recherche fait défiler les évènements météo majeurs en cours : cyclones, inondations, sécheresses et feux de forêt en alerte orange ou rouge (source GDACS, système d'alerte de l'ONU et de l'Union européenne). Survole-le pour l'arrêter, touche un évènement pour son rapport. Il se désactive dans ⚙.":'The strip below the search box scrolls current major weather events: cyclones, floods, droughts and wildfires on orange or red alert (source GDACS, the UN and EU alert system). Hover to pause it, tap an event for its report. It can be turned off in ⚙.',
+'Dans le monde':'Worldwide','Bandeau des évènements météo majeurs dans le monde':'Strip of major weather events worldwide',
 'Données gratuites : Open-Meteo, RainViewer, Nominatim.':'Free data: Open-Meteo, RainViewer, Nominatim.','Android':'Android'
 };
 const ALNEN={Jaune:'Yellow',Orange:'Orange',Rouge:'Red'};
@@ -636,12 +649,53 @@ async function loadSpace(){
   state.space=out;
   const el=$('.alerts');if(el&&state.fc){el.outerHTML=alertsHtml(computeAlerts());bindAlerts();setPinAlert()}
 }
+/* ---------- Bandeau : évènements météo majeurs dans le monde (GDACS, repli NASA EONET) ---------- */
+const TK_TYPES={TC:['Cyclone tropical','Tropical cyclone'],FL:['Inondations','Floods'],DR:['Sécheresse','Drought'],WF:['Feux de forêt','Wildfires'],
+  severeStorms:['Tempête','Severe storm'],floods:['Inondations','Floods'],snow:['Neige','Snow'],tempExtremes:['Températures extrêmes','Extreme temperatures'],dustHaze:['Poussières','Dust and haze'],volcanoes:['Volcan','Volcano']};
+const TK_LV={Red:['#e5484d','rouge','red'],Orange:['#ff8a00','orange','orange'],Green:['#6ebe78','verte','green']};
+const tickerOn=()=>store.get('ticker')!==false;
+let tkTimer;
+const regionName=(iso2,fallback)=>{try{return iso2?new Intl.DisplayNames([LANG],{type:'region'}).of(iso2.toUpperCase()):fallback}catch(e){return fallback}};
+async function tkGdacs(){
+  const d=n=>new Date(Date.now()-n*864e5).toISOString().slice(0,10);
+  const j=await fetch(`https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=TC;FL;DR;WF&alertlevel=green;orange;red&fromdate=${d(14)}&todate=${d(-1)}`).then(r=>{if(!r.ok)throw 0;return r.json()});
+  const now=Date.now();
+  return (j.features||[]).map(f=>f.properties||{}).filter(p=>{
+    const lv=p.alertlevel,cur=String(p.iscurrent)==='true'||Date.parse(p.todate)>now-3*864e5;
+    return cur&&(p.eventtype==='TC'?true:lv==='Orange'||lv==='Red');
+  }).map(p=>{
+    const ac=(p.affectedcountries||[])[0]||{},where=regionName(ac.iso2,p.country||ac.countryname||'');
+    const wind=(String(p.severitydata?.severitytext||'').match(/(\d+)\s*km\/h/)||[])[1];
+    const nm=p.eventtype==='TC'?String(p.eventname||p.name||'').replace(/-\d+$/,''):'';
+    return {lv:p.alertlevel,type:p.eventtype,name:nm,where,extra:wind?Lg(`vents jusqu'à ${wind} km/h`,`winds up to ${wind} km/h`):'',url:p.url?.report||'https://www.gdacs.org/',t:Date.parse(p.fromdate)||0};
+  }).sort((a,b)=>(b.lv==='Red')-(a.lv==='Red')||(b.lv==='Orange')-(a.lv==='Orange')||b.t-a.t);
+}
+async function tkEonet(){
+  const j=await fetch('https://eonet.gsfc.nasa.gov/api/v3/events?status=open&days=10&category=severeStorms,floods,snow,tempExtremes,dustHaze,volcanoes').then(r=>r.json());
+  return (j.events||[]).slice(0,15).map(e=>({lv:'Orange',type:e.categories?.[0]?.id,name:e.title,where:'',extra:'',url:e.sources?.[0]?.url||e.link,t:Date.parse(e.geometry?.at(-1)?.date)||0})).sort((a,b)=>b.t-a.t);
+}
+async function loadTicker(){
+  const el=$('#ticker');if(!el)return;clearTimeout(tkTimer);
+  if(!tickerOn()){el.hidden=true;return}
+  let items=[],src='GDACS';
+  try{items=await tkGdacs()}catch(e){}
+  if(!items.length){try{items=await tkEonet();src='NASA EONET'}catch(e){}}
+  tkTimer=setTimeout(loadTicker,30*60e3);
+  if(!items.length){el.hidden=true;return}
+  const one=it=>{const lv=TK_LV[it.lv]||TK_LV.Orange,ty=TK_TYPES[it.type]||[it.type||'',it.type||''];
+    const txt=[it.name,it.where,it.extra].filter(Boolean).join(' · ');
+    return `<a class="tki" href="${esc(it.url)}" target="_blank" rel="noopener" title="${Lg('Alerte','Alert')} ${LANG==='en'?lv[2]:lv[1]} · ${src}"><i style="background:${lv[0]}"></i><b>${Lg(ty[0],ty[1])}</b>${txt?' '+esc(txt):''}</a>`};
+  const html=items.map(one).join('<span class="tks">•</span>');
+  el.innerHTML=`<span class="tkl">${Lg('Dans le monde','Worldwide')}</span><div class="tkw"><div class="tkt">${html}<span class="tks">•</span>${html}<span class="tks">•</span></div></div>`;
+  el.hidden=false;
+  const t=el.querySelector('.tkt');requestAnimationFrame(()=>{t.style.animationDuration=Math.max(20,t.scrollWidth/2/55)+'s'});
+}
 function alertsHtml(al){
   if(!al.length)return `<div class="alerts none"><span class="adot" style="background:#6ebe78"></span>Aucune alerte</div>`;
   return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${a.space?SPC:ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
 }
 function setPinAlert(){const al=computeAlerts(),p=document.querySelector('.pin');if(p){p.classList.toggle('alert',al.length>0);p.style.setProperty('--c',al.length?ALV[al[0].lvl]:'')}}
-const APP_VERSION='1.5.3';
+const APP_VERSION='1.6.0';
 document.querySelectorAll('#ver,.appver').forEach(e=>e.textContent='Our Météo v'+APP_VERSION);
 const WINDY_KEY='';
 const wkey=()=>store.get('wkey')||WINDY_KEY;
@@ -966,6 +1020,7 @@ function setTheme(t){
 }
 {const g=$('#gear'),pop=$('#setpop'),show=o=>{pop.hidden=!o;g.setAttribute('aria-expanded',o)};g.onclick=e=>{e.stopPropagation();show(pop.hidden)};document.addEventListener('click',e=>{if(!pop.hidden&&!pop.contains(e.target))show(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){show(false);g.focus()}})}
 {const d=$('#cdlg'),close=()=>{d.close()};$('#cclose').onclick=close;d.addEventListener('close',()=>{$('#cframe').src='about:blank'});d.addEventListener('click',e=>{if(e.target===d)close()});
+const tc=$('#tickchk');tc.checked=tickerOn();tc.onchange=()=>{store.set('ticker',tc.checked);loadTicker()};
 const sc=$('#spacechk');sc.checked=spaceOn();sc.onchange=()=>{store.set('space',sc.checked);if(state.fc)loadSpace()};
 const k=$('#wkey');k.value=store.get('wkey')||'';k.onchange=()=>{store.set('wkey',k.value.trim());if(state.fc)loadCams()}}
 {const d=$('#hdlg');$('#help').onclick=()=>{$('#setpop').hidden=true;$('#gear').setAttribute('aria-expanded',false);d.showModal()};$('#hclose').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()})}
@@ -989,6 +1044,7 @@ state.crs=['wgs','lb72','lb08'].includes(store.get('crs'))?store.get('crs'):'wgs
 state.tab=TABS[store.get('tab')]?store.get('tab'):'temp';
 state.layer=LAYERS[store.get('layer')]?store.get('layer'):'temp';
 load(store.get('place')||{name:'Bruxelles',sub:'Belgique',lat:50.85,lon:4.35});
+loadTicker();
 }
 </script>
 </body>

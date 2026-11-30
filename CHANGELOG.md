@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.6.0 — 30 novembre 2026
+- Bandeau défilant des évènements météo majeurs dans le monde (GDACS, repli NASA EONET), désactivable dans ⚙.
+
 ## 1.5.3 — 29 novembre 2026
 - Pollens : ceux de saison en premier (triés), les autres dans un volet « Hors saison ».
 
