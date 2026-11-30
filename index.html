@@ -181,7 +181,7 @@ details.aqi{display:block;margin-top:8px;font-size:13px}details.aqi>summary{disp
     <h4>Choisir un lieu</h4>
     <ul><li>Tape une ville dans la recherche et choisis une suggestion.</li><li>◎ utilise ta position actuelle (autorise la localisation).</li><li>Un clic sur la carte affiche la météo de ce point.</li><li>Le dernier lieu est retenu pour la prochaine ouverture.</li></ul>
     <h4>Lire la météo</h4>
-    <ul><li>En haut : température, ressenti, max/min et mesures du moment (vent, humidité, pression, UV…).</li><li>Les pastilles à côté de l'icône signalent les alertes (vent, orages, fortes pluies, verglas, gel, froid, chaleur, brouillard, UV, pollution). Touche-les pour le détail. Elles sont calculées d'après les prévisions, ce ne sont pas des alertes officielles.</li><li>Touche ou survole un jour pour voir son détail.</li><li>« Prochaines 48 heures » et « Prévisions sur 14 jours » se déplient d'un toucher.</li><li>Touche les coordonnées pour passer de WGS84 à Lambert 72 puis Lambert 2008.</li><li>La phase de la Lune, son éclairement et la prochaine pleine ou nouvelle lune sont à côté de la qualité de l'air ; la phase de chaque jour est dans son détail.</li><li>En option dans ⚙ : alertes d'évènements spatiaux (pastilles violettes) pour les aurores possibles (indice Kp de la NOAA), les pics d'étoiles filantes et les éclipses.</li></ul>
+    <ul><li>En haut : température, ressenti, max/min et mesures du moment (vent, humidité, pression, UV…).</li><li>Les pastilles à côté de l'icône signalent les alertes (vent, orages, fortes pluies, verglas, gel, froid, chaleur, brouillard, UV, pollution). Touche-les pour le détail. Elles sont calculées d'après les prévisions, ce ne sont pas des alertes officielles.</li><li>Touche ou survole un jour pour voir son détail.</li><li>« Prochaines 48 heures » et « Prévisions sur 14 jours » se déplient d'un toucher.</li><li>Survole ou touche le graphique des 48 heures pour voir le détail de l'heure.</li><li>Touche les coordonnées pour passer de WGS84 à Lambert 72 puis Lambert 2008.</li><li>La phase de la Lune, son éclairement et la prochaine pleine ou nouvelle lune sont à côté de la qualité de l'air ; la phase de chaque jour est dans son détail.</li><li>En option dans ⚙ : alertes d'évènements spatiaux (pastilles violettes) pour les aurores possibles (indice Kp de la NOAA), les pics d'étoiles filantes et les éclipses.</li></ul>
     <h4>Dans le monde</h4>
     <ul><li>Le bandeau sous la recherche fait défiler les évènements météo majeurs en cours : cyclones, inondations, sécheresses et feux de forêt en alerte orange ou rouge (source GDACS, système d'alerte de l'ONU et de l'Union européenne). Survole-le pour l'arrêter, touche un évènement pour son rapport. S'il n'y en a aucun, il l'indique. Il se désactive dans ⚙.</li></ul>
     <h4>Qualité de l'air</h4>
@@ -266,7 +266,7 @@ const EN={
 'Fond © Esri, HERE, Garmin, © OpenStreetMap':'Basemap © Esri, HERE, Garmin, © OpenStreetMap','Radar indisponible pour le moment.':'Radar unavailable at the moment.',
 'Carte indisponible (bibliothèque non chargée).':'Map unavailable (library not loaded).','Limite gratuite atteinte : nouvel essai dans 1 min':'Free limit reached: retrying in 1 min',
 // Jour
-'Max / min':'Max / min','Risque de pluie':'Chance of rain','Vent max':'Max wind','UV max':'Max UV','Soleil':'Sun',
+'Max / min':'Max / min',"Survole ou touche le graphique des 48 heures pour voir le détail de l'heure.":'Hover or tap the 48-hour chart to see that hour in detail.','Risque de pluie':'Chance of rain','Vent max':'Max wind','UV max':'Max UV','Soleil':'Sun',
 // Air, pollens
 '(0 = air excellent, 100+ = très pollué)':'(0 = excellent air, 100+ = very polluted)','Données indisponibles pour ce lieu.':'Data unavailable for this place.','Données indisponibles.':'Data unavailable.',
 'Graminées':'Grass','Bouleau':'Birch','Aulne':'Alder','Armoise':'Mugwort','Ambroisie':'Ragweed','Olivier':'Olive',
@@ -416,7 +416,7 @@ async function load(place){
   $('#app').innerHTML='<div class="msg">Chargement des données pour '+esc(place.name)+'…</div>';
   const {lat,lon}=place;
   if(place.name==='Position'&&!place.label)revGeo(place);
-  const fcU=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m,uv_index&hourly=temperature_2m,apparent_temperature,precipitation_probability,precipitation,relative_humidity_2m,wind_speed_10m,wind_gusts_10m,uv_index,pressure_msl,cloud_cover,visibility&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,sunrise,sunset,uv_index_max,wind_speed_10m_max&timezone=auto&forecast_days=14`;
+  const fcU=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m,uv_index&hourly=weather_code,is_day,temperature_2m,apparent_temperature,precipitation_probability,precipitation,relative_humidity_2m,wind_speed_10m,wind_gusts_10m,uv_index,pressure_msl,cloud_cover,visibility&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,sunrise,sunset,uv_index_max,wind_speed_10m_max&timezone=auto&forecast_days=14`;
   const aqU=`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=european_aqi,pm10,pm2_5,ozone,nitrogen_dioxide,sulphur_dioxide,alder_pollen,birch_pollen,grass_pollen,mugwort_pollen,olive_pollen,ragweed_pollen&timezone=auto`;
   try{
     const [fc,aq]=await Promise.all([fetch(fcU).then(r=>r.json()),fetch(aqU).then(r=>r.json()).catch(()=>null)]);
@@ -709,7 +709,7 @@ function alertsHtml(al){
   return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${a.space?SPC:ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
 }
 function setPinAlert(){const al=computeAlerts(),p=document.querySelector('.pin');if(p){p.classList.toggle('alert',al.length>0);p.style.setProperty('--c',al.length?ALV[al[0].lvl]:'')}}
-const APP_VERSION='1.6.5';
+const APP_VERSION='1.6.6';
 document.querySelectorAll('#ver,.appver').forEach(e=>e.textContent='Our Météo v'+APP_VERSION);
 const WINDY_KEY='';
 const wkey=()=>store.get('wkey')||WINDY_KEY;
@@ -798,10 +798,17 @@ function draw(){
   const leg=$('#leg'),base=t.n.map((n,j)=>`<span style="color:${col[j]}">${j?'┄':'━'}</span> ${n}`).join(' &nbsp; ')+(t.u?' · unité : '+t.u:'');
   leg.innerHTML=base;
   const hov=s.querySelector('#hov'),hl=s.querySelector('#hl');
-  const move=e=>{const r=s.getBoundingClientRect(),cx=(e.touches?e.touches[0].clientX:e.clientX)-r.left;const i=Math.max(0,Math.min(N-1,Math.round((cx-L)/pw*(N-1))));hl.setAttribute('x1',x(i));hl.setAttribute('x2',x(i));hl.setAttribute('opacity',.6);
-    leg.innerHTML=`<strong>${dayName(times[i].slice(0,10),-1)} ${fmtH(times[i])}</strong> — `+t.n.map((n,j)=>`${n} : <b>${series[j][i]==null?'—':Math.round(series[j][i]*10)/10}</b>`).join(' · ')};
-  hov.addEventListener('mousemove',move);hov.addEventListener('touchmove',move,{passive:true});
-  hov.addEventListener('mouseleave',()=>{hl.setAttribute('opacity',0);leg.innerHTML=base});
+  const tt=$('#tt');let tto;
+  const tip=j=>{const r=(l,v,on)=>`<div${on?' style="color:var(--acc)"':''}><span>${l}</span><b>${v}</b></div>`,f=(k,d=0)=>{const v=h[k]?.[j];return v==null?'—':(+v).toFixed(d)},w=wmo(h.weather_code?.[j]),k=state.tab;
+    return `<div class="tt-h">${icon(w[1],h.is_day?.[j]===0)}<div><strong>${dayName(h.time[j].slice(0,10),-1)} ${fmtH(h.time[j])}</strong><br><span>${w[0]}</span></div></div><div class="tt-g">
+    ${r('Température',`${f('temperature_2m',1)}° · ${Lg('ressentie','feels')} ${f('apparent_temperature')}°`,k==='temp')}${r('Pluie',`${f('precipitation',1)} mm · ${f('precipitation_probability')} %`,k==='rain')}
+    ${r('Vent',`${f('wind_speed_10m')} · ${Lg('rafales','gusts')} ${f('wind_gusts_10m')} km/h`,k==='wind')}${r('Humidité',f('relative_humidity_2m')+' %',k==='hum')}${r('Nuages',f('cloud_cover')+' %',k==='cloud')}
+    ${r('UV',f('uv_index',1),k==='uv')}${r('Pression',f('pressure_msl')+' hPa',k==='pres')}${r('Visibilité',h.visibility?.[j]==null?'—':(h.visibility[j]/1000).toFixed(1)+' km',k==='vis')}</div>`};
+  const move=e=>{const p=e.touches?e.touches[0]:e,r=s.getBoundingClientRect(),cx=p.clientX-r.left;const i=Math.max(0,Math.min(N-1,Math.round((cx-L)/pw*(N-1))));hl.setAttribute('x1',x(i));hl.setAttribute('x2',x(i));hl.setAttribute('opacity',.6);
+    if(!tt)return;clearTimeout(tto);tt.innerHTML=tip(i0+i);tt.style.display='block';const b=tt.getBoundingClientRect();let l=p.clientX+16,tp=p.clientY+16;if(l+b.width>innerWidth-8)l=p.clientX-b.width-16;if(tp+b.height>innerHeight-8)tp=p.clientY-b.height-16;tt.style.left=Math.max(8,l)+'px';tt.style.top=Math.max(8,tp)+'px'};
+  const out=()=>{hl.setAttribute('opacity',0);if(tt)tt.style.display='none'};
+  hov.addEventListener('mousemove',move);hov.addEventListener('touchstart',move,{passive:true});hov.addEventListener('touchmove',move,{passive:true});
+  hov.addEventListener('mouseleave',out);hov.addEventListener('touchend',()=>{clearTimeout(tto);tto=setTimeout(out,2500)});
 }
 const ro=new ResizeObserver(()=>draw());
 

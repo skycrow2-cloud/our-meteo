@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.6.6 — 30 novembre 2026
+- Graphique 48 h : info-bulle au survol (ou au toucher) avec le détail de l'heure (temps, température, pluie, vent, humidité, nuages, UV…).
+
 ## 1.6.5 — 30 novembre 2026
 - Soleil : arc redevenu un vrai demi-cercle ; « Coucher » aligné à droite sur mobile (paysage compris).
 
