@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.6.1 — 30 novembre 2026
+- Bandeau : défilement depuis le bord droit, mise à jour toutes les 30 min appliquée en fin de passage (heure de mise à jour au survol de « Dans le monde »).
+
 ## 1.6.0 — 30 novembre 2026
 - Bandeau défilant des évènements météo majeurs dans le monde (GDACS, repli NASA EONET), désactivable dans ⚙.
 

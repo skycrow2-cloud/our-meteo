@@ -118,7 +118,7 @@ details.aqi{display:block;margin-top:8px;font-size:13px}details.aqi>summary{disp
 .ticker[hidden]{display:none}.tkl{flex:none;font-weight:700;color:var(--acc);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
 .tkw{flex:1;overflow:hidden;min-width:0;height:100%;display:flex;align-items:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
 .tkt{display:inline-flex;flex:none;align-items:center;white-space:nowrap;animation:tk 60s linear infinite;will-change:transform}.ticker:hover .tkt,.ticker:focus-within .tkt{animation-play-state:paused}
-@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes tk{from{transform:translateX(var(--sx,100vw))}to{transform:translateX(-100%)}}
 .tki{display:inline-flex;flex:none;align-items:center;gap:6px;color:var(--text);text-decoration:none}.tki:hover{color:var(--acc)}.tki b{font-weight:700}.tki i{width:8px;height:8px;border-radius:50%;flex:none}.tks{flex:none;color:var(--mut);margin:0 14px}
 @media(prefers-reduced-motion:reduce){.tkt{animation:none}.tkw{overflow-x:auto}}
 .fold{margin-top:10px}
@@ -654,7 +654,11 @@ const TK_TYPES={TC:['Cyclone tropical','Tropical cyclone'],FL:['Inondations','Fl
   severeStorms:['Tempête','Severe storm'],floods:['Inondations','Floods'],snow:['Neige','Snow'],tempExtremes:['Températures extrêmes','Extreme temperatures'],dustHaze:['Poussières','Dust and haze'],volcanoes:['Volcan','Volcano']};
 const TK_LV={Red:['#e5484d','rouge','red'],Orange:['#ff8a00','orange','orange'],Green:['#6ebe78','verte','green']};
 const tickerOn=()=>store.get('ticker')!==false;
-let tkTimer;
+let tkTimer,tkUpd;
+function tkSize(){const el=$('#ticker'),t=el&&el.querySelector('.tkt'),w=el&&el.querySelector('.tkw');if(!t||!w)return;
+  t.style.setProperty('--sx',w.clientWidth+'px');t.style.animationDuration=Math.max(15,(w.clientWidth+t.scrollWidth)/60)+'s';
+  el.querySelector('.tkl').title=tkUpd?Lg('Mis à jour à ','Updated at ')+tkUpd.toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'})+Lg(' · actualisé toutes les 30 min',' · refreshed every 30 min'):''}
+addEventListener('resize',()=>{clearTimeout(tkSize.t);tkSize.t=setTimeout(tkSize,200)});
 const regionName=(iso2,fallback)=>{try{return iso2?new Intl.DisplayNames([LANG],{type:'region'}).of(iso2.toUpperCase()):fallback}catch(e){return fallback}};
 async function tkGdacs(){
   const d=n=>new Date(Date.now()-n*864e5).toISOString().slice(0,10);
@@ -686,16 +690,21 @@ async function loadTicker(){
     const txt=[it.name,it.where,it.extra].filter(Boolean).join(' · ');
     return `<a class="tki" href="${esc(it.url)}" target="_blank" rel="noopener" title="${Lg('Alerte','Alert')} ${LANG==='en'?lv[2]:lv[1]} · ${src}"><i style="background:${lv[0]}"></i><b>${Lg(ty[0],ty[1])}</b>${txt?' '+esc(txt):''}</a>`};
   const html=items.map(one).join('<span class="tks">•</span>');
-  el.innerHTML=`<span class="tkl">${Lg('Dans le monde','Worldwide')}</span><div class="tkw"><div class="tkt">${html}<span class="tks">•</span>${html}<span class="tks">•</span></div></div>`;
-  el.hidden=false;
-  const t=el.querySelector('.tkt');requestAnimationFrame(()=>{t.style.animationDuration=Math.max(20,t.scrollWidth/2/55)+'s'});
+  const t0=el.querySelector('.tkt');
+  // Bandeau déjà en cours : la mise à jour est appliquée à la fin du passage, sans saut
+  if(t0&&!el.hidden){t0.dataset.next=html;tkUpd=new Date();return}
+  el.innerHTML=`<span class="tkl" title="">${Lg('Dans le monde','Worldwide')}</span><div class="tkw"><div class="tkt">${html}</div></div>`;
+  el.hidden=false;tkUpd=new Date();
+  const t=el.querySelector('.tkt');
+  t.addEventListener('animationiteration',()=>{if(t.dataset.next){t.innerHTML=t.dataset.next;delete t.dataset.next;tkSize()}});
+  requestAnimationFrame(tkSize);
 }
 function alertsHtml(al){
   if(!al.length)return `<div class="alerts none"><span class="adot" style="background:#6ebe78"></span>Aucune alerte</div>`;
   return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${a.space?SPC:ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
 }
 function setPinAlert(){const al=computeAlerts(),p=document.querySelector('.pin');if(p){p.classList.toggle('alert',al.length>0);p.style.setProperty('--c',al.length?ALV[al[0].lvl]:'')}}
-const APP_VERSION='1.6.0';
+const APP_VERSION='1.6.1';
 document.querySelectorAll('#ver,.appver').forEach(e=>e.textContent='Our Météo v'+APP_VERSION);
 const WINDY_KEY='';
 const wkey=()=>store.get('wkey')||WINDY_KEY;
