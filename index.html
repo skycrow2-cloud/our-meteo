@@ -49,7 +49,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 .stat b{display:block;font-size:17px;white-space:nowrap}.stat span{font-size:13px;color:var(--mut)}
 h2{font-size:18px;margin:14px 0 6px;color:var(--acc)}
 .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
-.tabs .lt{display:inline-grid;place-items:center;width:44px;padding:0}.tabs .lt svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.tabs .lw{font-weight:700}.tabs .minfo{margin-left:auto;margin-right:2px;width:26px;min-height:26px;height:26px;align-self:center;padding:0;border-radius:50%;font:italic 700 13px Georgia,serif;color:var(--acc2);border-color:var(--glass-border);background:transparent}
+.tabs .lt{display:inline-grid;place-items:center;width:44px;padding:0}.tabs .lt svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.tabs .lw{margin-left:auto;font-weight:700}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
 .tabs button{flex:none}.tabs button[aria-selected=true]{background:var(--acc-soft);color:var(--acc);border-color:var(--acc)}
 .fig{position:relative;height:240px;margin-top:8px;background:var(--chart);border:1px solid var(--border);border-radius:8px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
@@ -459,7 +459,7 @@ function render(){
     <span class="wr"><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1C4 5 2 7.5 2 10.5a4 4 0 0 0 8 0C10 7.5 8 5 6 1z"/></svg>${d.precipitation_probability_max[i]??0} %</span></div>`}).join('')}</div>
   <h2>Carte</h2>
   <div class="card">
-    <div class="tabs" role="tablist">${Object.entries(LAYERS).map(([k,t])=>`${k==='windy'?`<button class="minfo" id="minfo" aria-label="${Lg('Aide carte','Map help')}">i</button>`:''}<button role="tab" data-l="${k}" aria-selected="${k===state.layer}" title="${t.l}" aria-label="${t.l}" class="${LICO[k]?'lt':'lw'}">${LICO[k]||t.l}</button>`).join('')}</div>
+    <div class="tabs" role="tablist">${Object.entries(LAYERS).map(([k,t])=>`<button role="tab" data-l="${k}" aria-selected="${k===state.layer}" title="${t.l}" aria-label="${t.l}" class="${LICO[k]?'lt':'lw'}">${LICO[k]||t.l}</button>`).join('')}</div>
     <div class="mapbox"><div id="map"></div><div class="mbar" id="mbar"></div></div>
   </div>
   <details class="card fold" id="d48"><summary>Prochaines 48 heures</summary>
@@ -477,7 +477,7 @@ function render(){
 </div>
   </div>
   <details class="card fold" id="dcams"><summary>Webcams à proximité</summary><div id="cams"><div class="mut">Recherche des webcams…</div></div></details>`;
-  bindDayTips();bindAlerts();loadCams();loadSpace();{const b=$('#minfo'),tt=$('#tt');if(b&&tt){const show=()=>{tt.innerHTML=`<div style="white-space:nowrap">${Lg('Clic : météo du point · Survol : valeur · ▶ : 48 h','Click: weather here · Hover: value · ▶: 48 h')}</div>`;tt.style.display='block';const r=b.getBoundingClientRect();tt.style.left=Math.max(8,Math.min(innerWidth-tt.offsetWidth-8,r.right-tt.offsetWidth))+'px';tt.style.top=(r.bottom+8)+'px'};b.onmouseenter=show;b.onfocus=show;b.onclick=show;b.onmouseleave=b.onblur=()=>tt.style.display='none'}}
+  bindDayTips();bindAlerts();loadCams();loadSpace();
   $('#ctxt').onclick=()=>{const o=['wgs','lb72','lb08'];state.crs=o[(o.indexOf(state.crs)+1)%3];store.set('crs',state.crs);$('#ctxt').textContent=coordTxt(state.place)};
   document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{state.tab=b.dataset.t;store.set('tab',state.tab);document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-selected',x===b));draw()});
   document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{state.layer=b.dataset.l;store.set('layer',state.layer);document.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-selected',x===b));refreshLayer()});
@@ -999,7 +999,8 @@ function setBar(lay,extra=''){
   const grad=lay.k==='cloud_cover'?(isDark()?'rgba(150,158,170,.2),rgba(255,255,255,.95)':'rgba(150,160,175,.2),rgba(70,82,100,.9)'):s.map(([v,c])=>rgb(c)).join(',');
   bar.innerHTML=`${lay.k==='cloud_cover'?'<div class="scale"><span>Pluie</span><i style="width:50px;background:linear-gradient(90deg,#5aaaff,#285ae6)"></i></div>':''}<div class="scale"><span>${mn}${lay.u}</span><i style="background:linear-gradient(90deg,${grad})"></i><span>${mx}${lay.u}</span></div><div id="hv" style="display:none"></div>`;
   bar.insertAdjacentHTML('afterbegin',`<div class="play"><button id="gp" aria-label="Lecture">${playT?'❚❚':'▶'}</button><input type="range" id="gr" min="0" max="0" value="0" aria-label="Heure"><span id="gt"></span></div>`);
-  $('#gp').onclick=togglePlay;$('#gr').oninput=e=>{stopPlay();setFrame(+e.target.value)};updatePlayer();
+  $('#gp').onclick=togglePlay;
+  {const b=$('#gp'),tt=$('#tt');if(tt){b.onmouseenter=()=>{tt.innerHTML=`<div style="white-space:nowrap">${Lg('▶ 48 h · Clic : météo du point · Survol : valeur','▶ 48 h · Click: weather here · Hover: value')}</div>`;tt.style.display='block';const r=b.getBoundingClientRect();tt.style.left=Math.max(8,Math.min(innerWidth-tt.offsetWidth-8,r.left))+'px';tt.style.top=(r.top-tt.offsetHeight-8)+'px'};b.onmouseleave=()=>tt.style.display='none'}}$('#gr').oninput=e=>{stopPlay();setFrame(+e.target.value)};updatePlayer();
 }
 async function startRadar(){
   try{
