@@ -125,6 +125,7 @@ details.aqi{display:block;margin-top:8px;font-size:13px}details.aqi>summary{disp
 .fold{margin-top:10px}
 #tt{position:fixed;z-index:2000;display:none;pointer-events:none;min-width:230px;max-width:300px;background:var(--glass-strong);backdrop-filter:blur(14px) saturate(1.2);border:1px solid var(--glass-border);border-radius:10px;box-shadow:var(--shadow);padding:10px 12px;font-size:14px;color:var(--text)}
 .tt-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}.tt-h svg{width:38px;height:38px;flex:none}.tt-h strong{color:var(--acc)}.tt-h span{color:var(--mut)}
+.tt-p{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 0 8px;text-align:center}.tt-p>div{display:flex;flex-direction:column;align-items:center;gap:1px}.tt-p span{font-size:11px;color:var(--mut);white-space:nowrap}.tt-p svg{width:32px;height:34px}.tt-p b{font-size:13px}
 .tt-g>div{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-top:1px solid var(--border)}.tt-g span{color:var(--mut)}.tt-g b{white-space:nowrap}
 .day{cursor:default;border-radius:6px}.day.on,.day:focus-visible{background:var(--acc-soft);outline:none}
 .settings{position:relative;display:flex}#geo,#gear{display:inline-grid;place-items:center;width:46px;height:46px;min-height:46px;padding:0;color:var(--acc)}#gear svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;transition:transform .3s}#gear[aria-expanded=true] svg{transform:rotate(60deg)}
@@ -181,7 +182,7 @@ details.aqi{display:block;margin-top:8px;font-size:13px}details.aqi>summary{disp
     <h4>Choisir un lieu</h4>
     <ul><li>Tape une ville dans la recherche et choisis une suggestion.</li><li>◎ utilise ta position actuelle (autorise la localisation).</li><li>Un clic sur la carte affiche la météo de ce point.</li><li>Le dernier lieu est retenu pour la prochaine ouverture.</li></ul>
     <h4>Lire la météo</h4>
-    <ul><li>En haut : température, ressenti, max/min et mesures du moment (vent, humidité, pression, UV…).</li><li>Les pastilles à côté de l'icône signalent les alertes (vent, orages, fortes pluies, verglas, gel, froid, chaleur, brouillard, UV, pollution). Touche-les pour le détail. Elles sont calculées d'après les prévisions, ce ne sont pas des alertes officielles.</li><li>Touche ou survole un jour pour voir son détail.</li><li>« Prochaines 48 heures » et « Prévisions sur 14 jours » se déplient d'un toucher.</li><li>Survole ou touche le graphique des 48 heures pour voir le détail de l'heure.</li><li>Touche les coordonnées pour passer de WGS84 à Lambert 72 puis Lambert 2008.</li><li>La phase de la Lune, son éclairement et la prochaine pleine ou nouvelle lune sont à côté de la qualité de l'air ; la phase de chaque jour est dans son détail.</li><li>En option dans ⚙ : alertes d'évènements spatiaux (pastilles violettes) pour les aurores possibles (indice Kp de la NOAA), les pics d'étoiles filantes et les éclipses.</li></ul>
+    <ul><li>En haut : température, ressenti, max/min et mesures du moment (vent, humidité, pression, UV…).</li><li>Les pastilles à côté de l'icône signalent les alertes (vent, orages, fortes pluies, verglas, gel, froid, chaleur, brouillard, UV, pollution). Touche-les pour le détail. Elles sont calculées d'après les prévisions, ce ne sont pas des alertes officielles.</li><li>Touche ou survole un jour pour voir son détail, avec l'évolution du temps sur la journée (nuit, matin, après-midi, soir).</li><li>« Prochaines 48 heures » et « Prévisions sur 14 jours » se déplient d'un toucher.</li><li>Survole ou touche le graphique des 48 heures pour voir le détail de l'heure.</li><li>Touche les coordonnées pour passer de WGS84 à Lambert 72 puis Lambert 2008.</li><li>La phase de la Lune, son éclairement et la prochaine pleine ou nouvelle lune sont à côté de la qualité de l'air ; la phase de chaque jour est dans son détail.</li><li>En option dans ⚙ : alertes d'évènements spatiaux (pastilles violettes) pour les aurores possibles (indice Kp de la NOAA), les pics d'étoiles filantes et les éclipses.</li></ul>
     <h4>Dans le monde</h4>
     <ul><li>Le bandeau sous la recherche fait défiler les évènements météo majeurs en cours : cyclones, inondations, sécheresses et feux de forêt en alerte orange ou rouge (source GDACS, système d'alerte de l'ONU et de l'Union européenne). Survole-le pour l'arrêter, touche un évènement pour son rapport. S'il n'y en a aucun, il l'indique. Il se désactive dans ⚙.</li></ul>
     <h4>Qualité de l'air</h4>
@@ -266,7 +267,7 @@ const EN={
 'Fond © Esri, HERE, Garmin, © OpenStreetMap':'Basemap © Esri, HERE, Garmin, © OpenStreetMap','Radar indisponible pour le moment.':'Radar unavailable at the moment.',
 'Carte indisponible (bibliothèque non chargée).':'Map unavailable (library not loaded).','Limite gratuite atteinte : nouvel essai dans 1 min':'Free limit reached: retrying in 1 min',
 // Jour
-'Max / min':'Max / min',"Survole ou touche le graphique des 48 heures pour voir le détail de l'heure.":'Hover or tap the 48-hour chart to see that hour in detail.','Risque de pluie':'Chance of rain','Vent max':'Max wind','UV max':'Max UV','Soleil':'Sun',
+'Max / min':'Max / min','Nuit':'Night','Matin':'Morning','Après-midi':'Afternoon','Soir':'Evening',"Touche ou survole un jour pour voir son détail, avec l'évolution du temps sur la journée (nuit, matin, après-midi, soir).":'Tap or hover a day to see its details, including how the weather changes through the day (night, morning, afternoon, evening).',"Survole ou touche le graphique des 48 heures pour voir le détail de l'heure.":'Hover or tap the 48-hour chart to see that hour in detail.','Risque de pluie':'Chance of rain','Vent max':'Max wind','UV max':'Max UV','Soleil':'Sun',
 // Air, pollens
 '(0 = air excellent, 100+ = très pollué)':'(0 = excellent air, 100+ = very polluted)','Données indisponibles pour ce lieu.':'Data unavailable for this place.','Données indisponibles.':'Data unavailable.',
 'Graminées':'Grass','Bouleau':'Birch','Aulne':'Alder','Armoise':'Mugwort','Ambroisie':'Ragweed','Olivier':'Olive',
@@ -289,7 +290,7 @@ const EN={
 'Le dernier lieu est retenu pour la prochaine ouverture.':'The last place is remembered for next time.','Lire la météo':'Reading the weather',
 'En haut : température, ressenti, max/min et mesures du moment (vent, humidité, pression, UV…).':'At the top: temperature, feels-like, max/min and current readings (wind, humidity, pressure, UV…).',
 "Les pastilles à côté de l'icône signalent les alertes (vent, orages, fortes pluies, verglas, gel, froid, chaleur, brouillard, UV, pollution). Touche-les pour le détail. Elles sont calculées d'après les prévisions, ce ne sont pas des alertes officielles.":'The badges next to the icon show warnings (wind, thunderstorms, heavy rain, black ice, frost, cold, heat, fog, UV, pollution). Tap them for details. They are calculated from the forecast and are not official warnings.',
-'Touche ou survole un jour pour voir son détail.':'Tap or hover over a day to see its details.',
+
 "« Prochaines 48 heures » et « Prévisions sur 14 jours » se déplient d'un toucher.":'“Next 48 hours” and “14-day forecast” expand with a tap.',
 'Touche les coordonnées pour passer de WGS84 à Lambert 72 puis Lambert 2008.':'Tap the coordinates to switch from WGS84 to Lambert 72 and then Lambert 2008.',
 'Onglets : température, vent, pluie, nuages, radar pluie ou Windy (carte animée de Windy.com, avec choix de la couche en haut à droite).':'Tabs: temperature, wind, rain, clouds, rain radar or Windy (animated Windy.com map, with layer choice at top right).',
@@ -518,8 +519,11 @@ function coordTxt(p){
 function dayTip(i){
   const d=state.fc.daily,w=wmo(d.weather_code[i]);
   const row=(l,v)=>`<div><span>${l}</span><b>${v}</b></div>`;
+  const h=state.fc.hourly,P=[['Nuit',0],['Matin',6],['Après-midi',12],['Soir',18]].map(([l,s0])=>{const j=h.time.indexOf(d.time[i]+'T'+String(s0).padStart(2,'0')+':00');if(j<0||h.weather_code?.[j]==null)return '';
+    const blk=h.weather_code.slice(j,j+6).filter(v=>v!=null),c=Math.max(...blk),m=j+3,tp=h.temperature_2m[m];
+    return `<div title="${wmo(c)[0]}"><span>${l}</span>${icon(wmo(c)[1],h.is_day?.[m]===0)}<b>${tp==null?'—':Math.round(tp)+'°'}</b></div>`}).join('');
   return `<div class="tt-h">${icon(w[1],false)}<div><strong>${dayName(d.time[i],i)}</strong><br><span>${w[0]}</span></div></div>
-  <div class="tt-g">${row('Max / min',`${Math.round(d.temperature_2m_max[i])}° / ${Math.round(d.temperature_2m_min[i])}°`)}
+  ${P?`<div class="tt-p">${P}</div>`:''}<div class="tt-g">${row('Max / min',`${Math.round(d.temperature_2m_max[i])}° / ${Math.round(d.temperature_2m_min[i])}°`)}
   ${row('Pluie',`${(d.precipitation_sum[i]??0).toFixed(1)} mm`)}${row('Risque de pluie',`${d.precipitation_probability_max[i]??0} %`)}
   ${row('Vent max',`${Math.round(d.wind_speed_10m_max[i]??0)} km/h`)}${row('UV max',`${(d.uv_index_max[i]??0).toFixed(1)} · ${uvTxt(d.uv_index_max[i]??0)}`)}
   ${row('Soleil',`${fmtH(d.sunrise[i])} → ${fmtH(d.sunset[i])}`)}${(()=>{const a=moonAge(Date.parse(d.time[i]+'T22:00'));return row(Lg('Lune','Moon'),`${moonName(a)} · ${Math.round(moonIll(a)*100)} %`)})()}</div>`;
@@ -709,7 +713,7 @@ function alertsHtml(al){
   return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${a.space?SPC:ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
 }
 function setPinAlert(){const al=computeAlerts(),p=document.querySelector('.pin');if(p){p.classList.toggle('alert',al.length>0);p.style.setProperty('--c',al.length?ALV[al[0].lvl]:'')}}
-const APP_VERSION='1.6.6';
+const APP_VERSION='1.7.0';
 document.querySelectorAll('#ver,.appver').forEach(e=>e.textContent='Our Météo v'+APP_VERSION);
 const WINDY_KEY='';
 const wkey=()=>store.get('wkey')||WINDY_KEY;

@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.7.0 — 1er décembre 2026
+- Détail d'un jour : rangée d'icônes montrant l'évolution du temps (nuit, matin, après-midi, soir) avec la température.
+
 ## 1.6.6 — 30 novembre 2026
 - Graphique 48 h : info-bulle au survol (ou au toucher) avec le détail de l'heure (temps, température, pluie, vent, humidité, nuages, UV…).
 
