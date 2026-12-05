@@ -2,6 +2,11 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.9.0 — 5 décembre 2026
+- Nouveau bloc « Crues · rivière la plus proche » (débit GloFAS, niveau, courbe 10 jours + prévision 7 jours) et « Tsunami » (dernier séisme avec message tsunami, USGS).
+- Pastilles d'alerte « Crue » (seuils de retour 2 / 5 / 20 ans) et « Tsunami possible » (à moins de 3 000 km, dernières 24 h).
+- Bandeau « Dans le monde » : tsunamis possibles en tête.
+
 ## 1.8.2 — 5 décembre 2026
 - Carte, zones brûlées : couverture mondiale (GWIS) au lieu de l'Europe seule, et légende sous la carte.
 
