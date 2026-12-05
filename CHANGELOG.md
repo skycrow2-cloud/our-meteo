@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.7.1 — 5 décembre 2026
+- Bandeau « Dans le monde » : petite icône devant les tornades, les sécheresses (soleil) et les tempêtes (vent) ; les tornades sont libellées « Tornade ».
+
 ## 1.7.0 — 1er décembre 2026
 - Détail d'un jour : rangée d'icônes montrant l'évolution du temps (nuit, matin, après-midi, soir) avec la température.
 
