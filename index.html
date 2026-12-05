@@ -186,7 +186,7 @@ details.aqi{display:block;margin-top:8px;font-size:13px}details.aqi>summary{disp
     <h4>Lire la météo</h4>
     <ul><li>En haut : température, ressenti, max/min et mesures du moment (vent, humidité, pression, UV…).</li><li>Les pastilles à côté de l'icône signalent les alertes (vent, orages, fortes pluies, verglas, gel, froid, chaleur, brouillard, UV, pollution). Touche-les pour le détail. Elles sont calculées d'après les prévisions, ce ne sont pas des alertes officielles.</li><li>Touche ou survole un jour pour voir son détail, avec l'évolution du temps sur la journée (nuit, matin, après-midi, soir).</li><li>« Prochaines 48 heures » et « Prévisions sur 14 jours » se déplient d'un toucher.</li><li>Survole ou touche le graphique des 48 heures pour voir le détail de l'heure.</li><li>Touche les coordonnées pour passer de WGS84 à Lambert 72 puis Lambert 2008.</li><li>La phase de la Lune, son éclairement et la prochaine pleine ou nouvelle lune sont à côté de la qualité de l'air ; la phase de chaque jour est dans son détail.</li><li>Sous le Soleil et la Lune : le débit de la rivière la plus proche (modèle GloFAS de Copernicus) avec son niveau (normal, élevé, crue) et une courbe des 10 derniers jours et des 7 prochains ; le pointillé orange marque la crue qui revient en moyenne tous les 2 ans. À côté, le séisme le plus proche ayant donné lieu à un message tsunami ces 3 derniers jours (USGS / NOAA). Une pastille « Crue » ou « Tsunami possible » apparaît si une crue est prévue ou si un tsunami est signalé à moins de 3 000 km. Ce ne sont pas des alertes officielles.</li><li>En option dans ⚙ : alertes d'évènements spatiaux (pastilles violettes) pour les aurores possibles (indice Kp de la NOAA), les pics d'étoiles filantes et les éclipses.</li></ul>
     <h4>Dans le monde</h4>
-    <ul><li>Le bandeau sous la recherche fait défiler les évènements météo majeurs en cours : tsunamis possibles (séismes avec message tsunami, source USGS), cyclones, inondations, sécheresses et feux de forêt en alerte orange ou rouge (source GDACS, système d'alerte de l'ONU et de l'Union européenne). Survole-le pour l'arrêter, touche un évènement pour son rapport. S'il n'y en a aucun, il l'indique. Il se désactive dans ⚙.</li></ul>
+    <ul><li>Le bandeau sous la recherche fait défiler les évènements météo majeurs en cours : tsunamis possibles (séismes avec message tsunami, en tête), cyclones et inondations (tous niveaux), séismes, sécheresses et feux de forêt en alerte orange ou rouge (source GDACS, système d'alerte de l'ONU et de l'Union européenne). Survole-le pour l'arrêter, touche un évènement pour son rapport. S'il n'y en a aucun, il l'indique. Les autres séismes de magnitude 6 ou plus des 3 derniers jours (source USGS) suivent en fin de bandeau. Il se désactive dans ⚙.</li></ul>
     <h4>Qualité de l'air</h4>
     <ul><li>L'indice européen résume la pollution : 0–20 bon, 20–40 correct, 40–60 modéré, 60–80 médiocre, 80–100 très médiocre, au-delà extrêmement médiocre.</li><li>PM2.5 et PM10 : particules fines ; O₃ : ozone ; NO₂ : dioxyde d'azote (trafic) ; SO₂ : dioxyde de soufre (industrie). « Que signifient ces valeurs ? » sous la carte de l'air explique chacun, avec la recommandation de l'OMS.</li></ul>
     <h4>Carte</h4>
@@ -313,7 +313,7 @@ const EN={
 'Nouvelle lune':'New moon','Premier croissant':'Waxing crescent','Premier quartier':'First quarter','Gibbeuse croissante':'Waxing gibbous','Pleine lune':'Full moon','Gibbeuse décroissante':'Waning gibbous','Dernier quartier':'Last quarter','Dernier croissant':'Waning crescent',
 "L'indice européen résume la pollution : 0–20 bon, 20–40 correct, 40–60 modéré, 60–80 médiocre, 80–100 très médiocre, au-delà extrêmement médiocre.":'The European index sums up pollution: 0–20 good, 20–40 fair, 40–60 moderate, 60–80 poor, 80–100 very poor, above that extremely poor.',
 "PM2.5 et PM10 : particules fines ; O₃ : ozone ; NO₂ : dioxyde d'azote (trafic) ; SO₂ : dioxyde de soufre (industrie). « Que signifient ces valeurs ? » sous la carte de l'air explique chacun, avec la recommandation de l'OMS.":'PM2.5 and PM10: fine particles; O₃: ozone; NO₂: nitrogen dioxide (traffic); SO₂: sulphur dioxide (industry). “What do these values mean?” under the air card explains each one, with the WHO guideline.',
-"Le bandeau sous la recherche fait défiler les évènements météo majeurs en cours : tsunamis possibles (séismes avec message tsunami, source USGS), cyclones, inondations, sécheresses et feux de forêt en alerte orange ou rouge (source GDACS, système d'alerte de l'ONU et de l'Union européenne). Survole-le pour l'arrêter, touche un évènement pour son rapport. S'il n'y en a aucun, il l'indique. Il se désactive dans ⚙.":'The strip below the search box scrolls current major weather events: possible tsunamis (earthquakes with a tsunami message, source USGS), cyclones, floods, droughts and wildfires on orange or red alert (source GDACS, the UN and EU alert system). Hover to pause it, tap an event for its report. If there are none, it says so. It can be turned off in ⚙.',
+"Le bandeau sous la recherche fait défiler les évènements météo majeurs en cours : tsunamis possibles (séismes avec message tsunami, en tête), cyclones et inondations (tous niveaux), séismes, sécheresses et feux de forêt en alerte orange ou rouge (source GDACS, système d'alerte de l'ONU et de l'Union européenne). Survole-le pour l'arrêter, touche un évènement pour son rapport. S'il n'y en a aucun, il l'indique. Les autres séismes de magnitude 6 ou plus des 3 derniers jours (source USGS) suivent en fin de bandeau. Il se désactive dans ⚙.":'The strip below the search box scrolls current major weather events: possible tsunamis (earthquakes with a tsunami message, first), cyclones and floods (all levels), earthquakes, droughts and wildfires on orange or red alert (source GDACS, the UN and EU alert system). Hover to pause it, tap an event for its report. If there are none, it says so. Other magnitude 6+ earthquakes of the last 3 days (source USGS) follow at the end. It can be turned off in ⚙.',
 'Dans le monde':'Worldwide','Aucun évènement majeur en cours':'No major event under way','Bandeau des évènements météo majeurs dans le monde':'Strip of major weather events worldwide',
 'Données gratuites : Open-Meteo, RainViewer, Nominatim.':'Free data: Open-Meteo, RainViewer, Nominatim.','Android':'Android'
 };
@@ -728,7 +728,7 @@ function hazHtml(){
   return `<div class="card hazbar"><div class="sitem">${HZ_ICO.flood}${fl}</div><div class="sitem hzts">${HZ_ICO.wave}<div>${ts}</div></div></div>`;
 }
 /* ---------- Bandeau : évènements météo majeurs dans le monde (GDACS, repli NASA EONET) ---------- */
-const TK_TYPES={TS:['Tsunami possible','Possible tsunami'],TC:['Cyclone tropical','Tropical cyclone'],FL:['Inondations','Floods'],DR:['Sécheresse','Drought'],WF:['Feux de forêt','Wildfires'],
+const TK_TYPES={TS:['Tsunami possible','Possible tsunami'],TC:['Cyclone tropical','Tropical cyclone'],EQ:['Séisme','Earthquake'],FL:['Inondations','Floods'],DR:['Sécheresse','Drought'],WF:['Feux de forêt','Wildfires'],
   severeStorms:['Tempête','Severe storm'],floods:['Inondations','Floods'],snow:['Neige','Snow'],tempExtremes:['Températures extrêmes','Extreme temperatures'],dustHaze:['Poussières','Dust and haze'],volcanoes:['Volcan','Volcano']};
 const TK_ICO={
   tornado:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18M5 8h14M7 12h10M10 16h6M12 20h2"/></svg>',
@@ -740,9 +740,10 @@ const TK_ICO={
   temp:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 17.5V9"/></svg>',
   dust:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h12M6 13h14M3 17h10"/><circle cx="19" cy="9" r=".6"/><circle cx="18" cy="17" r=".6"/></svg>',
   wave:'<svg viewBox="0 0 24 24" aria-hidden="true">'+WAVE_P+'</svg>',
+  quake:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l2-5 3 11 3-14 3 10 2-2h3"/></svg>',
   volcano:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21l6-10h8l6 10z"/><path d="M10 7l-1-3M14 7l1-3M12 6V2"/></svg>'};
 // Icône selon le type (le niveau d'alerte reste dans l'info-bulle) ; « tornado » dans le titre → tornade
-const TK_ICO_T={TS:'wave',TC:'tornado',DR:'sun',severeStorms:'wind',FL:'flood',floods:'flood',WF:'fire',snow:'snow',tempExtremes:'temp',dustHaze:'dust',volcanoes:'volcano'};
+const TK_ICO_T={TS:'wave',EQ:'quake',TC:'tornado',DR:'sun',severeStorms:'wind',FL:'flood',floods:'flood',WF:'fire',snow:'snow',tempExtremes:'temp',dustHaze:'dust',volcanoes:'volcano'};
 const tkIco=it=>TK_ICO[/tornad/i.test(it.name||'')?'tornado':TK_ICO_T[it.type]]||'';
 const TK_LV={Red:['#e5484d','rouge','red'],Orange:['#ff8a00','orange','orange'],Green:['#6ebe78','verte','green']};
 const tickerOn=()=>store.get('ticker')!==false;
@@ -754,16 +755,18 @@ addEventListener('resize',()=>{clearTimeout(tkSize.t);tkSize.t=setTimeout(tkSize
 const regionName=(iso2,fallback)=>{try{return iso2?new Intl.DisplayNames([LANG],{type:'region'}).of(iso2.toUpperCase()):fallback}catch(e){return fallback}};
 async function tkGdacs(){
   const d=n=>new Date(Date.now()-n*864e5).toISOString().slice(0,10);
-  const j=await fetch(`https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=TC;FL;DR;WF&alertlevel=green;orange;red&fromdate=${d(14)}&todate=${d(-1)}`).then(r=>{if(!r.ok)throw 0;return r.json()});
+  const j=await fetch(`https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=TC;FL;DR;WF;EQ&alertlevel=green;orange;red&fromdate=${d(14)}&todate=${d(-1)}`).then(r=>{if(!r.ok)throw 0;return r.json()});
   const now=Date.now();
-  return (j.features||[]).map(f=>f.properties||{}).filter(p=>{
+  return (j.features||[]).map(f=>({...f.properties,_c:f.geometry?.coordinates})).filter(p=>{
     const lv=p.alertlevel,cur=String(p.iscurrent)==='true'||Date.parse(p.todate)>now-3*864e5;
-    return cur&&(p.eventtype==='TC'?true:lv==='Orange'||lv==='Red');
+    // Cyclones et inondations : tous niveaux ; séismes, sécheresses, feux : orange ou rouge
+    return cur&&(p.eventtype==='TC'||p.eventtype==='FL'?true:lv==='Orange'||lv==='Red');
   }).map(p=>{
     const ac=(p.affectedcountries||[])[0]||{},where=regionName(ac.iso2,p.country||ac.countryname||'');
     const wind=(String(p.severitydata?.severitytext||'').match(/(\d+)\s*km\/h/)||[])[1];
-    const nm=p.eventtype==='TC'?String(p.eventname||p.name||'').replace(/-\d+$/,''):'';
-    return {lv:p.alertlevel,type:p.eventtype,name:nm,where,extra:wind?Lg(`vents jusqu'à ${wind} km/h`,`winds up to ${wind} km/h`):'',url:p.url?.report||'https://www.gdacs.org/',t:Date.parse(p.fromdate)||0};
+    const mg=p.eventtype==='EQ'?+p.severitydata?.severity:NaN;
+    const nm=p.eventtype==='TC'?String(p.eventname||p.name||'').replace(/-\d+$/,''):isFinite(mg)?'M'+mg.toFixed(1):'';
+    return {lv:p.alertlevel,type:p.eventtype,name:nm,where,extra:wind?Lg(`vents jusqu'à ${wind} km/h`,`winds up to ${wind} km/h`):'',url:p.url?.report||'https://www.gdacs.org/',t:Date.parse(p.fromdate)||0,lat:p._c?.[1],lon:p._c?.[0]};
   }).sort((a,b)=>(b.lv==='Red')-(a.lv==='Red')||(b.lv==='Orange')-(a.lv==='Orange')||b.t-a.t);
 }
 async function tkEonet(){
@@ -776,8 +779,12 @@ async function loadTicker(){
   let items=[],src='GDACS',ok=false;
   try{items=await tkGdacs();ok=true}catch(e){}
   if(!items.length){try{items=await tkEonet();src='NASA EONET';ok=true}catch(e){}}
-  // Tsunamis possibles (séismes avec message tsunami, USGS) en tête
-  try{const ts=(await quakes()).filter(e=>e.ts).map(e=>({lv:e.mag>=7.5?'Red':'Orange',type:'TS',name:'M'+e.mag.toFixed(1),where:e.place,extra:'',url:e.url,t:e.t}));if(ts.length){items=ts.concat(items);ok=true}}catch(e){}
+  // Séismes M6+ (USGS) : tsunamis possibles en tête, autres séismes en fin ; doublons GDACS retirés
+  try{const q=await quakes(),same=(a,b)=>Math.abs(a.t-b.t)<36e5&&a.lat!=null&&kmTo(a.lat,a.lon,b.lat,b.lon)<300;
+    const ts=q.filter(e=>e.ts).map(e=>({lv:e.mag>=7.5?'Red':'Orange',type:'TS',name:'M'+e.mag.toFixed(1),where:e.place,extra:'',url:e.url,t:e.t}));
+    items=items.filter(it=>!(it.type==='EQ'&&q.some(e=>e.ts&&same(it,e))));
+    const eq=q.filter(e=>!e.ts&&!items.some(it=>it.type==='EQ'&&same(it,e))).map(e=>({lv:e.mag>=7?'Orange':'Green',type:'EQ',name:'M'+e.mag.toFixed(1),where:e.place,extra:'',url:e.url,t:e.t}));
+    if(ts.length||eq.length){items=ts.concat(items,eq);ok=true}}catch(e){}
   tkTimer=setTimeout(loadTicker,30*60e3);
   if(!items.length){
     // Aucune source joignable : bandeau masqué ; sources OK mais rien en cours : message fixe
@@ -802,7 +809,7 @@ function alertsHtml(al){
   return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${a.space?SPC:ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
 }
 function setPinAlert(){const al=computeAlerts(),p=document.querySelector('.pin');if(p){p.classList.toggle('alert',al.length>0);p.style.setProperty('--c',al.length?ALV[al[0].lvl]:'')}}
-const APP_VERSION='1.9.0';
+const APP_VERSION='1.10.0';
 document.querySelectorAll('#ver,.appver').forEach(e=>e.textContent='Our Météo v'+APP_VERSION);
 const WINDY_KEY='';
 const wkey=()=>store.get('wkey')||WINDY_KEY;

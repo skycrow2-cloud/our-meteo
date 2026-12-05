@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.10.0 — 5 décembre 2026
+- Bandeau « Dans le monde » : inondations de tous niveaux (y compris vertes), séismes GDACS en alerte orange/rouge et autres séismes M6+ des 3 derniers jours (USGS), sans doublons ; nouvelle icône séisme.
+
 ## 1.9.0 — 5 décembre 2026
 - Nouveau bloc « Crues · rivière la plus proche » (débit GloFAS, niveau, courbe 10 jours + prévision 7 jours) et « Tsunami » (dernier séisme avec message tsunami, USGS).
 - Pastilles d'alerte « Crue » (seuils de retour 2 / 5 / 20 ans) et « Tsunami possible » (à moins de 3 000 km, dernières 24 h).
