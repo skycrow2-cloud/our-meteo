@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.8.0 — 5 décembre 2026
+- Carte : nouvel onglet « Feux actifs » (🔥) avec les points chauds détectés par satellite hier et aujourd'hui (NASA FIRMS / GIBS, sans clé).
+
 ## 1.7.3 — 5 décembre 2026
 - Bandeau « Dans le monde » : le point de couleur est remplacé par une icône pour chaque type d'évènement (inondations, feux, neige, volcan…) ; le niveau d'alerte reste dans l'info-bulle.
 

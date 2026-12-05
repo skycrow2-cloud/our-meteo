@@ -188,7 +188,7 @@ details.aqi{display:block;margin-top:8px;font-size:13px}details.aqi>summary{disp
     <h4>Qualité de l'air</h4>
     <ul><li>L'indice européen résume la pollution : 0–20 bon, 20–40 correct, 40–60 modéré, 60–80 médiocre, 80–100 très médiocre, au-delà extrêmement médiocre.</li><li>PM2.5 et PM10 : particules fines ; O₃ : ozone ; NO₂ : dioxyde d'azote (trafic) ; SO₂ : dioxyde de soufre (industrie). « Que signifient ces valeurs ? » sous la carte de l'air explique chacun, avec la recommandation de l'OMS.</li></ul>
     <h4>Carte</h4>
-    <ul><li>Onglets : température, vent, pluie, nuages, radar pluie ou Windy (carte animée de Windy.com, avec choix de la couche en haut à droite).</li><li>▶ fait défiler les prévisions heure par heure sur 48 h ; le curseur choisit l'heure.</li><li>Les frontières des pays sont tracées en pointillés par-dessus les couleurs.</li></ul>
+    <ul><li>Onglets : température, vent, pluie, nuages, radar pluie ou Windy (carte animée de Windy.com, avec choix de la couche en haut à droite).</li><li>Feux actifs : points chauds détectés par satellite (NASA FIRMS) hier et aujourd'hui ; zoome sur une région pour les voir.</li><li>▶ fait défiler les prévisions heure par heure sur 48 h ; le curseur choisit l'heure.</li><li>Les frontières des pays sont tracées en pointillés par-dessus les couleurs.</li></ul>
     <h4>Webcams</h4>
     <ul><li>Les webcams publiques les plus proches (30 km) se trouvent sous la qualité de l'air, dans un volet à déplier : flèche verte s'il y en a, rouge sinon. Touche une image pour la voir en grand avec son historique de la journée.</li><li>Il faut une clé gratuite Windy : crée-la sur api.windy.com/keys puis colle-la dans ⚙.</li></ul>
     <h4>Réglages</h4>
@@ -225,7 +225,7 @@ details.aqi{display:block;margin-top:8px;font-size:13px}details.aqi>summary{disp
   </header>
   <div id="ticker" class="ticker" hidden></div>
   <div id="app"><div class="msg">Chargement…</div></div>
-  <footer>Données : <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (prévisions, air, pollens) · noms de lieux <a href="https://nominatim.openstreetmap.org/" target="_blank" rel="noopener">Nominatim</a> · radar <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> · fond de carte © Esri, OpenStreetMap. Gratuit, usage non commercial.<br><span id="ver"></span> · © 2026 A. Legat. Tous droits réservés.</footer>
+  <footer>Données : <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (prévisions, air, pollens) · noms de lieux <a href="https://nominatim.openstreetmap.org/" target="_blank" rel="noopener">Nominatim</a> · radar <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> · feux <a href="https://firms.modaps.eosdis.nasa.gov/" target="_blank" rel="noopener">NASA FIRMS</a> · fond de carte © Esri, OpenStreetMap. Gratuit, usage non commercial.<br><span id="ver"></span> · © 2026 A. Legat. Tous droits réservés.</footer>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.11.0/proj4.js"></script>
@@ -260,7 +260,7 @@ const EN={
 "Calculée d'après les prévisions, pas une alerte officielle.":'Calculated from the forecast, not an official warning.',
 // Sections
 'Prévisions à 7 jours':'7-day forecast','Carte':'Map','Prochaines 48 heures':'Next 48 hours','Prévisions sur 14 jours':'14-day forecast','Pollens':'Pollen','Webcams à proximité':'Nearby webcams',
-'Température':'Temperature','Vent':'Wind','Radar pluie':'Rain radar','UV':'UV','Visibilité':'Visibility','Ressentie':'Feels like','Cumul (mm)':'Total (mm)','Probabilité (%)':'Probability (%)',
+'Température':'Temperature','Vent':'Wind','Radar pluie':'Rain radar','Feux actifs':'Active fires','UV':'UV','Visibilité':'Visibility','Ressentie':'Feels like','Cumul (mm)':'Total (mm)','Probabilité (%)':'Probability (%)',
 'Vent moyen':'Average wind','Rafales':'Gusts','Humidité relative':'Relative humidity','Couverture nuageuse':'Cloud cover','Pression niveau mer':'Sea-level pressure',
 'Lecture':'Play','Couche Windy':'Windy layer','Radar':'Radar','Heure':'Time','Maintenant':'Now',
 "Cliquez sur la carte pour afficher la météo de ce point. Survolez la carte pour lire la valeur d'un point. ▶ fait défiler les prévisions heure par heure sur 48 h.":'Click the map to show the weather at that point. Hover over the map to read the value at a point. ▶ plays the hour-by-hour forecast over 48 h.',
@@ -281,7 +281,7 @@ const EN={
 'Trop de demandes en peu de temps':'Too many requests in a short time','Le service gratuit Open-Meteo limite le nombre de requêtes par minute.':'The free Open-Meteo service limits the number of requests per minute.',
 'Chargement…':'Loading…',
 // Pied de page
-'Données :':'Data:','(prévisions, air, pollens) · noms de lieux':'(forecast, air, pollen) · place names','· radar':'· radar',
+'Données :':'Data:','(prévisions, air, pollens) · noms de lieux':'(forecast, air, pollen) · place names','· radar':'· radar','· feux':'· fires',
 '· fond de carte © Esri, OpenStreetMap. Gratuit, usage non commercial.':'· basemap © Esri, OpenStreetMap. Free, non-commercial use.',
 '· © 2026 A. Legat. Tous droits réservés.':'· © 2026 A. Legat. All rights reserved.',
 // Aide
@@ -293,6 +293,7 @@ const EN={
 
 "« Prochaines 48 heures » et « Prévisions sur 14 jours » se déplient d'un toucher.":'“Next 48 hours” and “14-day forecast” expand with a tap.',
 'Touche les coordonnées pour passer de WGS84 à Lambert 72 puis Lambert 2008.':'Tap the coordinates to switch from WGS84 to Lambert 72 and then Lambert 2008.',
+'Feux actifs : points chauds détectés par satellite (NASA FIRMS) hier et aujourd\'hui ; zoome sur une région pour les voir.':'Active fires: hot spots detected by satellite (NASA FIRMS) yesterday and today; zoom in on a region to see them.',
 'Onglets : température, vent, pluie, nuages, radar pluie ou Windy (carte animée de Windy.com, avec choix de la couche en haut à droite).':'Tabs: temperature, wind, rain, clouds, rain radar or Windy (animated Windy.com map, with layer choice at top right).',
 "▶ fait défiler les prévisions heure par heure sur 48 h ; le curseur choisit l'heure.":'▶ plays the hour-by-hour forecast over 48 h; the slider picks the time.',
 "Les frontières des pays sont tracées en pointillés par-dessus les couleurs.":'Country borders are drawn as dashed lines over the colours.',
@@ -409,6 +410,7 @@ const LAYERS={
   rain:{l:'Pluie',k:'precipitation',u:' mm',stops:[[0.05,[120,190,255]],[.5,[40,120,245]],[1.5,[73,182,196]],[3,[255,205,60]],[6,[232,140,40]],[12,[217,60,60]]]},
   cloud:{l:'Nuages',k:'cloud_cover',u:' %',stops:[[0,[0,0,0]],[100,[0,0,0]]]},
   radar:{l:'Radar pluie'},
+  fire:{l:'Feux actifs'},
   windy:{l:'© Windy'}
 };
 
@@ -726,7 +728,7 @@ function alertsHtml(al){
   return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${a.space?SPC:ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
 }
 function setPinAlert(){const al=computeAlerts(),p=document.querySelector('.pin');if(p){p.classList.toggle('alert',al.length>0);p.style.setProperty('--c',al.length?ALV[al[0].lvl]:'')}}
-const APP_VERSION='1.7.3';
+const APP_VERSION='1.8.0';
 document.querySelectorAll('#ver,.appver').forEach(e=>e.textContent='Our Météo v'+APP_VERSION);
 const WINDY_KEY='';
 const wkey=()=>store.get('wkey')||WINDY_KEY;
@@ -830,6 +832,7 @@ function draw(){
 const ro=new ResizeObserver(()=>draw());
 
 /* ---------- Carte ---------- */
+let fireLayers=[];
 let map,base,grid,pin,radar={frames:[],layers:{},idx:0,timer:null,host:''},mtimer;
 let labels;
 function setBase(){
@@ -866,7 +869,7 @@ function initMap(){
   map.on('click',e=>load({name:'Position',sub:'',lat:+e.latlng.lat.toFixed(5),lon:+e.latlng.lng.toFixed(5)}));
   refreshLayer();
 }
-const LICO={temp:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 17.5V9"/></svg>',wind:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h10.5a2.5 2.5 0 1 0-2.5-2.5"/><path d="M3 12h15.5a2.5 2.5 0 1 1-2.5 2.5"/><path d="M3 16h7"/></svg>',rain:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.6 1.5A3.3 3.3 0 0 1 17 15"/><path d="M9 18l-1 2.5M13 18l-1 2.5M17 18l-1 2.5"/></svg>',cloud:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.6 1.6A3.7 3.7 0 0 1 17.5 18z"/></svg>',radar:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.6"/><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7a5 5 0 1 0 5 5"/><path d="M12 12l6.5-6.5"/></svg>'};
+const LICO={fire:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-4-3-6.5-4-10-2 2-2.5 4-2.5 5.5C11 9 10 7.5 10 5.5 7 8 5 11 5 15a7 7 0 0 0 7 7z"/><path d="M12 22a3 3 0 0 0 3-3c0-2-1.5-3-3-5-1.5 2-3 3-3 5a3 3 0 0 0 3 3z"/></svg>',temp:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 17.5V9"/></svg>',wind:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h10.5a2.5 2.5 0 1 0-2.5-2.5"/><path d="M3 12h15.5a2.5 2.5 0 1 1-2.5 2.5"/><path d="M3 16h7"/></svg>',rain:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.6 1.5A3.3 3.3 0 0 1 17 15"/><path d="M9 18l-1 2.5M13 18l-1 2.5M17 18l-1 2.5"/></svg>',cloud:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.6 1.6A3.7 3.7 0 0 1 17.5 18z"/></svg>',radar:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.6"/><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7a5 5 0 1 0 5 5"/><path d="M12 12l6.5-6.5"/></svg>'};
 const WOV=[['wind','Vent'],['gust','Rafales'],['rain','Pluie'],['temp','Température'],['clouds','Nuages'],['pressure','Pression'],['radar','Radar']];
 function showWindy(on){
   const box=$('.mapbox');if(!box)return;let w=box.querySelector('.windy');
@@ -888,10 +891,10 @@ function setWindySrc(w){
 function refreshLayer(){
   const wy=state.layer==='windy';showWindy(wy);
   if(!map)return;
-  stopRadar();windStop();if(state.layer==='radar'||wy)stopPlay();Object.values(radar.layers).forEach(l=>map.removeLayer(l));radar.layers={};grid.clearLayers();wxImg=null;labelGrp=null;
+  stopRadar();windStop();if(state.layer==='radar'||state.layer==='fire'||wy)stopPlay();Object.values(radar.layers).forEach(l=>map.removeLayer(l));radar.layers={};grid.clearLayers();wxImg=null;labelGrp=null;fireLayers.forEach(l=>map.removeLayer(l));fireLayers=[];
   $('.mapbox')?.classList.toggle('clouds',state.layer==='cloud');
   if(wy){setBar({},'');return}
-  if(state.layer==='radar')startRadar();else loadGrid();
+  if(state.layer==='radar')startRadar();else if(state.layer==='fire')startFire();else loadGrid();
 }
 /* Champ météo continu : grille Open-Meteo interpolée et peinte comme une image */
 let gridData=null,wxImg=null,hoverBox=null;
@@ -1059,6 +1062,12 @@ function showFrame(i){
   Object.entries(radar.layers).forEach(([p,l])=>l.setOpacity(p===f.path?.75:0));
   radar.idx=i;const d=new Date(f.time*1000),rt=$('#rt'),rr=$('#rr');if(rr)rr.value=i;
   if(rt)rt.textContent=d.toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'})+(f.time*1000>Date.now()?' (prévision)':'');
+}
+/* Feux actifs : détections satellite VIIRS (NASA FIRMS via GIBS, sans clé) d'hier et d'aujourd'hui (UTC) */
+function startFire(){
+  const day=n=>new Date(Date.now()-n*864e5).toISOString().slice(0,10);
+  fireLayers=[1,0].map(n=>L.tileLayer.wms('https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi',{layers:'VIIRS_NOAA20_Thermal_Anomalies_375m_All,VIIRS_NOAA21_Thermal_Anomalies_375m_All',format:'image/png',transparent:true,version:'1.1.1',time:day(n),opacity:.95,attribution:'Feux © NASA FIRMS / GIBS'}).addTo(map));
+  setBar({},`<span>${Lg('Points chauds détectés par satellite (VIIRS) hier et aujourd\'hui. Zoome pour mieux les voir.','Hot spots detected by satellite (VIIRS) yesterday and today. Zoom in to see them better.')}</span>`);
 }
 function stopRadar(){clearInterval(radar.timer);radar.timer=null}
 /* ---------- Thèmes : clair, gris, sombre (comme GPX 3D) ---------- */
