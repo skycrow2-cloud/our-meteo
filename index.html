@@ -188,7 +188,7 @@ details.aqi{display:block;margin-top:8px;font-size:13px}details.aqi>summary{disp
     <h4>Qualité de l'air</h4>
     <ul><li>L'indice européen résume la pollution : 0–20 bon, 20–40 correct, 40–60 modéré, 60–80 médiocre, 80–100 très médiocre, au-delà extrêmement médiocre.</li><li>PM2.5 et PM10 : particules fines ; O₃ : ozone ; NO₂ : dioxyde d'azote (trafic) ; SO₂ : dioxyde de soufre (industrie). « Que signifient ces valeurs ? » sous la carte de l'air explique chacun, avec la recommandation de l'OMS.</li></ul>
     <h4>Carte</h4>
-    <ul><li>Onglets : température, vent, pluie, nuages, radar pluie ou Windy (carte animée de Windy.com, avec choix de la couche en haut à droite).</li><li>Feux actifs : points chauds détectés par satellite (NASA FIRMS) hier et aujourd'hui ; zoome sur une région pour les voir.</li><li>▶ fait défiler les prévisions heure par heure sur 48 h ; le curseur choisit l'heure.</li><li>Les frontières des pays sont tracées en pointillés par-dessus les couleurs.</li></ul>
+    <ul><li>Onglets : température, vent, pluie, nuages, radar pluie ou Windy (carte animée de Windy.com, avec choix de la couche en haut à droite).</li><li>Zones brûlées : feux de végétation des 30 derniers jours cartographiés par EFFIS (Europe, Moyen-Orient, Afrique du Nord) ; zoome pour voir leur contour.</li><li>▶ fait défiler les prévisions heure par heure sur 48 h ; le curseur choisit l'heure.</li><li>Les frontières des pays sont tracées en pointillés par-dessus les couleurs.</li></ul>
     <h4>Webcams</h4>
     <ul><li>Les webcams publiques les plus proches (30 km) se trouvent sous la qualité de l'air, dans un volet à déplier : flèche verte s'il y en a, rouge sinon. Touche une image pour la voir en grand avec son historique de la journée.</li><li>Il faut une clé gratuite Windy : crée-la sur api.windy.com/keys puis colle-la dans ⚙.</li></ul>
     <h4>Réglages</h4>
@@ -225,7 +225,7 @@ details.aqi{display:block;margin-top:8px;font-size:13px}details.aqi>summary{disp
   </header>
   <div id="ticker" class="ticker" hidden></div>
   <div id="app"><div class="msg">Chargement…</div></div>
-  <footer>Données : <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (prévisions, air, pollens) · noms de lieux <a href="https://nominatim.openstreetmap.org/" target="_blank" rel="noopener">Nominatim</a> · radar <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> · feux <a href="https://firms.modaps.eosdis.nasa.gov/" target="_blank" rel="noopener">NASA FIRMS</a> · fond de carte © Esri, OpenStreetMap. Gratuit, usage non commercial.<br><span id="ver"></span> · © 2026 A. Legat. Tous droits réservés.</footer>
+  <footer>Données : <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (prévisions, air, pollens) · noms de lieux <a href="https://nominatim.openstreetmap.org/" target="_blank" rel="noopener">Nominatim</a> · radar <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> · feux <a href="https://forest-fire.emergency.copernicus.eu/" target="_blank" rel="noopener">EFFIS</a> · fond de carte © Esri, OpenStreetMap. Gratuit, usage non commercial.<br><span id="ver"></span> · © 2026 A. Legat. Tous droits réservés.</footer>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.11.0/proj4.js"></script>
@@ -260,7 +260,7 @@ const EN={
 "Calculée d'après les prévisions, pas une alerte officielle.":'Calculated from the forecast, not an official warning.',
 // Sections
 'Prévisions à 7 jours':'7-day forecast','Carte':'Map','Prochaines 48 heures':'Next 48 hours','Prévisions sur 14 jours':'14-day forecast','Pollens':'Pollen','Webcams à proximité':'Nearby webcams',
-'Température':'Temperature','Vent':'Wind','Radar pluie':'Rain radar','Feux actifs':'Active fires','UV':'UV','Visibilité':'Visibility','Ressentie':'Feels like','Cumul (mm)':'Total (mm)','Probabilité (%)':'Probability (%)',
+'Température':'Temperature','Vent':'Wind','Radar pluie':'Rain radar','Zones brûlées':'Burnt areas','UV':'UV','Visibilité':'Visibility','Ressentie':'Feels like','Cumul (mm)':'Total (mm)','Probabilité (%)':'Probability (%)',
 'Vent moyen':'Average wind','Rafales':'Gusts','Humidité relative':'Relative humidity','Couverture nuageuse':'Cloud cover','Pression niveau mer':'Sea-level pressure',
 'Lecture':'Play','Couche Windy':'Windy layer','Radar':'Radar','Heure':'Time','Maintenant':'Now',
 "Cliquez sur la carte pour afficher la météo de ce point. Survolez la carte pour lire la valeur d'un point. ▶ fait défiler les prévisions heure par heure sur 48 h.":'Click the map to show the weather at that point. Hover over the map to read the value at a point. ▶ plays the hour-by-hour forecast over 48 h.',
@@ -293,7 +293,7 @@ const EN={
 
 "« Prochaines 48 heures » et « Prévisions sur 14 jours » se déplient d'un toucher.":'“Next 48 hours” and “14-day forecast” expand with a tap.',
 'Touche les coordonnées pour passer de WGS84 à Lambert 72 puis Lambert 2008.':'Tap the coordinates to switch from WGS84 to Lambert 72 and then Lambert 2008.',
-'Feux actifs : points chauds détectés par satellite (NASA FIRMS) hier et aujourd\'hui ; zoome sur une région pour les voir.':'Active fires: hot spots detected by satellite (NASA FIRMS) yesterday and today; zoom in on a region to see them.',
+'Zones brûlées : feux de végétation des 30 derniers jours cartographiés par EFFIS (Europe, Moyen-Orient, Afrique du Nord) ; zoome pour voir leur contour.':'Burnt areas: wildfires of the last 30 days mapped by EFFIS (Europe, Middle East, North Africa); zoom in to see their outline.',
 'Onglets : température, vent, pluie, nuages, radar pluie ou Windy (carte animée de Windy.com, avec choix de la couche en haut à droite).':'Tabs: temperature, wind, rain, clouds, rain radar or Windy (animated Windy.com map, with layer choice at top right).',
 "▶ fait défiler les prévisions heure par heure sur 48 h ; le curseur choisit l'heure.":'▶ plays the hour-by-hour forecast over 48 h; the slider picks the time.',
 "Les frontières des pays sont tracées en pointillés par-dessus les couleurs.":'Country borders are drawn as dashed lines over the colours.',
@@ -410,7 +410,7 @@ const LAYERS={
   rain:{l:'Pluie',k:'precipitation',u:' mm',stops:[[0.05,[120,190,255]],[.5,[40,120,245]],[1.5,[73,182,196]],[3,[255,205,60]],[6,[232,140,40]],[12,[217,60,60]]]},
   cloud:{l:'Nuages',k:'cloud_cover',u:' %',stops:[[0,[0,0,0]],[100,[0,0,0]]]},
   radar:{l:'Radar pluie'},
-  fire:{l:'Feux actifs'},
+  fire:{l:'Zones brûlées'},
   windy:{l:'© Windy'}
 };
 
@@ -728,7 +728,7 @@ function alertsHtml(al){
   return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${a.space?SPC:ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
 }
 function setPinAlert(){const al=computeAlerts(),p=document.querySelector('.pin');if(p){p.classList.toggle('alert',al.length>0);p.style.setProperty('--c',al.length?ALV[al[0].lvl]:'')}}
-const APP_VERSION='1.8.0';
+const APP_VERSION='1.8.1';
 document.querySelectorAll('#ver,.appver').forEach(e=>e.textContent='Our Météo v'+APP_VERSION);
 const WINDY_KEY='';
 const wkey=()=>store.get('wkey')||WINDY_KEY;
@@ -1063,11 +1063,10 @@ function showFrame(i){
   radar.idx=i;const d=new Date(f.time*1000),rt=$('#rt'),rr=$('#rr');if(rr)rr.value=i;
   if(rt)rt.textContent=d.toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'})+(f.time*1000>Date.now()?' (prévision)':'');
 }
-/* Feux actifs : détections satellite VIIRS (NASA FIRMS via GIBS, sans clé) d'hier et d'aujourd'hui (UTC) */
+/* Zones brûlées : feux de végétation des 30 derniers jours cartographiés par EFFIS (Copernicus, WMS sans clé) */
 function startFire(){
-  const day=n=>new Date(Date.now()-n*864e5).toISOString().slice(0,10);
-  fireLayers=[1,0].map(n=>L.tileLayer.wms('https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi',{layers:'VIIRS_NOAA20_Thermal_Anomalies_375m_All,VIIRS_NOAA21_Thermal_Anomalies_375m_All',format:'image/png',transparent:true,version:'1.1.1',time:day(n),opacity:.95,attribution:'Feux © NASA FIRMS / GIBS'}).addTo(map));
-  setBar({},`<span>${Lg('Points chauds détectés par satellite (VIIRS) hier et aujourd\'hui. Zoome pour mieux les voir.','Hot spots detected by satellite (VIIRS) yesterday and today. Zoom in to see them better.')}</span>`);
+  fireLayers=[L.tileLayer.wms('https://maps.effis.emergency.copernicus.eu/effis',{layers:'modis.ba.month',format:'image/png',transparent:true,version:'1.1.1',opacity:.9,attribution:'Zones brûlées © EFFIS / Copernicus'}).addTo(map)];
+  setBar({},`<span>${Lg('Feux de végétation des 30 derniers jours (EFFIS : Europe, Moyen-Orient, Afrique du Nord). Zoome pour voir leur contour.','Wildfires of the last 30 days (EFFIS: Europe, Middle East, North Africa). Zoom in to see their outline.')}</span>`);
 }
 function stopRadar(){clearInterval(radar.timer);radar.timer=null}
 /* ---------- Thèmes : clair, gris, sombre (comme GPX 3D) ---------- */

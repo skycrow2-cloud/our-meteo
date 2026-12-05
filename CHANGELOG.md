@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.8.1 — 5 décembre 2026
+- Carte : l'onglet feux montre désormais les zones brûlées des 30 derniers jours (EFFIS / Copernicus) au lieu de tous les points chauds satellite (qui incluaient torchères et usines).
+
 ## 1.8.0 — 5 décembre 2026
 - Carte : nouvel onglet « Feux actifs » (🔥) avec les points chauds détectés par satellite hier et aujourd'hui (NASA FIRMS / GIBS, sans clé).
 
