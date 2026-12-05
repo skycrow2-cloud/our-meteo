@@ -49,6 +49,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 .stat b{display:block;font-size:17px;white-space:nowrap}.stat span{font-size:13px;color:var(--mut)}
 h2{font-size:18px;margin:14px 0 6px;color:var(--acc)}
 .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.fleg{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px}.fleg span{display:inline-flex;align-items:center;gap:6px}.fleg i{width:11px;height:11px;flex:none}.fleg .fp{background:#ff0000}.fleg .fz{background:#a52a2a;border:2px solid #5a1010;border-radius:3px}
 .tabs .lt{display:inline-grid;place-items:center;width:44px;padding:0}.tabs .lt svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.tabs .lw{margin-left:auto;font-weight:700}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
 .tabs button{flex:none}.tabs button[aria-selected=true]{background:var(--acc-soft);color:var(--acc);border-color:var(--acc)}
@@ -188,7 +189,7 @@ details.aqi{display:block;margin-top:8px;font-size:13px}details.aqi>summary{disp
     <h4>Qualité de l'air</h4>
     <ul><li>L'indice européen résume la pollution : 0–20 bon, 20–40 correct, 40–60 modéré, 60–80 médiocre, 80–100 très médiocre, au-delà extrêmement médiocre.</li><li>PM2.5 et PM10 : particules fines ; O₃ : ozone ; NO₂ : dioxyde d'azote (trafic) ; SO₂ : dioxyde de soufre (industrie). « Que signifient ces valeurs ? » sous la carte de l'air explique chacun, avec la recommandation de l'OMS.</li></ul>
     <h4>Carte</h4>
-    <ul><li>Onglets : température, vent, pluie, nuages, radar pluie ou Windy (carte animée de Windy.com, avec choix de la couche en haut à droite).</li><li>Zones brûlées : feux de végétation des 30 derniers jours cartographiés par EFFIS (Europe, Moyen-Orient, Afrique du Nord) ; zoome pour voir leur contour.</li><li>▶ fait défiler les prévisions heure par heure sur 48 h ; le curseur choisit l'heure.</li><li>Les frontières des pays sont tracées en pointillés par-dessus les couleurs.</li></ul>
+    <ul><li>Onglets : température, vent, pluie, nuages, radar pluie ou Windy (carte animée de Windy.com, avec choix de la couche en haut à droite).</li><li>Zones brûlées : feux de végétation des 30 derniers jours dans le monde entier (GWIS / Copernicus). Vue éloignée : un carré rouge par feu ; en zoomant : la surface brûlée.</li><li>▶ fait défiler les prévisions heure par heure sur 48 h ; le curseur choisit l'heure.</li><li>Les frontières des pays sont tracées en pointillés par-dessus les couleurs.</li></ul>
     <h4>Webcams</h4>
     <ul><li>Les webcams publiques les plus proches (30 km) se trouvent sous la qualité de l'air, dans un volet à déplier : flèche verte s'il y en a, rouge sinon. Touche une image pour la voir en grand avec son historique de la journée.</li><li>Il faut une clé gratuite Windy : crée-la sur api.windy.com/keys puis colle-la dans ⚙.</li></ul>
     <h4>Réglages</h4>
@@ -225,7 +226,7 @@ details.aqi{display:block;margin-top:8px;font-size:13px}details.aqi>summary{disp
   </header>
   <div id="ticker" class="ticker" hidden></div>
   <div id="app"><div class="msg">Chargement…</div></div>
-  <footer>Données : <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (prévisions, air, pollens) · noms de lieux <a href="https://nominatim.openstreetmap.org/" target="_blank" rel="noopener">Nominatim</a> · radar <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> · feux <a href="https://forest-fire.emergency.copernicus.eu/" target="_blank" rel="noopener">EFFIS</a> · fond de carte © Esri, OpenStreetMap. Gratuit, usage non commercial.<br><span id="ver"></span> · © 2026 A. Legat. Tous droits réservés.</footer>
+  <footer>Données : <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (prévisions, air, pollens) · noms de lieux <a href="https://nominatim.openstreetmap.org/" target="_blank" rel="noopener">Nominatim</a> · radar <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> · feux <a href="https://gwis.jrc.ec.europa.eu/" target="_blank" rel="noopener">GWIS</a> · fond de carte © Esri, OpenStreetMap. Gratuit, usage non commercial.<br><span id="ver"></span> · © 2026 A. Legat. Tous droits réservés.</footer>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.11.0/proj4.js"></script>
@@ -293,7 +294,7 @@ const EN={
 
 "« Prochaines 48 heures » et « Prévisions sur 14 jours » se déplient d'un toucher.":'“Next 48 hours” and “14-day forecast” expand with a tap.',
 'Touche les coordonnées pour passer de WGS84 à Lambert 72 puis Lambert 2008.':'Tap the coordinates to switch from WGS84 to Lambert 72 and then Lambert 2008.',
-'Zones brûlées : feux de végétation des 30 derniers jours cartographiés par EFFIS (Europe, Moyen-Orient, Afrique du Nord) ; zoome pour voir leur contour.':'Burnt areas: wildfires of the last 30 days mapped by EFFIS (Europe, Middle East, North Africa); zoom in to see their outline.',
+'Zones brûlées : feux de végétation des 30 derniers jours dans le monde entier (GWIS / Copernicus). Vue éloignée : un carré rouge par feu ; en zoomant : la surface brûlée.':'Burnt areas: wildfires of the last 30 days worldwide (GWIS / Copernicus). Zoomed out: one red square per fire; zoomed in: the burnt area.',
 'Onglets : température, vent, pluie, nuages, radar pluie ou Windy (carte animée de Windy.com, avec choix de la couche en haut à droite).':'Tabs: temperature, wind, rain, clouds, rain radar or Windy (animated Windy.com map, with layer choice at top right).',
 "▶ fait défiler les prévisions heure par heure sur 48 h ; le curseur choisit l'heure.":'▶ plays the hour-by-hour forecast over 48 h; the slider picks the time.',
 "Les frontières des pays sont tracées en pointillés par-dessus les couleurs.":'Country borders are drawn as dashed lines over the colours.',
@@ -728,7 +729,7 @@ function alertsHtml(al){
   return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${a.space?SPC:ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
 }
 function setPinAlert(){const al=computeAlerts(),p=document.querySelector('.pin');if(p){p.classList.toggle('alert',al.length>0);p.style.setProperty('--c',al.length?ALV[al[0].lvl]:'')}}
-const APP_VERSION='1.8.1';
+const APP_VERSION='1.8.2';
 document.querySelectorAll('#ver,.appver').forEach(e=>e.textContent='Our Météo v'+APP_VERSION);
 const WINDY_KEY='';
 const wkey=()=>store.get('wkey')||WINDY_KEY;
@@ -1063,10 +1064,10 @@ function showFrame(i){
   radar.idx=i;const d=new Date(f.time*1000),rt=$('#rt'),rr=$('#rr');if(rr)rr.value=i;
   if(rt)rt.textContent=d.toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'})+(f.time*1000>Date.now()?' (prévision)':'');
 }
-/* Zones brûlées : feux de végétation des 30 derniers jours cartographiés par EFFIS (Copernicus, WMS sans clé) */
+/* Zones brûlées : feux de végétation des 30 derniers jours dans le monde (GWIS / EFFIS, Copernicus, WMS sans clé) */
 function startFire(){
-  fireLayers=[L.tileLayer.wms('https://maps.effis.emergency.copernicus.eu/effis',{layers:'modis.ba.month',format:'image/png',transparent:true,version:'1.1.1',opacity:.9,attribution:'Zones brûlées © EFFIS / Copernicus'}).addTo(map)];
-  setBar({},`<span>${Lg('Feux de végétation des 30 derniers jours (EFFIS : Europe, Moyen-Orient, Afrique du Nord). Zoome pour voir leur contour.','Wildfires of the last 30 days (EFFIS: Europe, Middle East, North Africa). Zoom in to see their outline.')}</span>`);
+  fireLayers=[L.tileLayer.wms('https://maps.effis.emergency.copernicus.eu/gwis',{layers:'nrt.ba.month',format:'image/png',transparent:true,version:'1.1.1',opacity:.85,attribution:'Zones brûlées © GWIS / Copernicus'}).addTo(map)];
+  setBar({},`<div class="fleg"><span><i class="fp"></i>${Lg('Feu (vue éloignée)','Fire (zoomed out)')}</span><span><i class="fz"></i>${Lg('Surface brûlée (en zoomant)','Burnt area (zoomed in)')}</span><span class="mut">${Lg('30 derniers jours · monde entier','Last 30 days · worldwide')}</span></div>`);
 }
 function stopRadar(){clearInterval(radar.timer);radar.timer=null}
 /* ---------- Thèmes : clair, gris, sombre (comme GPX 3D) ---------- */

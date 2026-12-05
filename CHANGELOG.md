@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.8.2 — 5 décembre 2026
+- Carte, zones brûlées : couverture mondiale (GWIS) au lieu de l'Europe seule, et légende sous la carte.
+
 ## 1.8.1 — 5 décembre 2026
 - Carte : l'onglet feux montre désormais les zones brûlées des 30 derniers jours (EFFIS / Copernicus) au lieu de tous les points chauds satellite (qui incluaient torchères et usines).
 
