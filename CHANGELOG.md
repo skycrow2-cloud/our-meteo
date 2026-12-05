@@ -2,6 +2,12 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.7.3 — 5 décembre 2026
+- Bandeau « Dans le monde » : le point de couleur est remplacé par une icône pour chaque type d'évènement (inondations, feux, neige, volcan…) ; le niveau d'alerte reste dans l'info-bulle.
+
+## 1.7.2 — 5 décembre 2026
+- Bandeau « Dans le monde » : icône de tornade aussi devant les cyclones tropicaux.
+
 ## 1.7.1 — 5 décembre 2026
 - Bandeau « Dans le monde » : petite icône devant les tornades, les sécheresses (soleil) et les tempêtes (vent) ; les tornades sont libellées « Tornade ».
 
