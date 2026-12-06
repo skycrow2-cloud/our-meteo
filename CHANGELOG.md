@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.13.1 — 6 décembre 2026
+- Bloc « Niveau / Tsunami » retiré : crues et tsunamis dans les pastilles d'alerte, cours d'eau dans le thème « Cours d'eau » de la carte.
+
 ## 1.13.0 — 6 décembre 2026
 - Thème « Cours d'eau » en Wallonie : stations du SPW (hydrometrie.wallonie.be) avec débit mesuré, couleur selon les crues de retour 2/5/20 ans d'après les maxima annuels ; toucher une station l'affiche dans le bloc « Niveau ».
 
