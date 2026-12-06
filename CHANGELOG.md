@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.11.2 — 6 décembre 2026
+- Nom de la rivière : la grande rivière du secteur en priorité (ex. Meuse plutôt qu'Ourthe à Liège) ; Overpass abandonné (saturé).
+
 ## 1.11.1 — 6 décembre 2026
 - Nom de la rivière : repli sur Nominatim quand Overpass ne répond pas.
 - Bandeau « Dans le monde » : rechargé au retour sur l'app s'il date de plus de 10 minutes.
