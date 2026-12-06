@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.12.0 — 6 décembre 2026
+- Niveau : carte des cours d'eau alentour (±20 km), couleur selon le niveau maximal prévu sur 7 jours pour les plus grandes rivières (autres en gris), infobulle de débit au survol, toucher un point l'affiche dans le bloc. Historique des débits gardé dans le navigateur (limite de l'API gratuite).
+
 ## 1.11.3 — 6 décembre 2026
 - Niveau : débit de la rivière principale à moins de 7 km (maille GloFAS au plus fort débit), et nom pris au même endroit, pour que nom et chiffres correspondent.
 
