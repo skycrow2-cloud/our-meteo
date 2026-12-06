@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.11.0 — 6 décembre 2026
+- Bloc rivière / tsunami rétabli : titre « Niveau · nom de la rivière » (OpenStreetMap) au lieu de « Crues · rivière la plus proche ».
+
 ## 1.10.1 — 6 décembre 2026
 - Bloc « Crues / Tsunami » retiré : crues et tsunamis ne sont plus signalés que par les pastilles d'alerte.
 
