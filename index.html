@@ -689,13 +689,18 @@ async function loadFlood(lat,lon){
   const it=fc.daily.time.indexOf(isoD(0));
   return {med,p90:quant(all,.9),q2:quant(mx,.5),q5:quant(mx,.8),q20:quant(mx,.95),time:fc.daily.time,q:fc.daily.river_discharge,i0:it<0?10:it};
 }
-// Nom de la rivière la plus proche (OpenStreetMap via Overpass), à moins de 10 km
+// Nom de la rivière la plus proche (OpenStreetMap) : Overpass (tracé exact), sinon Nominatim (point du tronçon)
 async function riverName(lat,lon){
-  const q=`[out:json][timeout:10];way["waterway"="river"]["name"](around:10000,${lat},${lon});out tags geom;`;
-  const j=await fetch('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(q),{signal:AbortSignal.timeout(12000)}).then(r=>{if(!r.ok)throw 0;return r.json()});
-  let best=null,bd=1e9;
-  for(const w of j.elements||[])for(const g of w.geometry||[]){const d=kmTo(lat,lon,g.lat,g.lon);if(d<bd){bd=d;best=w.tags}}
-  return best?{fr:best['name:fr']||best.name,en:best['name:en']||best.name}:null;
+  try{
+    const q=`[out:json][timeout:4];way["waterway"="river"]["name"](around:10000,${lat},${lon});out tags geom;`;
+    const j=await fetch('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(q),{signal:AbortSignal.timeout(4000)}).then(r=>{if(!r.ok)throw 0;return r.json()});
+    let best=null,bd=1e9;
+    for(const w of j.elements||[])for(const g of w.geometry||[]){const d=kmTo(lat,lon,g.lat,g.lon);if(d<bd){bd=d;best=w.tags}}
+    if(best)return {fr:best['name:fr']||best.name,en:best['name:en']||best.name};
+  }catch(e){}
+  const d=.15,u=`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=40&q=river&bounded=1&viewbox=${lon-d*1.6},${lat+d},${lon+d*1.6},${lat-d}&accept-language=${LANG==='en'?'en':'fr'}`;
+  const r=(await fetch(u).then(r=>r.json())).filter(x=>x.type==='river'&&x.name).sort((a,b)=>kmTo(lat,lon,+a.lat,+a.lon)-kmTo(lat,lon,+b.lat,+b.lon))[0];
+  return r?{fr:r.name,en:r.name}:null;
 }
 const floodLv=(f,v)=>v>=f.q20?[3,Lg('Crue exceptionnelle','Exceptional flood'),ALV[3]]:v>=f.q5?[2,Lg('Crue importante','Major flood'),ALV[2]]:v>=f.q2?[1,Lg('Crue','Flood'),ALV[1]]:v>=f.p90?[0,Lg('Élevé','High'),'var(--acc)']:[0,Lg('Normal','Normal'),'#6ebe78'];
 const floodMax=f=>{const fut=f.q.slice(f.i0,f.i0+7),m=Math.max(0,...fut.filter(v=>v!=null));return [m,f.time[f.i0+fut.indexOf(m)]||f.time[f.i0]]};
@@ -781,6 +786,9 @@ async function tkEonet(){
   const j=await fetch('https://eonet.gsfc.nasa.gov/api/v3/events?status=open&days=10&category=severeStorms,floods,snow,tempExtremes,dustHaze,volcanoes').then(r=>r.json());
   return (j.events||[]).slice(0,15).map(e=>({lv:'Orange',type:e.categories?.[0]?.id,name:e.title,where:'',extra:'',url:e.sources?.[0]?.url||e.link,t:Date.parse(e.geometry?.at(-1)?.date)||0})).sort((a,b)=>b.t-a.t);
 }
+let tkLast=0;
+// Au retour sur l'app (onglet ou WebView en veille), recharge le bandeau s'il date de plus de 10 min
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-tkLast>10*60e3)loadTicker()});
 async function loadTicker(){
   const el=$('#ticker');if(!el)return;clearTimeout(tkTimer);
   if(!tickerOn()){el.hidden=true;return}
@@ -793,7 +801,7 @@ async function loadTicker(){
     items=items.filter(it=>!(it.type==='EQ'&&q.some(e=>e.ts&&same(it,e))));
     const eq=q.filter(e=>!e.ts&&!items.some(it=>it.type==='EQ'&&same(it,e))).map(e=>({lv:e.mag>=7?'Orange':'Green',type:'EQ',name:'M'+e.mag.toFixed(1),where:e.place,extra:'',url:e.url,t:e.t}));
     if(ts.length||eq.length){items=ts.concat(items,eq);ok=true}}catch(e){}
-  tkTimer=setTimeout(loadTicker,30*60e3);
+  tkTimer=setTimeout(loadTicker,30*60e3);tkLast=Date.now();
   if(!items.length){
     // Aucune source joignable : bandeau masqué ; sources OK mais rien en cours : message fixe
     if(!ok){el.hidden=true;return}
@@ -817,7 +825,7 @@ function alertsHtml(al){
   return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${a.space?SPC:ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
 }
 function setPinAlert(){const al=computeAlerts(),p=document.querySelector('.pin');if(p){p.classList.toggle('alert',al.length>0);p.style.setProperty('--c',al.length?ALV[al[0].lvl]:'')}}
-const APP_VERSION='1.11.0';
+const APP_VERSION='1.11.1';
 document.querySelectorAll('#ver,.appver').forEach(e=>e.textContent='Our Météo v'+APP_VERSION);
 const WINDY_KEY='';
 const wkey=()=>store.get('wkey')||WINDY_KEY;
