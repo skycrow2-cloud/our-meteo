@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.10.1 — 6 décembre 2026
+- Bloc « Crues / Tsunami » retiré : crues et tsunamis ne sont plus signalés que par les pastilles d'alerte.
+
 ## 1.10.0 — 5 décembre 2026
 - Bandeau « Dans le monde » : inondations de tous niveaux (y compris vertes), séismes GDACS en alerte orange/rouge et autres séismes M6+ des 3 derniers jours (USGS), sans doublons ; nouvelle icône séisme.
 
