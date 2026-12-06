@@ -98,7 +98,7 @@ h2{font-size:18px;margin:14px 0 6px;color:var(--acc)}
 .meter{display:grid;grid-template-columns:8em minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:14px;padding:3px 0}
 .meter .bar{height:8px;background:var(--field);border-radius:4px;overflow:hidden}.meter .bar i{display:block;height:100%;border-radius:4px}
 .meter span:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.hazbar{margin-top:10px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;align-items:center}.hazbar .sitem{gap:10px;min-width:0}.hazbar .sitem>div{min-width:0}.hazbar .hzi{width:34px;height:34px;flex:none;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.hazbar b{font-size:18px}.hazbar .mut{font-size:12.5px}.hazbar a{color:inherit}.hzts{padding-left:14px;border-left:1px solid var(--border)}.hzsp{width:130px;height:40px;flex:none;margin-left:auto;overflow:visible}.hzmapw{grid-column:1/-1}#hzmap{height:230px;border-radius:12px;overflow:hidden;z-index:0;background:var(--glass)}.hzleg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:12px;align-items:center}.hzleg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}@media(max-width:600px){.hazbar{grid-template-columns:1fr;gap:8px}.hzts{padding:8px 0 0;border-left:0;border-top:1px solid var(--border)}.hzsp{width:90px}}
+.hazbar{margin-top:10px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;align-items:center}.hazbar .sitem{gap:10px;min-width:0}.hazbar .sitem>div{min-width:0}.hazbar .hzi{width:34px;height:34px;flex:none;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.hazbar b{font-size:18px}.hazbar .mut{font-size:12.5px}.hazbar a{color:inherit}.hzts{padding-left:14px;border-left:1px solid var(--border)}.hzsp{width:130px;height:40px;flex:none;margin-left:auto;overflow:visible}@media(max-width:600px){.hazbar{grid-template-columns:1fr;gap:8px}.hzts{padding:8px 0 0;border-left:0;border-top:1px solid var(--border)}.hzsp{width:90px}}
 .sunbar{margin-top:10px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
 .sitem{display:flex;align-items:center;gap:8px}.sitem b{display:block;font-size:20px;color:var(--acc);line-height:1.1}.sitem .mut{display:block}
 .sico{width:40px;height:40px}.arc{width:100%;max-width:320px;height:70px;justify-self:center;overflow:visible}.sunbar .ss{justify-self:end}.uv{padding-left:14px;border-left:1px solid var(--border)}
@@ -184,7 +184,7 @@ details.aqi{display:block;margin-top:8px;font-size:13px}details.aqi>summary{disp
     <h4>Choisir un lieu</h4>
     <ul><li>Tape une ville dans la recherche et choisis une suggestion.</li><li>◎ utilise ta position actuelle (autorise la localisation).</li><li>Un clic sur la carte affiche la météo de ce point.</li><li>Le dernier lieu est retenu pour la prochaine ouverture.</li></ul>
     <h4>Lire la météo</h4>
-    <ul><li>En haut : température, ressenti, max/min et mesures du moment (vent, humidité, pression, UV…).</li><li>Les pastilles à côté de l'icône signalent les alertes (vent, orages, fortes pluies, verglas, gel, froid, chaleur, brouillard, UV, pollution). Touche-les pour le détail. Elles sont calculées d'après les prévisions, ce ne sont pas des alertes officielles.</li><li>Touche ou survole un jour pour voir son détail, avec l'évolution du temps sur la journée (nuit, matin, après-midi, soir).</li><li>« Prochaines 48 heures » et « Prévisions sur 14 jours » se déplient d'un toucher.</li><li>Survole ou touche le graphique des 48 heures pour voir le détail de l'heure.</li><li>Touche les coordonnées pour passer de WGS84 à Lambert 72 puis Lambert 2008.</li><li>La phase de la Lune, son éclairement et la prochaine pleine ou nouvelle lune sont à côté de la qualité de l'air ; la phase de chaque jour est dans son détail.</li><li>Sous le Soleil et la Lune : le débit de la rivière principale à moins de 7 km et son nom (OpenStreetMap), avec son niveau (normal, élevé, crue) et une courbe des 10 derniers jours et des 7 prochains ; le pointillé orange marque la crue qui revient en moyenne tous les 2 ans. Dessous, une carte des cours d'eau alentour, colorés selon le niveau maximal prévu sur 7 jours pour les plus grandes rivières (les autres en gris) : survole un point pour son débit, touche-le pour l'afficher (modèle GloFAS de Copernicus). À côté, le séisme le plus proche ayant donné lieu à un message tsunami ces 3 derniers jours (USGS / NOAA). Une pastille « Crue » ou « Tsunami possible » apparaît si une crue est prévue ou si un tsunami est signalé à moins de 3 000 km. Ce ne sont pas des alertes officielles.</li><li>En option dans ⚙ : alertes d'évènements spatiaux (pastilles violettes) pour les aurores possibles (indice Kp de la NOAA), les pics d'étoiles filantes et les éclipses.</li></ul>
+    <ul><li>En haut : température, ressenti, max/min et mesures du moment (vent, humidité, pression, UV…).</li><li>Les pastilles à côté de l'icône signalent les alertes (vent, orages, fortes pluies, verglas, gel, froid, chaleur, brouillard, UV, pollution). Touche-les pour le détail. Elles sont calculées d'après les prévisions, ce ne sont pas des alertes officielles.</li><li>Touche ou survole un jour pour voir son détail, avec l'évolution du temps sur la journée (nuit, matin, après-midi, soir).</li><li>« Prochaines 48 heures » et « Prévisions sur 14 jours » se déplient d'un toucher.</li><li>Survole ou touche le graphique des 48 heures pour voir le détail de l'heure.</li><li>Touche les coordonnées pour passer de WGS84 à Lambert 72 puis Lambert 2008.</li><li>La phase de la Lune, son éclairement et la prochaine pleine ou nouvelle lune sont à côté de la qualité de l'air ; la phase de chaque jour est dans son détail.</li><li>Sous le Soleil et la Lune : le débit de la rivière principale à moins de 7 km et son nom (OpenStreetMap), avec son niveau (normal, élevé, crue) et une courbe des 10 derniers jours et des 7 prochains ; le pointillé orange marque la crue qui revient en moyenne tous les 2 ans. Le thème « Cours d'eau » de la carte montre les cours d'eau à 20 km alentour, colorés selon le niveau maximal prévu sur 7 jours pour les plus grandes rivières (les autres en gris) : survole un point pour son débit, touche-le pour l'afficher ici (modèle GloFAS de Copernicus). À côté, le séisme le plus proche ayant donné lieu à un message tsunami ces 3 derniers jours (USGS / NOAA). Une pastille « Crue » ou « Tsunami possible » apparaît si une crue est prévue ou si un tsunami est signalé à moins de 3 000 km. Ce ne sont pas des alertes officielles.</li><li>En option dans ⚙ : alertes d'évènements spatiaux (pastilles violettes) pour les aurores possibles (indice Kp de la NOAA), les pics d'étoiles filantes et les éclipses.</li></ul>
     <h4>Dans le monde</h4>
     <ul><li>Le bandeau sous la recherche fait défiler les évènements météo majeurs en cours : tsunamis possibles (séismes avec message tsunami, en tête), cyclones et inondations (tous niveaux), séismes, sécheresses et feux de forêt en alerte orange ou rouge (source GDACS, système d'alerte de l'ONU et de l'Union européenne). Survole-le pour l'arrêter, touche un évènement pour son rapport. S'il n'y en a aucun, il l'indique. Les autres séismes de magnitude 6 ou plus des 3 derniers jours (source USGS) suivent en fin de bandeau. Il se désactive dans ⚙.</li></ul>
     <h4>Qualité de l'air</h4>
@@ -262,7 +262,7 @@ const EN={
 "Calculée d'après les prévisions, pas une alerte officielle.":'Calculated from the forecast, not an official warning.',
 // Sections
 'Prévisions à 7 jours':'7-day forecast','Carte':'Map','Prochaines 48 heures':'Next 48 hours','Prévisions sur 14 jours':'14-day forecast','Pollens':'Pollen','Webcams à proximité':'Nearby webcams',
-'Température':'Temperature','Vent':'Wind','Radar pluie':'Rain radar','Zones brûlées':'Burnt areas','UV':'UV','Visibilité':'Visibility','Ressentie':'Feels like','Cumul (mm)':'Total (mm)','Probabilité (%)':'Probability (%)',
+'Température':'Temperature','Vent':'Wind','Radar pluie':'Rain radar','Zones brûlées':'Burnt areas',"Cours d'eau":'Rivers','UV':'UV','Visibilité':'Visibility','Ressentie':'Feels like','Cumul (mm)':'Total (mm)','Probabilité (%)':'Probability (%)',
 'Vent moyen':'Average wind','Rafales':'Gusts','Humidité relative':'Relative humidity','Couverture nuageuse':'Cloud cover','Pression niveau mer':'Sea-level pressure',
 'Lecture':'Play','Couche Windy':'Windy layer','Radar':'Radar','Heure':'Time','Maintenant':'Now',
 "Cliquez sur la carte pour afficher la météo de ce point. Survolez la carte pour lire la valeur d'un point. ▶ fait défiler les prévisions heure par heure sur 48 h.":'Click the map to show the weather at that point. Hover over the map to read the value at a point. ▶ plays the hour-by-hour forecast over 48 h.',
@@ -307,7 +307,7 @@ const EN={
 'Widget : appui long sur l\'écran d\'accueil → Widgets → Our Météo. Il suit le dernier lieu ouvert dans l\'app et se met à jour toutes les 30 min.':'Widget: long-press the home screen → Widgets → Our Météo. It follows the last place opened in the app and refreshes every 30 min.',
 'Razr : Réglages → Écran externe → autoriser Our Météo pour l\'ouvrir sans déplier.':'Razr: Settings → External display → allow Our Météo to open it without unfolding.',
 "La phase de la Lune, son éclairement et la prochaine pleine ou nouvelle lune sont à côté de la qualité de l'air ; la phase de chaque jour est dans son détail.":"The Moon phase, illumination and next full or new moon are next to air quality; each day's phase is in its details.",
-"Sous le Soleil et la Lune : le débit de la rivière principale à moins de 7 km et son nom (OpenStreetMap), avec son niveau (normal, élevé, crue) et une courbe des 10 derniers jours et des 7 prochains ; le pointillé orange marque la crue qui revient en moyenne tous les 2 ans. Dessous, une carte des cours d'eau alentour, colorés selon le niveau maximal prévu sur 7 jours pour les plus grandes rivières (les autres en gris) : survole un point pour son débit, touche-le pour l'afficher (modèle GloFAS de Copernicus). À côté, le séisme le plus proche ayant donné lieu à un message tsunami ces 3 derniers jours (USGS / NOAA). Une pastille « Crue » ou « Tsunami possible » apparaît si une crue est prévue ou si un tsunami est signalé à moins de 3 000 km. Ce ne sont pas des alertes officielles.":"Below the Sun and Moon: the flow of the main river within 7 km and its name (OpenStreetMap), with its level (normal, high, flood) and a curve of the last 10 days and next 7; the orange dotted line marks the flood that returns on average every 2 years. Below, a map of nearby rivers coloured by the highest level forecast over 7 days for the largest rivers (others in grey): hover a dot for its flow, tap it to show it (Copernicus GloFAS model). Next to it, the nearest earthquake that triggered a tsunami message in the last 3 days (USGS / NOAA). A “Flood” or “Possible tsunami” chip appears if a flood is forecast or a tsunami is reported within 3,000 km. These are not official warnings.",
+"Sous le Soleil et la Lune : le débit de la rivière principale à moins de 7 km et son nom (OpenStreetMap), avec son niveau (normal, élevé, crue) et une courbe des 10 derniers jours et des 7 prochains ; le pointillé orange marque la crue qui revient en moyenne tous les 2 ans. Le thème « Cours d'eau » de la carte montre les cours d'eau à 20 km alentour, colorés selon le niveau maximal prévu sur 7 jours pour les plus grandes rivières (les autres en gris) : survole un point pour son débit, touche-le pour l'afficher ici (modèle GloFAS de Copernicus). À côté, le séisme le plus proche ayant donné lieu à un message tsunami ces 3 derniers jours (USGS / NOAA). Une pastille « Crue » ou « Tsunami possible » apparaît si une crue est prévue ou si un tsunami est signalé à moins de 3 000 km. Ce ne sont pas des alertes officielles.":"Below the Sun and Moon: the flow of the main river within 7 km and its name (OpenStreetMap), with its level (normal, high, flood) and a curve of the last 10 days and next 7; the orange dotted line marks the flood that returns on average every 2 years. The map's “Rivers” theme shows rivers within 20 km, coloured by the highest level forecast over 7 days for the largest rivers (others in grey): hover a dot for its flow, tap it to show it here (Copernicus GloFAS model). Next to it, the nearest earthquake that triggered a tsunami message in the last 3 days (USGS / NOAA). A “Flood” or “Possible tsunami” chip appears if a flood is forecast or a tsunami is reported within 3,000 km. These are not official warnings.",
 "En option dans ⚙ : alertes d'évènements spatiaux (pastilles violettes) pour les aurores possibles (indice Kp de la NOAA), les pics d'étoiles filantes et les éclipses.":'Optional in ⚙: space event alerts (purple badges) for possible aurora (NOAA Kp index), meteor shower peaks and eclipses.',
 "Alertes d'évènements spatiaux (aurores, étoiles filantes, éclipses)":'Space event alerts (aurora, meteor showers, eclipses)',
 'Nouvelle lune':'New moon','Premier croissant':'Waxing crescent','Premier quartier':'First quarter','Gibbeuse croissante':'Waxing gibbous','Pleine lune':'Full moon','Gibbeuse décroissante':'Waning gibbous','Dernier quartier':'Last quarter','Dernier croissant':'Waning crescent',
@@ -412,6 +412,7 @@ const LAYERS={
   wind:{l:'Vent',k:'wind_speed_10m',u:' km/h',stops:[[0,[73,182,196]],[20,[110,190,120]],[40,[232,163,61]],[70,[217,105,95]],[100,[150,40,60]]],arrow:true},
   rain:{l:'Pluie',k:'precipitation',u:' mm',stops:[[0.05,[120,190,255]],[.5,[40,120,245]],[1.5,[73,182,196]],[3,[255,205,60]],[6,[232,140,40]],[12,[217,60,60]]]},
   cloud:{l:'Nuages',k:'cloud_cover',u:' %',stops:[[0,[0,0,0]],[100,[0,0,0]]]},
+  flood:{l:"Cours d'eau"},
   radar:{l:'Radar pluie'},
   fire:{l:'Zones brûlées'},
   windy:{l:'© Windy'}
@@ -486,10 +487,10 @@ function render(){
 </div>
   </div>
   <details class="card fold" id="dcams"><summary>Webcams à proximité</summary><div id="cams"><div class="mut">Recherche des webcams…</div></div></details>`;
-  bindDayTips();bindAlerts();loadCams();loadSpace();if(!state.haz)loadHazards();else initHzMap();
+  bindDayTips();bindAlerts();loadCams();loadSpace();if(!state.haz)loadHazards();
   $('#ctxt').onclick=()=>{const o=['wgs','lb72','lb08'];state.crs=o[(o.indexOf(state.crs)+1)%3];store.set('crs',state.crs);$('#ctxt').textContent=coordTxt(state.place)};
   document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{state.tab=b.dataset.t;store.set('tab',state.tab);document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-selected',x===b));draw()});
-  document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{state.layer=b.dataset.l;store.set('layer',state.layer);document.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-selected',x===b));refreshLayer()});
+  document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{state.layer=b.dataset.l;store.set('layer',state.layer);document.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-selected',x===b));refreshLayer.user=true;refreshLayer()});
   ro.disconnect();ro.observe($('#chart'));draw();
   initMap();
 }
@@ -751,7 +752,8 @@ async function loadHazards(){
       add(e.d<=1000?3:2,TS_T(),Lg(`Séisme M${e.mag.toFixed(1)} à ${Math.round(e.d)} km (${e.place}) il y a ${Math.round(age)} h, avec message du centre d'alerte aux tsunamis. Près des côtes : suis les consignes des autorités et éloigne-toi du rivage.`,`M${e.mag.toFixed(1)} earthquake ${Math.round(e.d)} km away (${e.place}) ${Math.round(age)} h ago, with a tsunami center message. Near the coast: follow the authorities' instructions and move away from the shore.`));break}
   }
   state.haz=h;
-  const box=$('#haz');if(box){box.innerHTML=hazHtml();initHzMap()}
+  const box=$('#haz');if(box)box.innerHTML=hazHtml();
+  if(state.layer==='flood'&&map)startFlood(true);
   riskQueue(h);
   const el=$('.alerts');if(el&&state.fc&&h.al.length){el.outerHTML=alertsHtml(computeAlerts());bindAlerts();setPinAlert()}
 }
@@ -770,33 +772,30 @@ function hazHtml(){
   if(!t)ts=`<span class="mut">Tsunami</span><b>—</b><span class="mut">${NA}</span>`;
   else{const al=h.al.find(a=>a.t===TS_T()),e=t.ev;
     ts=`<span class="mut">Tsunami</span><b style="color:${al?ALV[al.lvl]:'#6ebe78'}">${al?Lg('Alerte proche','Nearby alert'):Lg('Aucune alerte proche','No nearby alert')}</b><span class="mut">${e?`<a href="${esc(e.url)}" target="_blank" rel="noopener">${Lg('Dernier message','Latest message')} : M${e.mag.toFixed(1)} · ${esc(e.place)} · ${Math.round(e.d).toLocaleString(LOC)} km</a>`:Lg('Aucun message ces 3 derniers jours','No message in the last 3 days')}</span>`}
-  const leg=[[Lg('Normal','Normal'),'#6ebe78'],[Lg('Élevé','High'),css('--acc2')],[Lg('Crue','Flood'),ALV[1]],[Lg('Importante','Major'),ALV[2]],[Lg('Exceptionnelle','Exceptional'),ALV[3]],[Lg('Non calculé','Not computed'),css('--mut')]].map(([t,c])=>`<span><i style="background:${c}"></i>${t}</span>`).join('');
-  const mp=h.cells?.length?`<div class="hzmapw"><div id="hzmap"></div><div class="hzleg">${leg}<span class="mut">${Lg('Risque d\'après le max prévu sur 7 jours, calculé pour les plus grandes rivières. Survole un point pour son débit, touche-le pour l\'afficher.','Risk from the 7-day forecast max, computed for the largest rivers. Hover a dot for its flow, tap it to show it.')}</span></div></div>`:'';
-  return `<div class="card hazbar"><div class="sitem">${HZ_ICO.flood}${fl}</div><div class="sitem hzts">${HZ_ICO.wave}<div>${ts}</div></div>${mp}</div>`;
+  return `<div class="card hazbar"><div class="sitem">${HZ_ICO.flood}${fl}</div><div class="sitem hzts">${HZ_ICO.wave}<div>${ts}</div></div></div>`;
 }
 // Mini-carte des débits : un point par maille GloFAS, couleur = niveau maximal prévu sur 7 jours
-let hzMap=null;
 const lvCol=c=>c.startsWith('var(')?css(c.slice(4,-1)):c;
 function cellLook(c){
   const v=c.q[c.i0]??0,[fm]=floodMax(c),nm=c.rn?`<b>${esc(Lg(c.rn.fr,c.rn.en))}</b><br>`:'';
-  if(!c.q2)return {col:css('--mut'),tip:`${nm}${Math.round(v)} m³/s<br>${Lg('Max prévu 7 j','7-day max')} ${Math.round(fm)} m³/s<br><span class="mut">${Lg('Risque non calculé','Risk not computed')}</span>`};
+  if(!c.q2)return {col:css('--mut'),tip:`${nm}${Math.round(v)} m³/s<br>${Lg('Max prévu 7 j','7-day max')} ${Math.round(fm)} m³/s<br><span class="mut">${Lg('Risque non calculé (touche pour le calculer)','Risk not computed (tap to compute)')}</span>`};
   const ln=floodLv(c,v),lm=floodLv(c,fm);
   return {col:lvCol(lm[2]),tip:`${nm}${ln[1]} · ${Math.round(v)} m³/s<br>${Lg('Max prévu 7 j','7-day max')} ${Math.round(fm)} m³/s${lm[0]?' · '+lm[1]:''}<br>${Lg('habituel','usual')} ${Math.round(c.med)} m³/s`};
 }
-function paintCell(c){const m=c._m;if(!m||!hzMap)return;const k=cellLook(c),sel=c===state.haz?.flood;m.setStyle({color:sel?css('--text'):k.col,fillColor:k.col});m.setTooltipContent(k.tip)}
-function initHzMap(){
-  if(hzMap){hzMap.remove();hzMap=null}
-  const el=$('#hzmap'),h=state.haz,pl=state.place;if(!el||!h?.cells?.length||typeof L==='undefined')return;
-  hzMap=L.map(el,{zoomControl:false,attributionControl:false,scrollWheelZoom:false,zoomSnap:.25});
-  const t=isDark()?'Dark':'Light',u=n=>`https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_${t}_Gray_${n}/MapServer/tile/{z}/{y}/{x}`;
-  L.tileLayer(u('Base'),{maxNativeZoom:16,maxZoom:18}).addTo(hzMap);L.tileLayer(u('Reference'),{maxNativeZoom:16,maxZoom:18}).addTo(hzMap);
-  const pts=[[pl.lat,pl.lon]];
+function paintCell(c){const m=c._m;if(!m||!map||state.layer!=='flood')return;const k=cellLook(c),sel=c===state.haz?.flood;m.setStyle({color:sel?css('--text'):k.col,weight:sel?3:1,fillColor:k.col});m.setTooltipContent(k.tip)}
+/* Thème « Cours d'eau » de la carte : un point par maille GloFAS, couleur = niveau maximal prévu sur 7 jours */
+let floodGrp=null;
+function startFlood(fit){
+  if(floodGrp){map.removeLayer(floodGrp);floodGrp=null}
+  const h=state.haz,leg=[[Lg('Normal','Normal'),'#6ebe78'],[Lg('Élevé','High'),css('--acc2')],[Lg('Crue','Flood'),ALV[1]],[Lg('Importante','Major'),ALV[2]],[Lg('Exceptionnelle','Exceptional'),ALV[3]],[Lg('Non calculé','Not computed'),css('--mut')]].map(([t,c])=>`<span><i style="background:${c};border-radius:50%"></i>${t}</span>`).join('');
+  if(!h){setBar({},`<span>${Lg('Chargement des débits…','Loading river flows…')}</span>`);return}
+  if(!h.cells?.length){setBar({},`<span>${Lg("Aucun cours d'eau important à moins de 20 km",'No major river within 20 km')}</span>`);return}
+  setBar({},`<div class="fleg">${leg}<span class="mut">${Lg('Max prévu sur 7 jours · modèle GloFAS','7-day forecast max · GloFAS model')}</span></div>`);
+  floodGrp=L.layerGroup().addTo(map);const pts=[];
   for(const c of h.cells){const k=cellLook(c),sel=c===h.flood;
-    c._m=L.circleMarker([c.lat,c.lon],{radius:4+Math.log10(c.m0)*1.5,color:sel?css('--text'):k.col,weight:sel?3:1,fillColor:k.col,fillOpacity:.85}).addTo(hzMap);
-    c._m.bindTooltip(k.tip,{direction:'top',offset:[0,-4]});
-    c._m.on('click',()=>selCell(c));pts.push([c.lat,c.lon])}
-  L.marker([pl.lat,pl.lon],{icon:L.divIcon({className:'',html:'<div class="pin"></div>',iconSize:[16,16],iconAnchor:[8,8]}),interactive:false}).addTo(hzMap);
-  const fit=()=>{if(!hzMap)return;hzMap.invalidateSize();hzMap.fitBounds(pts,{padding:[18,18],maxZoom:12})};fit();setTimeout(fit,150);
+    c._m=L.circleMarker([c.lat,c.lon],{radius:5+Math.log10(c.m0)*1.8,color:sel?css('--text'):k.col,weight:sel?3:1,fillColor:k.col,fillOpacity:.85,bubblingMouseEvents:false}).addTo(floodGrp);
+    c._m.bindTooltip(k.tip,{direction:'top',offset:[0,-4]});c._m.on('click',()=>selCell(c));pts.push([c.lat,c.lon])}
+  if(fit){pts.push([state.place.lat,state.place.lon]);map.fitBounds(pts,{padding:[30,30],maxZoom:12})}
 }
 async function selCell(c){
   const h=state.haz;if(!h)return;
@@ -804,7 +803,8 @@ async function selCell(c){
   h.flood=c;
   if(c.rn===undefined){c.rn=null;try{c.rn=await riverName(c.lat,c.lon)}catch(e){}}
   if(state.haz!==h)return;
-  const box=$('#haz');if(box){box.innerHTML=hazHtml();initHzMap()}
+  const box=$('#haz');if(box)box.innerHTML=hazHtml();
+  if(state.layer==='flood'&&map)h.cells.forEach(paintCell);
 }
 /* ---------- Bandeau : évènements météo majeurs dans le monde (GDACS, repli NASA EONET) ---------- */
 const TK_TYPES={TS:['Tsunami possible','Possible tsunami'],TC:['Cyclone tropical','Tropical cyclone'],EQ:['Séisme','Earthquake'],FL:['Inondations','Floods'],DR:['Sécheresse','Drought'],WF:['Feux de forêt','Wildfires'],
@@ -891,7 +891,7 @@ function alertsHtml(al){
   return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${a.space?SPC:ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
 }
 function setPinAlert(){const al=computeAlerts(),p=document.querySelector('.pin');if(p){p.classList.toggle('alert',al.length>0);p.style.setProperty('--c',al.length?ALV[al[0].lvl]:'')}}
-const APP_VERSION='1.12.0';
+const APP_VERSION='1.12.1';
 document.querySelectorAll('#ver,.appver').forEach(e=>e.textContent='Our Météo v'+APP_VERSION);
 const WINDY_KEY='';
 const wkey=()=>store.get('wkey')||WINDY_KEY;
@@ -1032,7 +1032,7 @@ function initMap(){
   map.on('click',e=>load({name:'Position',sub:'',lat:+e.latlng.lat.toFixed(5),lon:+e.latlng.lng.toFixed(5)}));
   refreshLayer();
 }
-const LICO={fire:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-4-3-6.5-4-10-2 2-2.5 4-2.5 5.5C11 9 10 7.5 10 5.5 7 8 5 11 5 15a7 7 0 0 0 7 7z"/><path d="M12 22a3 3 0 0 0 3-3c0-2-1.5-3-3-5-1.5 2-3 3-3 5a3 3 0 0 0 3 3z"/></svg>',temp:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 17.5V9"/></svg>',wind:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h10.5a2.5 2.5 0 1 0-2.5-2.5"/><path d="M3 12h15.5a2.5 2.5 0 1 1-2.5 2.5"/><path d="M3 16h7"/></svg>',rain:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.6 1.5A3.3 3.3 0 0 1 17 15"/><path d="M9 18l-1 2.5M13 18l-1 2.5M17 18l-1 2.5"/></svg>',cloud:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.6 1.6A3.7 3.7 0 0 1 17.5 18z"/></svg>',radar:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.6"/><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7a5 5 0 1 0 5 5"/><path d="M12 12l6.5-6.5"/></svg>'};
+const LICO={flood:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-2.5 3.5-4 5.6-4 7.5a4 4 0 0 0 8 0c0-1.9-1.5-4-4-7.5z"/><path d="M2 19c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/></svg>',fire:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-4-3-6.5-4-10-2 2-2.5 4-2.5 5.5C11 9 10 7.5 10 5.5 7 8 5 11 5 15a7 7 0 0 0 7 7z"/><path d="M12 22a3 3 0 0 0 3-3c0-2-1.5-3-3-5-1.5 2-3 3-3 5a3 3 0 0 0 3 3z"/></svg>',temp:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 17.5V9"/></svg>',wind:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h10.5a2.5 2.5 0 1 0-2.5-2.5"/><path d="M3 12h15.5a2.5 2.5 0 1 1-2.5 2.5"/><path d="M3 16h7"/></svg>',rain:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.6 1.5A3.3 3.3 0 0 1 17 15"/><path d="M9 18l-1 2.5M13 18l-1 2.5M17 18l-1 2.5"/></svg>',cloud:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.6 1.6A3.7 3.7 0 0 1 17.5 18z"/></svg>',radar:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.6"/><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7a5 5 0 1 0 5 5"/><path d="M12 12l6.5-6.5"/></svg>'};
 const WOV=[['wind','Vent'],['gust','Rafales'],['rain','Pluie'],['temp','Température'],['clouds','Nuages'],['pressure','Pression'],['radar','Radar']];
 function showWindy(on){
   const box=$('.mapbox');if(!box)return;let w=box.querySelector('.windy');
@@ -1054,10 +1054,10 @@ function setWindySrc(w){
 function refreshLayer(){
   const wy=state.layer==='windy';showWindy(wy);
   if(!map)return;
-  stopRadar();windStop();if(state.layer==='radar'||state.layer==='fire'||wy)stopPlay();Object.values(radar.layers).forEach(l=>map.removeLayer(l));radar.layers={};grid.clearLayers();wxImg=null;labelGrp=null;fireLayers.forEach(l=>map.removeLayer(l));fireLayers=[];
+  stopRadar();windStop();if(state.layer==='radar'||state.layer==='fire'||state.layer==='flood'||wy)stopPlay();if(floodGrp){map.removeLayer(floodGrp);floodGrp=null}Object.values(radar.layers).forEach(l=>map.removeLayer(l));radar.layers={};grid.clearLayers();wxImg=null;labelGrp=null;fireLayers.forEach(l=>map.removeLayer(l));fireLayers=[];
   $('.mapbox')?.classList.toggle('clouds',state.layer==='cloud');
   if(wy){setBar({},'');return}
-  if(state.layer==='radar')startRadar();else if(state.layer==='fire')startFire();else loadGrid();
+  if(state.layer==='radar')startRadar();else if(state.layer==='fire')startFire();else if(state.layer==='flood')startFlood(refreshLayer.user);else loadGrid();refreshLayer.user=false;
 }
 /* Champ météo continu : grille Open-Meteo interpolée et peinte comme une image */
 let gridData=null,wxImg=null,hoverBox=null;

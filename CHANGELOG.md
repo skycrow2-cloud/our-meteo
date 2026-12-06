@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.12.1 — 6 décembre 2026
+- Carte des cours d'eau déplacée dans « Carte », comme nouveau thème « Cours d'eau ».
+
 ## 1.12.0 — 6 décembre 2026
 - Niveau : carte des cours d'eau alentour (±20 km), couleur selon le niveau maximal prévu sur 7 jours pour les plus grandes rivières (autres en gris), infobulle de débit au survol, toucher un point l'affiche dans le bloc. Historique des débits gardé dans le navigateur (limite de l'API gratuite).
 
