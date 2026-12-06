@@ -411,9 +411,9 @@ const LAYERS={
   wind:{l:'Vent',k:'wind_speed_10m',u:' km/h',stops:[[0,[73,182,196]],[20,[110,190,120]],[40,[232,163,61]],[70,[217,105,95]],[100,[150,40,60]]],arrow:true},
   rain:{l:'Pluie',k:'precipitation',u:' mm',stops:[[0.05,[120,190,255]],[.5,[40,120,245]],[1.5,[73,182,196]],[3,[255,205,60]],[6,[232,140,40]],[12,[217,60,60]]]},
   cloud:{l:'Nuages',k:'cloud_cover',u:' %',stops:[[0,[0,0,0]],[100,[0,0,0]]]},
-  flood:{l:"Cours d'eau"},
   radar:{l:'Radar pluie'},
   fire:{l:'Zones brûlées'},
+  flood:{l:"Cours d'eau"},
   windy:{l:'© Windy'}
 };
 
@@ -919,7 +919,7 @@ function alertsHtml(al){
   return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${a.space?SPC:ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
 }
 function setPinAlert(){const al=computeAlerts(),p=document.querySelector('.pin');if(p){p.classList.toggle('alert',al.length>0);p.style.setProperty('--c',al.length?ALV[al[0].lvl]:'')}}
-const APP_VERSION='1.13.1';
+const APP_VERSION='1.13.2';
 document.querySelectorAll('#ver,.appver').forEach(e=>e.textContent='Our Météo v'+APP_VERSION);
 const WINDY_KEY='';
 const wkey=()=>store.get('wkey')||WINDY_KEY;

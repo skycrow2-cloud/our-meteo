@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.13.2 — 6 décembre 2026
+- Thème « Cours d'eau » placé après « Zones brûlées ».
+
 ## 1.13.1 — 6 décembre 2026
 - Bloc « Niveau / Tsunami » retiré : crues et tsunamis dans les pastilles d'alerte, cours d'eau dans le thème « Cours d'eau » de la carte.
 
