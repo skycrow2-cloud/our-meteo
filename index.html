@@ -106,7 +106,7 @@ h2{font-size:18px;margin:14px 0 6px;color:var(--acc)}
 .mut{color:var(--mut);font-size:13px}
 .msg{padding:40px;text-align:center;color:var(--mut)}
 footer{margin-top:18px;font-size:13px;color:var(--mut)}footer a{color:var(--acc2)}
-@media(max-width:700px){.hero{grid-template-columns:1fr}.day{grid-template-columns:4.5em 28px minmax(0,1fr)}.day .r{display:none}.scale i{width:90px}}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero .rcol{position:static}.hero .rcol .tomap{position:absolute;top:12px;right:12px;z-index:2}.hero .place{padding-right:90px}.day{grid-template-columns:4.5em 28px minmax(0,1fr)}.day .r{display:none}.scale i{width:90px}}
 
 .leaflet-grab,.leaflet-container{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='-2 -2 28 28'><g fill='none' stroke='%2314181f' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'><path d='M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2'/><path d='M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2'/><path d='M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8'/><path d='M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15'/></g><g fill='none' stroke='%23e8a33d' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'><path d='M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2'/><path d='M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2'/><path d='M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8'/><path d='M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15'/></g></svg>") 11 11, grab}
 .leaflet-dragging .leaflet-grab,.leaflet-dragging .leaflet-container,.leaflet-dragging .leaflet-marker-draggable{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='-2 -2 28 28'><g fill='none' stroke='%2314181f' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'><path d='M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2'/><path d='M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2'/><path d='M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8'/><path d='M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15'/></g><g fill='none' stroke='%23e8a33d' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'><path d='M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2'/><path d='M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2'/><path d='M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8'/><path d='M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15'/></g></svg>") 11 11, grabbing}
@@ -172,7 +172,7 @@ details.aqi{display:block;margin-top:8px;font-size:13px}details.aqi>summary{disp
 .wr{display:flex;align-items:center;gap:3px;font-size:13px;color:var(--acc2)}.wr svg{width:10px;height:13px;fill:currentColor}
 .wd7.on,.wd7:focus-visible{background:var(--acc-soft);border-color:var(--acc)}
 @media(max-width:900px){.week{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(104px,1fr);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.wd7{scroll-snap-align:start}}
-.ctxt{font:inherit;color:inherit;background:none;border:0;padding:0;min-height:0;cursor:pointer;text-align:left;font-variant-numeric:tabular-nums}.ctxt:hover{color:var(--acc)}.prow{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.prow .place{flex:1;min-width:0}.tomap{flex:none;display:inline-flex;align-items:center;gap:6px;color:var(--acc);font-size:15px;font-weight:600;padding:6px 12px;border:1px solid var(--acc);border-radius:999px;background:var(--acc-soft)}.tomap svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.ctxt{font:inherit;color:inherit;background:none;border:0;padding:0;min-height:0;cursor:pointer;text-align:left;font-variant-numeric:tabular-nums}.ctxt:hover{color:var(--acc)}.rcol{display:flex;flex-direction:column;justify-content:space-between;gap:10px;position:relative;z-index:1}.rcol .tomap{align-self:flex-end}.rcol .stats{align-self:stretch}.tomap{flex:none;display:inline-flex;align-items:center;gap:6px;color:var(--acc);font-size:13px;font-weight:600;padding:4px 10px;border:1px solid var(--acc);border-radius:999px;background:var(--acc-soft)}.tomap svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -445,20 +445,20 @@ function render(){
   $('#app').innerHTML=`
   <section class="hero ${cls}">
         <div style="position:relative;z-index:1">
-      <div class="prow">${place.name==='Position'?`<div class="place" id="plabel">${esc(place.label||'Recherche du nom du lieu…')}</div>`:`<div class="place">${esc(place.name)}${place.sub?' · '+esc(place.sub):''}</div>`}<button id="tomap" class="ctxt tomap" title="Aller à la carte" aria-label="Aller à la carte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Carte</button></div>
+      ${place.name==='Position'?`<div class="place" id="plabel">${esc(place.label||'Recherche du nom du lieu…')}</div>`:`<div class="place">${esc(place.name)}${place.sub?' · '+esc(place.sub):''}</div>`}
       <div class="coords${place.name==='Position'?' main':''}"><span>${place.name==='Position'?'<b>Position :</b> ':''}<button id="ctxt" class="ctxt" title="Cliquer pour changer : WGS84 → LB72 → LB2008">${coordTxt(place)}</button></span></div>
       <div class="trow"><div class="temp">${Math.round(c.temperature_2m)}°</div><div class="ico">${icon(kind,night)}</div>${alertsHtml(computeAlerts())}</div>
       <div class="cond">${lab}</div>
       <div class="sub">Ressenti ${Math.round(c.apparent_temperature)}° · Max ${Math.round(d.temperature_2m_max[0])}° / Min ${Math.round(d.temperature_2m_min[0])}°</div>
     </div>
-    <div class="stats">
+    <div class="rcol"><button id="tomap" class="ctxt tomap" title="Aller à la carte" aria-label="Aller à la carte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Carte</button><div class="stats">
       ${S(`<span class="wd"><svg viewBox="0 0 24 24" style="transform:rotate(${c.wind_direction_10m}deg)" aria-label="Vent venant du ${dirTxt(c.wind_direction_10m)}"><path d="M12 3v17M6 14l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>${Math.round(c.wind_speed_10m)} km/h ${dirTxt(c.wind_direction_10m)}</span>`,'Vent · rafales '+Math.round(c.wind_gusts_10m))}
       ${S(c.relative_humidity_2m+' %','Humidité')}
       ${S(Math.round(c.pressure_msl)+' hPa','Pression')}
       ${S((c.uv_index??0).toFixed(1),'Indice UV')}
       ${S(c.precipitation+' mm','Précipitations')}
       ${S(c.cloud_cover+' %','Nuages')}
-    </div>
+    </div></div>
   </section>
   ${sunHtml(d)}
   <h2>Prévisions à 7 jours</h2>
@@ -922,7 +922,7 @@ function alertsHtml(al){
   return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${a.space?SPC:ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
 }
 function setPinAlert(){const al=computeAlerts(),p=document.querySelector('.pin');if(p){p.classList.toggle('alert',al.length>0);p.style.setProperty('--c',al.length?ALV[al[0].lvl]:'')}}
-const APP_VERSION='1.15.1';
+const APP_VERSION='1.15.2';
 document.querySelectorAll('#ver,.appver').forEach(e=>e.textContent='Our Météo v'+APP_VERSION);
 const WINDY_KEY='';
 const wkey=()=>store.get('wkey')||WINDY_KEY;
