@@ -2,6 +2,12 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.15.1 — 10 décembre 2026
+- Bouton « Carte » agrandi et placé sur la ligne du nom du lieu.
+
+## 1.15.0 — 10 décembre 2026
+- La carte s'ouvre par défaut sur le radar pluie.
+
 ## 1.14.0 — 10 décembre 2026
 - Bouton « Carte » à côté des coordonnées pour descendre directement à la carte.
 - Icône de l'application sur fond noir (APK 1.5.3 et icônes web).

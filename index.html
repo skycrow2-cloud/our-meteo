@@ -172,7 +172,7 @@ details.aqi{display:block;margin-top:8px;font-size:13px}details.aqi>summary{disp
 .wr{display:flex;align-items:center;gap:3px;font-size:13px;color:var(--acc2)}.wr svg{width:10px;height:13px;fill:currentColor}
 .wd7.on,.wd7:focus-visible{background:var(--acc-soft);border-color:var(--acc)}
 @media(max-width:900px){.week{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(104px,1fr);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.wd7{scroll-snap-align:start}}
-.ctxt{font:inherit;color:inherit;background:none;border:0;padding:0;min-height:0;cursor:pointer;text-align:left;font-variant-numeric:tabular-nums}.ctxt:hover{color:var(--acc)}.tomap{display:inline-flex;align-items:center;gap:4px;color:var(--acc)}.tomap svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.ctxt{font:inherit;color:inherit;background:none;border:0;padding:0;min-height:0;cursor:pointer;text-align:left;font-variant-numeric:tabular-nums}.ctxt:hover{color:var(--acc)}.prow{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.prow .place{flex:1;min-width:0}.tomap{flex:none;display:inline-flex;align-items:center;gap:6px;color:var(--acc);font-size:15px;font-weight:600;padding:6px 12px;border:1px solid var(--acc);border-radius:999px;background:var(--acc-soft)}.tomap svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -189,7 +189,7 @@ details.aqi{display:block;margin-top:8px;font-size:13px}details.aqi>summary{disp
     <h4>Qualité de l'air</h4>
     <ul><li>L'indice européen résume la pollution : 0–20 bon, 20–40 correct, 40–60 modéré, 60–80 médiocre, 80–100 très médiocre, au-delà extrêmement médiocre.</li><li>PM2.5 et PM10 : particules fines ; O₃ : ozone ; NO₂ : dioxyde d'azote (trafic) ; SO₂ : dioxyde de soufre (industrie). « Que signifient ces valeurs ? » sous la carte de l'air explique chacun, avec la recommandation de l'OMS.</li></ul>
     <h4>Carte</h4>
-    <ul><li>Onglets : température, vent, pluie, nuages, radar pluie ou Windy (carte animée de Windy.com, avec choix de la couche en haut à droite).</li><li>Zones brûlées : feux de végétation des 30 derniers jours dans le monde entier (GWIS / Copernicus). Vue éloignée : un carré rouge par feu ; en zoomant : la surface brûlée.</li><li>▶ fait défiler les prévisions heure par heure sur 48 h ; le curseur choisit l'heure.</li><li>Les frontières des pays sont tracées en pointillés par-dessus les couleurs.</li></ul>
+    <ul><li>Onglets : température, vent, pluie, nuages, radar pluie ou Windy (carte animée de Windy.com, avec choix de la couche en haut à droite).</li><li>La carte s'ouvre sur le radar pluie.</li><li>Zones brûlées : feux de végétation des 30 derniers jours dans le monde entier (GWIS / Copernicus). Vue éloignée : un carré rouge par feu ; en zoomant : la surface brûlée.</li><li>▶ fait défiler les prévisions heure par heure sur 48 h ; le curseur choisit l'heure.</li><li>Les frontières des pays sont tracées en pointillés par-dessus les couleurs.</li></ul>
     <h4>Webcams</h4>
     <ul><li>Les webcams publiques les plus proches (30 km) se trouvent sous la qualité de l'air, dans un volet à déplier : flèche verte s'il y en a, rouge sinon. Touche une image pour la voir en grand avec son historique de la journée.</li><li>Il faut une clé gratuite Windy : crée-la sur api.windy.com/keys puis colle-la dans ⚙.</li></ul>
     <h4>Réglages</h4>
@@ -296,6 +296,7 @@ const EN={
 "« Prochaines 48 heures » et « Prévisions sur 14 jours » se déplient d'un toucher.":'“Next 48 hours” and “14-day forecast” expand with a tap.',
 'Touche les coordonnées pour passer de WGS84 à Lambert 72 puis Lambert 2008. Le bouton « Carte » à côté descend directement à la carte.':'Tap the coordinates to switch from WGS84 to Lambert 72 and then Lambert 2008. The « Map » button next to them jumps straight to the map.',
 'Zones brûlées : feux de végétation des 30 derniers jours dans le monde entier (GWIS / Copernicus). Vue éloignée : un carré rouge par feu ; en zoomant : la surface brûlée.':'Burnt areas: wildfires of the last 30 days worldwide (GWIS / Copernicus). Zoomed out: one red square per fire; zoomed in: the burnt area.',
+'La carte s\'ouvre sur le radar pluie.':'The map opens on the rain radar.',
 'Onglets : température, vent, pluie, nuages, radar pluie ou Windy (carte animée de Windy.com, avec choix de la couche en haut à droite).':'Tabs: temperature, wind, rain, clouds, rain radar or Windy (animated Windy.com map, with layer choice at top right).',
 "▶ fait défiler les prévisions heure par heure sur 48 h ; le curseur choisit l'heure.":'▶ plays the hour-by-hour forecast over 48 h; the slider picks the time.',
 "Les frontières des pays sont tracées en pointillés par-dessus les couleurs.":'Country borders are drawn as dashed lines over the colours.',
@@ -444,8 +445,8 @@ function render(){
   $('#app').innerHTML=`
   <section class="hero ${cls}">
         <div style="position:relative;z-index:1">
-      ${place.name==='Position'?`<div class="place" id="plabel">${esc(place.label||'Recherche du nom du lieu…')}</div>`:`<div class="place">${esc(place.name)}${place.sub?' · '+esc(place.sub):''}</div>`}
-      <div class="coords${place.name==='Position'?' main':''}"><span>${place.name==='Position'?'<b>Position :</b> ':''}<button id="ctxt" class="ctxt" title="Cliquer pour changer : WGS84 → LB72 → LB2008">${coordTxt(place)}</button></span><button id="tomap" class="ctxt tomap" title="Aller à la carte" aria-label="Aller à la carte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Carte</button></div>
+      <div class="prow">${place.name==='Position'?`<div class="place" id="plabel">${esc(place.label||'Recherche du nom du lieu…')}</div>`:`<div class="place">${esc(place.name)}${place.sub?' · '+esc(place.sub):''}</div>`}<button id="tomap" class="ctxt tomap" title="Aller à la carte" aria-label="Aller à la carte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Carte</button></div>
+      <div class="coords${place.name==='Position'?' main':''}"><span>${place.name==='Position'?'<b>Position :</b> ':''}<button id="ctxt" class="ctxt" title="Cliquer pour changer : WGS84 → LB72 → LB2008">${coordTxt(place)}</button></span></div>
       <div class="trow"><div class="temp">${Math.round(c.temperature_2m)}°</div><div class="ico">${icon(kind,night)}</div>${alertsHtml(computeAlerts())}</div>
       <div class="cond">${lab}</div>
       <div class="sub">Ressenti ${Math.round(c.apparent_temperature)}° · Max ${Math.round(d.temperature_2m_max[0])}° / Min ${Math.round(d.temperature_2m_min[0])}°</div>
@@ -921,7 +922,7 @@ function alertsHtml(al){
   return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${a.space?SPC:ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
 }
 function setPinAlert(){const al=computeAlerts(),p=document.querySelector('.pin');if(p){p.classList.toggle('alert',al.length>0);p.style.setProperty('--c',al.length?ALV[al[0].lvl]:'')}}
-const APP_VERSION='1.14.0';
+const APP_VERSION='1.15.1';
 document.querySelectorAll('#ver,.appver').forEach(e=>e.textContent='Our Météo v'+APP_VERSION);
 const WINDY_KEY='';
 const wkey=()=>store.get('wkey')||WINDY_KEY;
@@ -1292,7 +1293,7 @@ $('#geo').onclick=()=>{if(!navigator.geolocation)return;navigator.geolocation.ge
 
 state.crs=['wgs','lb72','lb08'].includes(store.get('crs'))?store.get('crs'):'wgs';
 state.tab=TABS[store.get('tab')]?store.get('tab'):'temp';
-state.layer=LAYERS[store.get('layer')]?store.get('layer'):'temp';
+state.layer='radar';
 load(store.get('place')||{name:'Bruxelles',sub:'Belgique',lat:50.85,lon:4.35});
 loadTicker();
 }
