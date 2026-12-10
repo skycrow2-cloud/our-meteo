@@ -172,7 +172,7 @@ details.aqi{display:block;margin-top:8px;font-size:13px}details.aqi>summary{disp
 .wr{display:flex;align-items:center;gap:3px;font-size:13px;color:var(--acc2)}.wr svg{width:10px;height:13px;fill:currentColor}
 .wd7.on,.wd7:focus-visible{background:var(--acc-soft);border-color:var(--acc)}
 @media(max-width:900px){.week{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(104px,1fr);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.wd7{scroll-snap-align:start}}
-.ctxt{font:inherit;color:inherit;background:none;border:0;padding:0;min-height:0;cursor:pointer;text-align:left;font-variant-numeric:tabular-nums}.ctxt:hover{color:var(--acc)}
+.ctxt{font:inherit;color:inherit;background:none;border:0;padding:0;min-height:0;cursor:pointer;text-align:left;font-variant-numeric:tabular-nums}.ctxt:hover{color:var(--acc)}.tomap{display:inline-flex;align-items:center;gap:4px;color:var(--acc)}.tomap svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -183,7 +183,7 @@ details.aqi{display:block;margin-top:8px;font-size:13px}details.aqi>summary{disp
     <h4>Choisir un lieu</h4>
     <ul><li>Tape une ville dans la recherche et choisis une suggestion.</li><li>◎ utilise ta position actuelle (autorise la localisation).</li><li>Un clic sur la carte affiche la météo de ce point.</li><li>Le dernier lieu est retenu pour la prochaine ouverture.</li></ul>
     <h4>Lire la météo</h4>
-    <ul><li>En haut : température, ressenti, max/min et mesures du moment (vent, humidité, pression, UV…).</li><li>Les pastilles à côté de l'icône signalent les alertes (vent, orages, fortes pluies, verglas, gel, froid, chaleur, brouillard, UV, pollution). Touche-les pour le détail. Elles sont calculées d'après les prévisions, ce ne sont pas des alertes officielles.</li><li>Touche ou survole un jour pour voir son détail, avec l'évolution du temps sur la journée (nuit, matin, après-midi, soir).</li><li>« Prochaines 48 heures » et « Prévisions sur 14 jours » se déplient d'un toucher.</li><li>Survole ou touche le graphique des 48 heures pour voir le détail de l'heure.</li><li>Touche les coordonnées pour passer de WGS84 à Lambert 72 puis Lambert 2008.</li><li>La phase de la Lune, son éclairement et la prochaine pleine ou nouvelle lune sont à côté de la qualité de l'air ; la phase de chaque jour est dans son détail.</li><li>Une pastille « Crue » apparaît si la rivière principale à moins de 7 km dépasse, dans les 7 prochains jours, sa crue de retour 2 ans (modèle GloFAS de Copernicus), et une pastille « Tsunami possible » si un séisme avec message tsunami (USGS / NOAA) a eu lieu à moins de 3 000 km ces dernières 24 h. Le thème « Cours d'eau » de la carte montre les cours d'eau à 20 km alentour, colorés selon le niveau maximal prévu sur 7 jours pour les plus grandes rivières (les autres en gris ; touche-les pour calculer leur risque). En Wallonie, ce sont les stations de mesure du SPW (hydrometrie.wallonie.be) avec leur débit mesuré, colorées selon les crues de retour 2, 5 et 20 ans calculées d'après leurs maxima annuels. Ce ne sont pas des alertes officielles.</li><li>En option dans ⚙ : alertes d'évènements spatiaux (pastilles violettes) pour les aurores possibles (indice Kp de la NOAA), les pics d'étoiles filantes et les éclipses.</li></ul>
+    <ul><li>En haut : température, ressenti, max/min et mesures du moment (vent, humidité, pression, UV…).</li><li>Les pastilles à côté de l'icône signalent les alertes (vent, orages, fortes pluies, verglas, gel, froid, chaleur, brouillard, UV, pollution). Touche-les pour le détail. Elles sont calculées d'après les prévisions, ce ne sont pas des alertes officielles.</li><li>Touche ou survole un jour pour voir son détail, avec l'évolution du temps sur la journée (nuit, matin, après-midi, soir).</li><li>« Prochaines 48 heures » et « Prévisions sur 14 jours » se déplient d'un toucher.</li><li>Survole ou touche le graphique des 48 heures pour voir le détail de l'heure.</li><li>Touche les coordonnées pour passer de WGS84 à Lambert 72 puis Lambert 2008. Le bouton « Carte » à côté descend directement à la carte.</li><li>La phase de la Lune, son éclairement et la prochaine pleine ou nouvelle lune sont à côté de la qualité de l'air ; la phase de chaque jour est dans son détail.</li><li>Une pastille « Crue » apparaît si la rivière principale à moins de 7 km dépasse, dans les 7 prochains jours, sa crue de retour 2 ans (modèle GloFAS de Copernicus), et une pastille « Tsunami possible » si un séisme avec message tsunami (USGS / NOAA) a eu lieu à moins de 3 000 km ces dernières 24 h. Le thème « Cours d'eau » de la carte montre les cours d'eau à 20 km alentour, colorés selon le niveau maximal prévu sur 7 jours pour les plus grandes rivières (les autres en gris ; touche-les pour calculer leur risque). En Wallonie, ce sont les stations de mesure du SPW (hydrometrie.wallonie.be) avec leur débit mesuré, colorées selon les crues de retour 2, 5 et 20 ans calculées d'après leurs maxima annuels. Ce ne sont pas des alertes officielles.</li><li>En option dans ⚙ : alertes d'évènements spatiaux (pastilles violettes) pour les aurores possibles (indice Kp de la NOAA), les pics d'étoiles filantes et les éclipses.</li></ul>
     <h4>Dans le monde</h4>
     <ul><li>Le bandeau sous la recherche fait défiler les évènements météo majeurs en cours : tsunamis possibles (séismes avec message tsunami, en tête), cyclones et inondations (tous niveaux), séismes, sécheresses et feux de forêt en alerte orange ou rouge (source GDACS, système d'alerte de l'ONU et de l'Union européenne). Survole-le pour l'arrêter, touche un évènement pour son rapport. S'il n'y en a aucun, il l'indique. Les autres séismes de magnitude 6 ou plus des 3 derniers jours (source USGS) suivent en fin de bandeau. Il se désactive dans ⚙.</li></ul>
     <h4>Qualité de l'air</h4>
@@ -248,6 +248,7 @@ const EN={
 'Clé Webcams Windy (gratuite,':'Windy Webcams key (free,','Colle ta clé ici':'Paste your key here','Aucun résultat':'No results',
 // Lieu
 'Recherche du nom du lieu…':'Looking up place name…','Lieu sans nom':'Unnamed place','Nom du lieu indisponible':'Place name unavailable','Position :':'Location:',
+'Aller à la carte':'Go to the map',
 'Cliquer pour changer : WGS84 → LB72 → LB2008':'Click to switch: WGS84 → LB72 → LB2008',
 // Carte du moment
 'Humidité':'Humidity','Pression':'Pressure','Indice UV':'UV index','Précipitations':'Precipitation','Nuages':'Clouds','Aucune alerte':'No warnings',
@@ -293,7 +294,7 @@ const EN={
 "Les pastilles à côté de l'icône signalent les alertes (vent, orages, fortes pluies, verglas, gel, froid, chaleur, brouillard, UV, pollution). Touche-les pour le détail. Elles sont calculées d'après les prévisions, ce ne sont pas des alertes officielles.":'The badges next to the icon show warnings (wind, thunderstorms, heavy rain, black ice, frost, cold, heat, fog, UV, pollution). Tap them for details. They are calculated from the forecast and are not official warnings.',
 
 "« Prochaines 48 heures » et « Prévisions sur 14 jours » se déplient d'un toucher.":'“Next 48 hours” and “14-day forecast” expand with a tap.',
-'Touche les coordonnées pour passer de WGS84 à Lambert 72 puis Lambert 2008.':'Tap the coordinates to switch from WGS84 to Lambert 72 and then Lambert 2008.',
+'Touche les coordonnées pour passer de WGS84 à Lambert 72 puis Lambert 2008. Le bouton « Carte » à côté descend directement à la carte.':'Tap the coordinates to switch from WGS84 to Lambert 72 and then Lambert 2008. The « Map » button next to them jumps straight to the map.',
 'Zones brûlées : feux de végétation des 30 derniers jours dans le monde entier (GWIS / Copernicus). Vue éloignée : un carré rouge par feu ; en zoomant : la surface brûlée.':'Burnt areas: wildfires of the last 30 days worldwide (GWIS / Copernicus). Zoomed out: one red square per fire; zoomed in: the burnt area.',
 'Onglets : température, vent, pluie, nuages, radar pluie ou Windy (carte animée de Windy.com, avec choix de la couche en haut à droite).':'Tabs: temperature, wind, rain, clouds, rain radar or Windy (animated Windy.com map, with layer choice at top right).',
 "▶ fait défiler les prévisions heure par heure sur 48 h ; le curseur choisit l'heure.":'▶ plays the hour-by-hour forecast over 48 h; the slider picks the time.',
@@ -444,7 +445,7 @@ function render(){
   <section class="hero ${cls}">
         <div style="position:relative;z-index:1">
       ${place.name==='Position'?`<div class="place" id="plabel">${esc(place.label||'Recherche du nom du lieu…')}</div>`:`<div class="place">${esc(place.name)}${place.sub?' · '+esc(place.sub):''}</div>`}
-      <div class="coords${place.name==='Position'?' main':''}"><span>${place.name==='Position'?'<b>Position :</b> ':''}<button id="ctxt" class="ctxt" title="Cliquer pour changer : WGS84 → LB72 → LB2008">${coordTxt(place)}</button></span></div>
+      <div class="coords${place.name==='Position'?' main':''}"><span>${place.name==='Position'?'<b>Position :</b> ':''}<button id="ctxt" class="ctxt" title="Cliquer pour changer : WGS84 → LB72 → LB2008">${coordTxt(place)}</button></span><button id="tomap" class="ctxt tomap" title="Aller à la carte" aria-label="Aller à la carte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Carte</button></div>
       <div class="trow"><div class="temp">${Math.round(c.temperature_2m)}°</div><div class="ico">${icon(kind,night)}</div>${alertsHtml(computeAlerts())}</div>
       <div class="cond">${lab}</div>
       <div class="sub">Ressenti ${Math.round(c.apparent_temperature)}° · Max ${Math.round(d.temperature_2m_max[0])}° / Min ${Math.round(d.temperature_2m_min[0])}°</div>
@@ -465,7 +466,7 @@ function render(){
     <span class="wi">${icon(w[1],false)}</span><span class="wl">${w[0]}</span>
     <span class="wt"><b>${Math.round(d.temperature_2m_max[i])}°</b><span>${Math.round(d.temperature_2m_min[i])}°</span></span>
     <span class="wr"><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1C4 5 2 7.5 2 10.5a4 4 0 0 0 8 0C10 7.5 8 5 6 1z"/></svg>${d.precipitation_probability_max[i]??0} %</span></div>`}).join('')}</div>
-  <h2>Carte</h2>
+  <h2 id="hmap">Carte</h2>
   <div class="card">
     <div class="tabs" role="tablist">${Object.entries(LAYERS).map(([k,t])=>`<button role="tab" data-l="${k}" aria-selected="${k===state.layer}" title="${t.l}" aria-label="${t.l}" class="${LICO[k]?'lt':'lw'}">${LICO[k]||t.l}</button>`).join('')}</div>
     <div class="mapbox"><div id="map"></div><div class="mbar" id="mbar"></div></div>
@@ -486,6 +487,7 @@ function render(){
   </div>
   <details class="card fold" id="dcams"><summary>Webcams à proximité</summary><div id="cams"><div class="mut">Recherche des webcams…</div></div></details>`;
   bindDayTips();bindAlerts();loadCams();loadSpace();if(!state.haz)loadHazards();
+  $('#tomap').onclick=()=>$('#hmap')?.scrollIntoView({behavior:'smooth',block:'start'});
   $('#ctxt').onclick=()=>{const o=['wgs','lb72','lb08'];state.crs=o[(o.indexOf(state.crs)+1)%3];store.set('crs',state.crs);$('#ctxt').textContent=coordTxt(state.place)};
   document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{state.tab=b.dataset.t;store.set('tab',state.tab);document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-selected',x===b));draw()});
   document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{state.layer=b.dataset.l;store.set('layer',state.layer);document.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-selected',x===b));refreshLayer.user=true;refreshLayer()});
@@ -919,7 +921,7 @@ function alertsHtml(al){
   return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${a.space?SPC:ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
 }
 function setPinAlert(){const al=computeAlerts(),p=document.querySelector('.pin');if(p){p.classList.toggle('alert',al.length>0);p.style.setProperty('--c',al.length?ALV[al[0].lvl]:'')}}
-const APP_VERSION='1.13.2';
+const APP_VERSION='1.14.0';
 document.querySelectorAll('#ver,.appver').forEach(e=>e.textContent='Our Météo v'+APP_VERSION);
 const WINDY_KEY='';
 const wkey=()=>store.get('wkey')||WINDY_KEY;

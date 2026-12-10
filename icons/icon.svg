@@ -2,6 +2,7 @@
   <defs>
     <mask id="m"><rect width="512" height="512" fill="#fff"/><path d="M150 378h212a66 66 0 0 0 6-131 98 98 0 0 0-186-16 78 78 0 0 0-32 147z" fill="#000" stroke="#000" stroke-width="40" stroke-linejoin="round"/></mask>
   </defs>
+  <rect width="512" height="512" fill="#000"/>
   <g fill="none" stroke="#feb84b" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
     <g mask="url(#m)"><circle cx="300" cy="154" r="62"/><path d="M300 42v22M394 60l-16 16M412 154h-22M206 60l16 16"/></g>
     <path d="M150 378h212a66 66 0 0 0 6-131 98 98 0 0 0-186-16 78 78 0 0 0-32 147z"/>

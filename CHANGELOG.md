@@ -2,6 +2,10 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.14.0 — 10 décembre 2026
+- Bouton « Carte » à côté des coordonnées pour descendre directement à la carte.
+- Icône de l'application sur fond noir (APK 1.5.3 et icônes web).
+
 ## 1.13.2 — 6 décembre 2026
 - Thème « Cours d'eau » placé après « Zones brûlées ».
 
