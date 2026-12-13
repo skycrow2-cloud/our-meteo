@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.15.3 — 13 décembre 2026
+- Indicateur de chargement dans le bandeau « Dans le monde » en attendant les évènements.
+
 ## 1.15.2 — 10 décembre 2026
 - Bouton « Carte » un peu plus petit, en haut à droite au-dessus des mesures.
 

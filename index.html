@@ -122,7 +122,8 @@ details.aqi{display:block;margin-top:8px;font-size:13px}details.aqi>summary{disp
 .tkt{display:inline-flex;flex:none;align-items:center;white-space:nowrap;animation:tk 60s linear infinite;will-change:transform}.ticker:hover .tkt,.ticker:focus-within .tkt{animation-play-state:paused}
 @keyframes tk{from{transform:translateX(var(--sx,100vw))}to{transform:translateX(-100%)}}
 .tki{display:inline-flex;flex:none;align-items:center;gap:6px;color:var(--text);text-decoration:none}.tki:hover{color:var(--acc)}.tki b{font-weight:700}.tki i{width:8px;height:8px;border-radius:50%;flex:none}.tki svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.tks{flex:none;color:var(--mut);margin:0 14px}.tkw0{-webkit-mask-image:none;mask-image:none}.tkq{padding-right:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(prefers-reduced-motion:reduce){.tkt{animation:none}.tkw{overflow-x:auto}}
+.tkld{width:14px;height:14px;flex:none;border:2px solid var(--border);border-top-color:var(--acc);border-radius:50%;animation:tkrot .8s linear infinite}@keyframes tkrot{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.tkt{animation:none}.tkw{overflow-x:auto}.tkld{animation-duration:2.4s}}
 .fold{margin-top:10px}
 #tt{position:fixed;z-index:2000;display:none;pointer-events:none;min-width:230px;max-width:300px;background:var(--glass-strong);backdrop-filter:blur(14px) saturate(1.2);border:1px solid var(--glass-border);border-radius:10px;box-shadow:var(--shadow);padding:10px 12px;font-size:14px;color:var(--text)}
 .tt-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}.tt-h svg{width:38px;height:38px;flex:none}.tt-h strong{color:var(--acc)}.tt-h span{color:var(--mut)}
@@ -889,6 +890,8 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now(
 async function loadTicker(){
   const el=$('#ticker');if(!el)return;clearTimeout(tkTimer);
   if(!tickerOn()){el.hidden=true;return}
+  // Premier chargement : bandeau affiché avec un indicateur en attendant les sources
+  if(el.hidden||!el.querySelector('.tkw')){el.innerHTML=`<span class="tkl" title="">${Lg('Dans le monde','Worldwide')}</span><div class="tkw tkw0"><span class="tkld" role="status" aria-label="${Lg('Chargement…','Loading…')}"></span></div>`;el.hidden=false}
   let items=[],src='GDACS',ok=false;
   try{items=await tkGdacs();ok=true}catch(e){}
   if(!items.length){try{items=await tkEonet();src='NASA EONET';ok=true}catch(e){}}
@@ -922,7 +925,7 @@ function alertsHtml(al){
   return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${a.space?SPC:ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
 }
 function setPinAlert(){const al=computeAlerts(),p=document.querySelector('.pin');if(p){p.classList.toggle('alert',al.length>0);p.style.setProperty('--c',al.length?ALV[al[0].lvl]:'')}}
-const APP_VERSION='1.15.2';
+const APP_VERSION='1.15.3';
 document.querySelectorAll('#ver,.appver').forEach(e=>e.textContent='Our Météo v'+APP_VERSION);
 const WINDY_KEY='';
 const wkey=()=>store.get('wkey')||WINDY_KEY;
