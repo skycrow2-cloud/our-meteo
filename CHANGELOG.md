@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.15.4 — 13 décembre 2026
+- Bandeau « Dans le monde » plus rapide : sources interrogées en parallèle, délai maximum de 6 s par source, dernier bandeau affiché immédiatement au démarrage.
+
 ## 1.15.3 — 13 décembre 2026
 - Indicateur de chargement dans le bandeau « Dans le monde » en attendant les évènements.
 

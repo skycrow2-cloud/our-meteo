@@ -887,35 +887,47 @@ async function tkEonet(){
 let tkLast=0;
 // Au retour sur l'app (onglet ou WebView en veille), recharge le bandeau s'il date de plus de 10 min
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-tkLast>10*60e3)loadTicker()});
+// Délai maximum par source : au-delà, la source suivante prend le relais
+const tkFetch=(fn,ms)=>Promise.race([fn(),new Promise((_,r)=>setTimeout(()=>r(0),ms))]);
 async function loadTicker(){
   const el=$('#ticker');if(!el)return;clearTimeout(tkTimer);
   if(!tickerOn()){el.hidden=true;return}
-  // Premier chargement : bandeau affiché avec un indicateur en attendant les sources
-  if(el.hidden||!el.querySelector('.tkw')){el.innerHTML=`<span class="tkl" title="">${Lg('Dans le monde','Worldwide')}</span><div class="tkw tkw0"><span class="tkld" role="status" aria-label="${Lg('Chargement…','Loading…')}"></span></div>`;el.hidden=false}
+  // Premier affichage : dernier bandeau mémorisé (moins de 12 h), sinon indicateur de chargement
+  if(el.hidden||!el.querySelector('.tkw')){
+    const c=store.get('tkCache');
+    if(c&&c.items?.length&&Date.now()-c.t<12*36e5&&c.lang===LANG)tkRender(el,c.items,c.src,new Date(c.t));
+    else{el.innerHTML=`<span class="tkl" title="">${Lg('Dans le monde','Worldwide')}</span><div class="tkw tkw0"><span class="tkld" role="status" aria-label="${Lg('Chargement…','Loading…')}"></span></div>`;el.hidden=false}}
   let items=[],src='GDACS',ok=false;
-  try{items=await tkGdacs();ok=true}catch(e){}
-  if(!items.length){try{items=await tkEonet();src='NASA EONET';ok=true}catch(e){}}
+  // GDACS (ou EONET en repli) et séismes USGS interrogés en parallèle
+  const [ev,q]=await Promise.all([
+    (async()=>{try{const r=await tkFetch(tkGdacs,6000);if(r.length)return {items:r,src:'GDACS'};ok=true}catch(e){}
+      try{const r=await tkFetch(tkEonet,6000);ok=true;return {items:r,src:'NASA EONET'}}catch(e){return null}})(),
+    tkFetch(quakes,8000).catch(()=>null)]);
+  if(ev){items=ev.items;src=ev.src;ok=true}
   // Séismes M6+ (USGS) : tsunamis possibles en tête, autres séismes en fin ; doublons GDACS retirés
-  try{const q=await quakes(),same=(a,b)=>Math.abs(a.t-b.t)<36e5&&a.lat!=null&&kmTo(a.lat,a.lon,b.lat,b.lon)<300;
+  if(q){const same=(a,b)=>Math.abs(a.t-b.t)<36e5&&a.lat!=null&&kmTo(a.lat,a.lon,b.lat,b.lon)<300;
     const ts=q.filter(e=>e.ts).map(e=>({lv:e.mag>=7.5?'Red':'Orange',type:'TS',name:'M'+e.mag.toFixed(1),where:e.place,extra:'',url:e.url,t:e.t}));
     items=items.filter(it=>!(it.type==='EQ'&&q.some(e=>e.ts&&same(it,e))));
     const eq=q.filter(e=>!e.ts&&!items.some(it=>it.type==='EQ'&&same(it,e))).map(e=>({lv:e.mag>=7?'Orange':'Green',type:'EQ',name:'M'+e.mag.toFixed(1),where:e.place,extra:'',url:e.url,t:e.t}));
-    if(ts.length||eq.length){items=ts.concat(items,eq);ok=true}}catch(e){}
+    items=ts.concat(items,eq);ok=true}
   tkTimer=setTimeout(loadTicker,30*60e3);tkLast=Date.now();
+  if(!ok){if(!el.querySelector('.tkt'))el.hidden=true;return} // aucune source joignable : bandeau mémorisé conservé, sinon masqué
+  store.set('tkCache',{t:Date.now(),items,src,lang:LANG});
+  tkRender(el,items,src,new Date());
+}
+function tkRender(el,items,src,upd){
   if(!items.length){
-    // Aucune source joignable : bandeau masqué ; sources OK mais rien en cours : message fixe
-    if(!ok){el.hidden=true;return}
     el.innerHTML=`<span class="tkl" title="">${Lg('Dans le monde','Worldwide')}</span><div class="tkw tkw0"><span class="tkq">${Lg('Aucun évènement majeur en cours','No major event under way')}</span></div>`;
-    el.hidden=false;tkUpd=new Date();tkSize();return}
+    el.hidden=false;tkUpd=upd;tkSize();return}
   const one=it=>{const lv=TK_LV[it.lv]||TK_LV.Orange,ty=/tornad/i.test(it.name||'')?['Tornade','Tornado']:TK_TYPES[it.type]||[it.type||'',it.type||''];
     const txt=[it.name,it.where,it.extra].filter(Boolean).join(' · ');
     return `<a class="tki" href="${esc(it.url)}" target="_blank" rel="noopener" title="${Lg('Alerte','Alert')} ${LANG==='en'?lv[2]:lv[1]} · ${src}">${tkIco(it)}<b>${Lg(ty[0],ty[1])}</b>${txt?' '+esc(txt):''}</a>`};
   const html=items.map(one).join('<span class="tks">•</span>');
   const t0=el.querySelector('.tkt');
   // Bandeau déjà en cours : la mise à jour est appliquée à la fin du passage, sans saut
-  if(t0&&!el.hidden){t0.dataset.next=html;tkUpd=new Date();return}
+  if(t0&&!el.hidden){if(t0.innerHTML!==html)t0.dataset.next=html;tkUpd=upd;tkSize();return}
   el.innerHTML=`<span class="tkl" title="">${Lg('Dans le monde','Worldwide')}</span><div class="tkw"><div class="tkt">${html}</div></div>`;
-  el.hidden=false;tkUpd=new Date();
+  el.hidden=false;tkUpd=upd;
   const t=el.querySelector('.tkt');
   t.addEventListener('animationiteration',()=>{if(t.dataset.next){t.innerHTML=t.dataset.next;delete t.dataset.next;tkSize()}});
   requestAnimationFrame(tkSize);
@@ -925,7 +937,7 @@ function alertsHtml(al){
   return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${a.space?SPC:ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
 }
 function setPinAlert(){const al=computeAlerts(),p=document.querySelector('.pin');if(p){p.classList.toggle('alert',al.length>0);p.style.setProperty('--c',al.length?ALV[al[0].lvl]:'')}}
-const APP_VERSION='1.15.3';
+const APP_VERSION='1.15.4';
 document.querySelectorAll('#ver,.appver').forEach(e=>e.textContent='Our Météo v'+APP_VERSION);
 const WINDY_KEY='';
 const wkey=()=>store.get('wkey')||WINDY_KEY;
