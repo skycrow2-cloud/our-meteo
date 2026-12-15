@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.17.1 — 15 décembre 2026
+- Le titre « Prochaines 48 heures » devient « Graphiques des prochaines 48 heures ».
+
 ## 1.17.0 — 15 décembre 2026
 - Radar pluie : liste déroulante pour choisir la source — « Radar (2 h passées) » (ancien radar RainViewer, par défaut) ou « Pluie prévue (48 h) ».
 
