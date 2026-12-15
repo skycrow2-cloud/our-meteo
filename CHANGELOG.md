@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.17.0 — 15 décembre 2026
+- Radar pluie : liste déroulante pour choisir la source — « Radar (2 h passées) » (ancien radar RainViewer, par défaut) ou « Pluie prévue (48 h) ».
+
 ## 1.16.0 — 15 décembre 2026
 - Radar pluie : la lecture ▶ part de l'image radar actuelle puis montre l'évolution de la pluie prévue heure par heure (48 h) au lieu des 2 dernières heures.
 

@@ -61,7 +61,7 @@ h2{font-size:18px;margin:14px 0 6px;color:var(--acc)}
 .mbar{position:absolute;z-index:500;left:10px;bottom:10px;right:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;pointer-events:none}
 .mbar>*{pointer-events:auto;background:var(--glass);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);border:1px solid var(--glass-border);border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.18);padding:2px 10px;font-size:12px;min-height:28px;display:flex;align-items:center}
 .scale{display:flex;align-items:center;gap:6px}.scale i{display:block;width:120px;height:5px;border-radius:3px}
-.play{display:flex;align-items:center;gap:6px}.play button{min-height:24px;width:24px;padding:0;border:0;background:transparent;color:var(--acc);font-size:12px}
+.play{display:flex;align-items:center;gap:6px}.mbar>select.rsel{font:inherit;font-size:12px;color:var(--text);appearance:auto;cursor:pointer}.play button{min-height:24px;width:24px;padding:0;border:0;background:transparent;color:var(--acc);font-size:12px}
 .mk{display:flex;flex-direction:column;align-items:center;font:700 12px/1.1 var(--font);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8);pointer-events:none}
 .mk b{display:block;padding:3px 6px;border-radius:6px;white-space:nowrap;border:1px solid rgba(255,255,255,.35)}
 .mk svg{width:22px;height:22px}
@@ -190,7 +190,7 @@ details.aqi{display:block;margin-top:8px;font-size:13px}details.aqi>summary{disp
     <h4>Qualité de l'air</h4>
     <ul><li>L'indice européen résume la pollution : 0–20 bon, 20–40 correct, 40–60 modéré, 60–80 médiocre, 80–100 très médiocre, au-delà extrêmement médiocre.</li><li>PM2.5 et PM10 : particules fines ; O₃ : ozone ; NO₂ : dioxyde d'azote (trafic) ; SO₂ : dioxyde de soufre (industrie). « Que signifient ces valeurs ? » sous la carte de l'air explique chacun, avec la recommandation de l'OMS.</li></ul>
     <h4>Carte</h4>
-    <ul><li>Onglets : température, vent, pluie, nuages, radar pluie ou Windy (carte animée de Windy.com, avec choix de la couche en haut à droite).</li><li>La carte s'ouvre sur le radar pluie. ▶ part de l'image radar actuelle puis montre la pluie prévue heure par heure (48 h).</li><li>Zones brûlées : feux de végétation des 30 derniers jours dans le monde entier (GWIS / Copernicus). Vue éloignée : un carré rouge par feu ; en zoomant : la surface brûlée.</li><li>▶ fait défiler les prévisions heure par heure sur 48 h ; le curseur choisit l'heure.</li><li>Les frontières des pays sont tracées en pointillés par-dessus les couleurs.</li></ul>
+    <ul><li>Onglets : température, vent, pluie, nuages, radar pluie ou Windy (carte animée de Windy.com, avec choix de la couche en haut à droite).</li><li>La carte s'ouvre sur le radar pluie. La liste en bas choisit la source : « Radar (2 h passées) » (par défaut, images RainViewer) ou « Pluie prévue (48 h) » (image radar actuelle puis prévision heure par heure).</li><li>Zones brûlées : feux de végétation des 30 derniers jours dans le monde entier (GWIS / Copernicus). Vue éloignée : un carré rouge par feu ; en zoomant : la surface brûlée.</li><li>▶ fait défiler les prévisions heure par heure sur 48 h ; le curseur choisit l'heure.</li><li>Les frontières des pays sont tracées en pointillés par-dessus les couleurs.</li></ul>
     <h4>Webcams</h4>
     <ul><li>Les webcams publiques les plus proches (30 km) se trouvent sous la qualité de l'air, dans un volet à déplier : flèche verte s'il y en a, rouge sinon. Touche une image pour la voir en grand avec son historique de la journée.</li><li>Il faut une clé gratuite Windy : crée-la sur api.windy.com/keys puis colle-la dans ⚙.</li></ul>
     <h4>Réglages</h4>
@@ -265,7 +265,7 @@ const EN={
 'Prévisions à 7 jours':'7-day forecast','Carte':'Map','Prochaines 48 heures':'Next 48 hours','Prévisions sur 14 jours':'14-day forecast','Pollens':'Pollen','Webcams à proximité':'Nearby webcams',
 'Température':'Temperature','Vent':'Wind','Radar pluie':'Rain radar','Zones brûlées':'Burnt areas',"Cours d'eau":'Rivers','UV':'UV','Visibilité':'Visibility','Ressentie':'Feels like','Cumul (mm)':'Total (mm)','Probabilité (%)':'Probability (%)',
 'Vent moyen':'Average wind','Rafales':'Gusts','Humidité relative':'Relative humidity','Couverture nuageuse':'Cloud cover','Pression niveau mer':'Sea-level pressure',
-'Lecture':'Play','Couche Windy':'Windy layer','Radar':'Radar','Heure':'Time','Maintenant':'Now',
+'Lecture':'Play','Couche Windy':'Windy layer','Source radar':'Radar source','Radar (2 h passées)':'Radar (past 2 h)','Pluie prévue (48 h)':'Forecast rain (48 h)','Radar':'Radar','Heure':'Time','Maintenant':'Now',
 "Cliquez sur la carte pour afficher la météo de ce point. Survolez la carte pour lire la valeur d'un point. ▶ fait défiler les prévisions heure par heure sur 48 h.":'Click the map to show the weather at that point. Hover over the map to read the value at a point. ▶ plays the hour-by-hour forecast over 48 h.',
 'Fond © Esri, HERE, Garmin, © OpenStreetMap':'Basemap © Esri, HERE, Garmin, © OpenStreetMap','Radar indisponible pour le moment.':'Radar unavailable at the moment.',
 'Carte indisponible (bibliothèque non chargée).':'Map unavailable (library not loaded).','Limite gratuite atteinte : nouvel essai dans 1 min':'Free limit reached: retrying in 1 min',
@@ -297,7 +297,7 @@ const EN={
 "« Prochaines 48 heures » et « Prévisions sur 14 jours » se déplient d'un toucher.":'“Next 48 hours” and “14-day forecast” expand with a tap.',
 'Touche les coordonnées pour passer de WGS84 à Lambert 72 puis Lambert 2008. Le bouton « Carte » à côté descend directement à la carte.':'Tap the coordinates to switch from WGS84 to Lambert 72 and then Lambert 2008. The « Map » button next to them jumps straight to the map.',
 'Zones brûlées : feux de végétation des 30 derniers jours dans le monde entier (GWIS / Copernicus). Vue éloignée : un carré rouge par feu ; en zoomant : la surface brûlée.':'Burnt areas: wildfires of the last 30 days worldwide (GWIS / Copernicus). Zoomed out: one red square per fire; zoomed in: the burnt area.',
-'La carte s\'ouvre sur le radar pluie. ▶ part de l\'image radar actuelle puis montre la pluie prévue heure par heure (48 h).':'The map opens on the rain radar. ▶ starts from the current radar image, then shows the forecast rain hour by hour (48 h).',
+"La carte s'ouvre sur le radar pluie. La liste en bas choisit la source : « Radar (2 h passées) » (par défaut, images RainViewer) ou « Pluie prévue (48 h) » (image radar actuelle puis prévision heure par heure).":'The map opens on the rain radar. The list at the bottom picks the source: “Radar (past 2 h)” (default, RainViewer images) or “Forecast rain (48 h)” (current radar image, then hour-by-hour forecast).',
 'Onglets : température, vent, pluie, nuages, radar pluie ou Windy (carte animée de Windy.com, avec choix de la couche en haut à droite).':'Tabs: temperature, wind, rain, clouds, rain radar or Windy (animated Windy.com map, with layer choice at top right).',
 "▶ fait défiler les prévisions heure par heure sur 48 h ; le curseur choisit l'heure.":'▶ plays the hour-by-hour forecast over 48 h; the slider picks the time.',
 "Les frontières des pays sont tracées en pointillés par-dessus les couleurs.":'Country borders are drawn as dashed lines over the colours.',
@@ -937,7 +937,7 @@ function alertsHtml(al){
   return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${a.space?SPC:ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
 }
 function setPinAlert(){const al=computeAlerts(),p=document.querySelector('.pin');if(p){p.classList.toggle('alert',al.length>0);p.style.setProperty('--c',al.length?ALV[al[0].lvl]:'')}}
-const APP_VERSION='1.16.0';
+const APP_VERSION='1.17.0';
 document.querySelectorAll('#ver,.appver').forEach(e=>e.textContent='Our Météo v'+APP_VERSION);
 const WINDY_KEY='';
 const wkey=()=>store.get('wkey')||WINDY_KEY;
@@ -1070,7 +1070,7 @@ function initMap(){
   grid=L.layerGroup().addTo(map);
   pin=L.marker([lat,lon],{icon:L.divIcon({className:'',html:'<div class="pin"></div>',iconSize:[16,16],iconAnchor:[8,8]}),zIndexOffset:1000}).addTo(map);
   setPinAlert();
-  map.on('moveend',()=>{clearTimeout(mtimer);mtimer=setTimeout(()=>{if(state.layer!=='radar')loadGrid();else loadGrid('rain').then(ok=>{if(ok&&state.layer==='radar'&&radar.idx>0)showFrame(radar.idx)})},350)});
+  map.on('moveend',()=>{clearTimeout(mtimer);mtimer=setTimeout(()=>{if(state.layer!=='radar')loadGrid();else if(radar.mode==='fc')loadGrid('rain').then(ok=>{if(ok&&state.layer==='radar'&&radar.mode==='fc'&&radar.idx>0)showFrame(radar.idx)})},350)});
   map.on('moveend',()=>{state.view={p:state.place,c:map.getCenter(),z:map.getZoom()}});
   map.on('movestart zoomstart',windStop);
   map.on('mousemove',hoverValue);map.on('mouseout',()=>{const b=$('#hv');if(b)b.style.display='none'});
@@ -1257,20 +1257,44 @@ function setBar(lay,extra=''){
   $('#gp').onclick=togglePlay;
   {const b=$('#gp'),tt=$('#tt');if(tt){b.onmouseenter=()=>{tt.innerHTML=`<div style="white-space:nowrap">${Lg('▶ 48 h · Clic : météo du point · Survol : valeur','▶ 48 h · Click: weather here · Hover: value')}</div>`;tt.style.display='block';const r=b.getBoundingClientRect();tt.style.left=Math.max(8,Math.min(innerWidth-tt.offsetWidth-8,r.left))+'px';tt.style.top=(r.top-tt.offsetHeight-8)+'px'};b.onmouseleave=()=>tt.style.display='none'}}$('#gr').oninput=e=>{stopPlay();setFrame(+e.target.value)};updatePlayer();
 }
-/* Radar : image radar actuelle (RainViewer), puis la pluie prévue heure par heure (grille Open-Meteo) */
+/* Radar : deux sources au choix (liste déroulante) — RainViewer passé + immédiat (défaut) ou image actuelle puis pluie prévue 48 h (Open-Meteo) */
+const rsrc=()=>store.get('rsrc')||'rv';
+const rselHtml=()=>`<select class="rsel" id="rsel" aria-label="Source radar"><option value="rv"${rsrc()==='rv'?' selected':''}>${tr('Radar (2 h passées)')}</option><option value="fc"${rsrc()==='fc'?' selected':''}>${tr('Pluie prévue (48 h)')}</option></select>`;
+function bindRsel(){const s=$('#rsel');if(s)s.onchange=e=>{store.set('rsrc',e.target.value);refreshLayer()}}
 async function startRadar(){
+  if(rsrc()==='rv'){radar.mode='rv';
+    try{
+      const r=await fetch('https://api.rainviewer.com/public/weather-maps.json').then(r=>r.json());
+      if(state.layer!=='radar'||rsrc()!=='rv')return;
+      radar.host=r.host;radar.frames=[...(r.radar.past||[]),...(r.radar.nowcast||[])];radar.n=radar.frames.length;radar.idx=(r.radar.past||[]).length-1;
+      setBar({},`${rselHtml()}<div class="play"><button id="rp" aria-label="Lecture">▶</button><input type="range" id="rr" min="0" max="${radar.n-1}" value="${radar.idx}" aria-label="Heure"><span id="rt"></span></div><div class="scale"><span>${Lg('Faible','Light')}</span><i style="background:linear-gradient(90deg,#9be1ff,#1e6fff,#e8a33d,#e5484d,#c040c0)"></i><span>${Lg('Forte','Heavy')}</span></div>`);
+      bindRadarCtl(700);showFrame(radar.idx);
+    }catch(e){setBar({},`${rselHtml()}<span>${tr('Radar indisponible pour le moment.')}</span>`);bindRsel()}
+    return}
+  radar.mode='fc';
   const [r,ok]=await Promise.all([fetch('https://api.rainviewer.com/public/weather-maps.json').then(r=>r.json()).catch(()=>null),loadGrid('rain').catch(()=>false)]);
-  if(state.layer!=='radar')return;
-  if(!r&&!ok){setBar({},'<span>Radar indisponible pour le moment.</span>');return}
+  if(state.layer!=='radar'||rsrc()!=='fc')return;
+  if(!r&&!ok){setBar({},`${rselHtml()}<span>${tr('Radar indisponible pour le moment.')}</span>`);bindRsel();return}
   radar.host=r?.host||'';radar.now=(r?.radar?.past||[]).at(-1)||null;radar.n=ok?gridData.n:1;radar.idx=0;
-  setBar({},`<div class="play"><button id="rp" aria-label="Lecture">▶</button><input type="range" id="rr" min="0" max="${radar.n-1}" value="0" aria-label="Heure"><span id="rt"></span></div><div class="scale" id="rs"></div>`);
-  $('#rp').onclick=()=>{if(radar.timer){stopRadar();$('#rp').textContent='▶'}else{$('#rp').textContent='❚❚';radar.timer=setInterval(()=>showFrame((radar.idx+1)%radar.n),650)}};
-  $('#rr').oninput=e=>{stopRadar();$('#rp').textContent='▶';showFrame(+e.target.value)};
-  showFrame(0);
+  setBar({},`${rselHtml()}<div class="play"><button id="rp" aria-label="Lecture">▶</button><input type="range" id="rr" min="0" max="${radar.n-1}" value="0" aria-label="Heure"><span id="rt"></span></div><div class="scale" id="rs"></div>`);
+  bindRadarCtl(650);showFrame(0);
 }
+function bindRadarCtl(ms){
+  bindRsel();
+  $('#rp').onclick=()=>{if(radar.timer){stopRadar();$('#rp').textContent='▶'}else{$('#rp').textContent='❚❚';radar.timer=setInterval(()=>showFrame((radar.idx+1)%radar.n),ms)}};
+  $('#rr').oninput=e=>{stopRadar();$('#rp').textContent='▶';showFrame(+e.target.value)};
+}
+function radarTile(f){if(!radar.layers[f.path])radar.layers[f.path]=L.tileLayer(`${radar.host}${f.path}/256/{z}/{x}/{y}/2/1_1.png`,{opacity:0,maxNativeZoom:7,maxZoom:18,attribution:'Radar © RainViewer'}).addTo(map)}
 function showFrame(i){
-  if(!map)return;radar.idx=i;const f=i===0?radar.now:null,rs=$('#rs'),rt=$('#rt'),rr=$('#rr');
-  if(f&&!radar.layers[f.path])radar.layers[f.path]=L.tileLayer(`${radar.host}${f.path}/256/{z}/{x}/{y}/2/1_1.png`,{opacity:0,maxNativeZoom:7,maxZoom:18,attribution:'Radar © RainViewer'}).addTo(map);
+  if(!map)return;const rt=$('#rt'),rr=$('#rr');
+  if(radar.mode==='rv'){
+    const f=radar.frames[i];if(!f)return;radarTile(f);
+    Object.entries(radar.layers).forEach(([p,l])=>l.setOpacity(p===f.path?.75:0));
+    radar.idx=i;if(rr)rr.value=i;const d=new Date(f.time*1000);
+    if(rt)rt.textContent=d.toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'})+(f.time*1000>Date.now()?' '+Lg('(prévision)','(forecast)'):'');
+    return}
+  radar.idx=i;const f=i===0?radar.now:null,rs=$('#rs');
+  if(f)radarTile(f);
   Object.entries(radar.layers).forEach(([p,l])=>l.setOpacity(f&&p===f.path?.75:0));
   if(f){if(wxImg){grid.removeLayer(wxImg);wxImg=null}}
   else if(gridData){state.frame=i;buildCur();paintGrid('rain')}
