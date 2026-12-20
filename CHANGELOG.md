@@ -2,6 +2,12 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.19.0 — 20 décembre 2026
+- Nouveau bouton « ? » à droite de l'engrenage : il ouvre l'aide (auparavant dans le menu ⚙).
+
+## 1.18.2 — 20 décembre 2026
+- Bandeau mondial : l'icône des inondations n'a plus de goutte, seulement des vagues.
+
 ## 1.18.1 — 20 décembre 2026
 - Bandeau mondial : un globe qui tourne remplace le titre « Dans le monde » (le texte reste dans l'info-bulle).
 

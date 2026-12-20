@@ -130,14 +130,14 @@ details.aqi{display:block;margin-top:8px;font-size:13px}details.aqi>summary{disp
 .tt-p{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 0 8px;text-align:center}.tt-p>div{display:flex;flex-direction:column;align-items:center;gap:1px}.tt-p span{font-size:11px;color:var(--mut);white-space:nowrap}.tt-p svg{width:32px;height:34px}.tt-p b{font-size:13px}
 .tt-g>div{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-top:1px solid var(--border)}.tt-g span{color:var(--mut)}.tt-g b{white-space:nowrap}
 .day{cursor:default;border-radius:6px}.day.on,.day:focus-visible{background:var(--acc-soft);outline:none}
-.settings{position:relative;display:flex}#geo,#gear{display:inline-grid;place-items:center;width:46px;height:46px;min-height:46px;padding:0;color:var(--acc)}#gear svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;transition:transform .3s}#gear[aria-expanded=true] svg{transform:rotate(60deg)}
+.settings{position:relative;display:flex}#geo,#gear,#help{flex:none;display:inline-grid;place-items:center;width:46px;height:46px;min-height:46px;padding:0;color:var(--acc)}#gear svg,#help svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;transition:transform .3s}#gear[aria-expanded=true] svg{transform:rotate(60deg)}
 .setpop{position:absolute;right:0;top:calc(100% + 6px);z-index:1500;background:var(--glass-strong);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid var(--glass-border);border-radius:10px;box-shadow:var(--shadow);padding:8px}.setpop[hidden]{display:none}
 #hdlg{max-width:min(560px,92vw);max-height:85vh;overflow:hidden;padding:0;border:1px solid var(--glass-border);border-radius:12px;background:var(--glass-strong);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);color:var(--text);box-shadow:var(--shadow)}#hdlg::backdrop{background:rgba(0,0,0,.45)}
 #hdlg .hb{padding:14px 18px 16px;overflow:auto;max-height:85vh;box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--glass-border) transparent;font-size:14px;line-height:1.45}#hdlg h3{margin:0 0 8px;color:var(--acc);font-size:18px;display:flex;justify-content:space-between;align-items:center}#hdlg h4{margin:12px 0 4px;color:var(--acc);font-size:14px}#hdlg p{margin:0 0 4px}#hdlg ul{margin:0;padding-left:18px}#hdlg li{margin:2px 0}#hclose{min-height:30px;width:30px;padding:0;font-size:18px;line-height:1}
 #dcams.ok>summary::after{border-color:#3fb950}#dcams.ko>summary::after{border-color:#e5484d}
 .cams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}.cam{display:block;padding:0;min-height:0;text-align:left;border-radius:10px;overflow:hidden;border:1px solid var(--border);background:var(--field);color:var(--text)}.cam img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--chart)}.cam div{padding:6px 9px 8px;font-size:13px}.cam b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cam span{color:var(--mut);font-size:12px}.camsrc{margin:8px 0 0;font-size:12px}
 #cdlg{width:min(900px,96vw);padding:0;border:1px solid var(--glass-border);border-radius:12px;background:var(--glass-strong);color:var(--text);box-shadow:var(--shadow)}#cdlg::backdrop{background:rgba(0,0,0,.6)}#cdlg .ch{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px 8px 14px}#cdlg .ch b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cdlg iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}#cdlg .cf{padding:6px 14px 10px;font-size:12px}
-.setpop a{color:var(--acc2)}.setpop .seg{display:flex;width:max-content}.langs button{min-height:32px;padding:0 14px;font-weight:700}#help{display:flex;align-items:center;gap:8px;width:100%;margin-top:10px;min-height:34px;font-size:14px;justify-content:center}#help b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1px solid var(--glass-border);color:var(--acc);font-size:11px}
+.setpop a{color:var(--acc2)}.setpop .seg{display:flex;width:max-content}.langs button{min-height:32px;padding:0 14px;font-weight:700}
 .setpop label.chk{display:flex;gap:8px;align-items:flex-start;max-width:240px;color:var(--text);font-size:13px;cursor:pointer}.setpop label.chk input{width:auto;margin:2px 0 0;accent-color:var(--acc)}
 .setpop label{display:block;margin-top:8px;font-size:12px;color:var(--mut)}.setpop input{margin-top:4px;font-size:13px;padding:6px 8px;width:230px}
 .themes svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.themes button{min-height:40px;padding:0 10px}
@@ -194,7 +194,7 @@ details.aqi{display:block;margin-top:8px;font-size:13px}details.aqi>summary{disp
     <h4>Webcams</h4>
     <ul><li>Les webcams publiques les plus proches (30 km) se trouvent sous la qualité de l'air, dans un volet à déplier : flèche verte s'il y en a, rouge sinon. Touche une image pour la voir en grand avec son historique de la journée.</li><li>Il faut une clé gratuite Windy : crée-la sur api.windy.com/keys puis colle-la dans ⚙.</li></ul>
     <h4>Réglages</h4>
-    <ul><li>⚙ ouvre le choix du thème (clair, intermédiaire ou sombre), de la langue (FR / EN), la clé webcams et cette aide.</li></ul>
+    <ul><li>⚙ ouvre le choix du thème (clair, intermédiaire ou sombre), de la langue (FR / EN) et la clé webcams.</li><li>Le bouton ? à droite de ⚙ ouvre cette aide.</li></ul>
     <h4>Android</h4>
     <ul><li>Widget : appui long sur l'écran d'accueil → Widgets → Our Météo. Il suit le dernier lieu ouvert dans l'app et se met à jour toutes les 30 min.</li><li>Razr : Réglages → Écran externe → autoriser Our Météo pour l'ouvrir sans déplier.</li></ul>
     <p class="mut" style="margin-top:12px">Données gratuites : Open-Meteo, RainViewer, Nominatim.<br><span class="appver"></span> · © 2026 A. Legat</p>
@@ -220,9 +220,9 @@ details.aqi{display:block;margin-top:8px;font-size:13px}details.aqi>summary{disp
     <input id="wkey" placeholder="Colle ta clé ici" autocomplete="off" spellcheck="false">
     <label class="chk"><input type="checkbox" id="tickchk"> Bandeau des évènements météo majeurs dans le monde</label>
     <label class="chk"><input type="checkbox" id="spacechk"> Alertes d'évènements spatiaux (aurores, étoiles filantes, éclipses)</label>
-    <button id="help" aria-haspopup="dialog"><b>?</b><span>Aide</span></button>
     </div>
     </div>
+<button id="help" title="Aide" aria-label="Aide" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.4a2.8 2.8 0 0 1 5.4.9c0 1.9-2.7 2.3-2.7 4M12 17.2v.01"/></svg></button>
     </div>
   </header>
   <div id="ticker" class="ticker" hidden></div>
@@ -305,7 +305,7 @@ const EN={
 "Les webcams publiques les plus proches (30 km) se trouvent sous la qualité de l'air, dans un volet à déplier : flèche verte s'il y en a, rouge sinon. Touche une image pour la voir en grand avec son historique de la journée.":'The nearest public webcams (30 km) are below air quality, in a fold-out panel: green arrow if there are any, red if not. Tap an image to see it full size with the day’s history.',
 'Il faut une clé gratuite Windy : crée-la sur api.windy.com/keys puis colle-la dans ⚙.':'A free Windy key is needed: create it at api.windy.com/keys and paste it in ⚙.',
 '⚙ ouvre le choix du thème : clair, intermédiaire ou sombre.':'⚙ opens the theme (light, medium or dark) and language (FR / EN) choice.',
-'⚙ ouvre le choix du thème (clair, intermédiaire ou sombre), de la langue (FR / EN), la clé webcams et cette aide.':'⚙ opens the theme (light, medium or dark), language (FR / EN), webcam key and this help.',
+'⚙ ouvre le choix du thème (clair, intermédiaire ou sombre), de la langue (FR / EN) et la clé webcams.':'⚙ opens the theme (light, medium or dark), language (FR / EN) and webcam key settings.','Le bouton ? à droite de ⚙ ouvre cette aide.':'The ? button to the right of ⚙ opens this help.',
 'Widget : appui long sur l\'écran d\'accueil → Widgets → Our Météo. Il suit le dernier lieu ouvert dans l\'app et se met à jour toutes les 30 min.':'Widget: long-press the home screen → Widgets → Our Météo. It follows the last place opened in the app and refreshes every 30 min.',
 'Razr : Réglages → Écran externe → autoriser Our Météo pour l\'ouvrir sans déplier.':'Razr: Settings → External display → allow Our Météo to open it without unfolding.',
 "La phase de la Lune, son éclairement et la prochaine pleine ou nouvelle lune sont à côté de la qualité de l'air ; la phase de chaque jour est dans son détail.":"The Moon phase, illumination and next full or new moon are next to air quality; each day's phase is in its details.",
@@ -845,7 +845,7 @@ const TK_ICO={
   tornado:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18M5 8h14M7 12h10M10 16h6M12 20h2"/></svg>',
   sun:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
   wind:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h10.5a2.5 2.5 0 1 0-2.5-2.5"/><path d="M3 12h15.5a2.5 2.5 0 1 1-2.5 2.5"/><path d="M3 16h7"/></svg>',
-  flood:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-2.5 3.5-4 5.6-4 7.5a4 4 0 0 0 8 0c0-1.9-1.5-4-4-7.5z"/><path d="M2 18c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 21.5c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/></svg>',
+  flood:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7.25c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 12.75c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 18.25c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/></svg>',
   fire:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-4-3-6.5-4-10-2 2-2.5 4-2.5 5.5C11 9 10 7.5 10 5.5 7 8 5 11 5 15a7 7 0 0 0 7 7z"/><path d="M12 22a3 3 0 0 0 3-3c0-2-1.5-3-3-5-1.5 2-3 3-3 5a3 3 0 0 0 3 3z"/></svg>',
   snow:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/></svg>',
   temp:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 17.5V9"/></svg>',
@@ -952,7 +952,7 @@ function alertsHtml(al){
   return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${a.space?SPC:ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
 }
 function setPinAlert(){const al=computeAlerts(),p=document.querySelector('.pin');if(p){p.classList.toggle('alert',al.length>0);p.style.setProperty('--c',al.length?ALV[al[0].lvl]:'')}}
-const APP_VERSION='1.18.1';
+const APP_VERSION='1.19.0';
 document.querySelectorAll('#ver,.appver').forEach(e=>e.textContent='Our Météo v'+APP_VERSION);
 const WINDY_KEY='';
 const wkey=()=>store.get('wkey')||WINDY_KEY;
