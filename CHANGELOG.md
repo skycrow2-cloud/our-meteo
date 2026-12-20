@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.18.1 — 20 décembre 2026
+- Bandeau mondial : un globe qui tourne remplace le titre « Dans le monde » (le texte reste dans l'info-bulle).
+
 ## 1.18.0 — 20 décembre 2026
 - Bandeau « Dans le monde » : les sécheresses et feux de forêt en alerte verte s'affichent aussi s'ils portent un code international GLIDE (ex. sécheresse aux Fidji), avec le pays lu dans ce code.
 - Correction : les inondations et toutes les alertes orange et rouges de GDACS manquaient dans le bandeau (une requête par niveau ou par type désormais).
