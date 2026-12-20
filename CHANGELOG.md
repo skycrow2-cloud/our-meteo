@@ -2,6 +2,11 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.18.0 — 20 décembre 2026
+- Bandeau « Dans le monde » : les sécheresses et feux de forêt en alerte verte s'affichent aussi s'ils portent un code international GLIDE (ex. sécheresse aux Fidji), avec le pays lu dans ce code.
+- Correction : les inondations et toutes les alertes orange et rouges de GDACS manquaient dans le bandeau (une requête par niveau ou par type désormais).
+- Évènements touchant plusieurs pays : jusqu'à 3 pays affichés, puis « +n ».
+
 ## 1.17.1 — 15 décembre 2026
 - Le titre « Prochaines 48 heures » devient « Graphiques des prochaines 48 heures ».
 
