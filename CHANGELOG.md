@@ -2,6 +2,12 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.20.0 — 21 décembre 2026
+- Prévisions 7 jours : léger effet 3D (carte qui se soulève et s'incline) au survol d'un jour.
+
+## 1.19.1 — 21 décembre 2026
+- Boutons icônes (calques de la carte, position, ⚙, ?) : une pastille orange sur le pourtour remplace la coloration complète du bouton.
+
 ## 1.19.0 — 20 décembre 2026
 - Nouveau bouton « ? » à droite de l'engrenage : il ouvre l'aide (auparavant dans le menu ⚙).
 
