@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.21.3 — 21 décembre 2026
+- Correctif : l'effet 3D au survol des onglets ne rogne plus l'icône (marge intérieure de la barre d'onglets).
+
 ## 1.21.2 — 21 décembre 2026
 - Bouton « Carte » : liseré orange au survol, comme les autres boutons.
 
