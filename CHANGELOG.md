@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.21.2 — 21 décembre 2026
+- Bouton « Carte » : liseré orange au survol, comme les autres boutons.
+
 ## 1.21.1 — 21 décembre 2026
 - Carte : léger effet 3D au survol de tous les boutons (calques, Windy, zoom, lecture, choix du radar) ; le zoom n'a plus de fond orange au survol.
 

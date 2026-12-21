@@ -177,7 +177,7 @@ details.aqi{display:block;margin-top:8px;font-size:13px}details.aqi>summary{disp
 .wd7.on,.wd7:focus-visible{background:var(--panel);border-color:var(--border);outline:none}
 .wd7{transition:transform .2s ease,box-shadow .2s ease;transform-origin:50% 100%}.wd7.on,.wd7:focus-visible,.wd7:hover{transform:perspective(500px) rotateX(6deg) translateY(-4px) scale(1.03);box-shadow:0 10px 18px -6px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);position:relative;z-index:1}@media(prefers-reduced-motion:reduce){.wd7{transition:none}}
 @media(max-width:900px){.week{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(104px,1fr);overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 0 4px}.wd7{scroll-snap-align:start}}
-.ctxt{font:inherit;color:inherit;background:none;border:0;padding:0;min-height:0;cursor:pointer;text-align:left;font-variant-numeric:tabular-nums}.ctxt:hover{color:var(--acc)}.rcol{display:flex;flex-direction:column;justify-content:space-between;gap:10px;position:relative;z-index:1}.rcol .tomap{align-self:flex-end}.rcol .stats{align-self:stretch}.tomap{flex:none;display:inline-flex;align-items:center;gap:6px;color:var(--text);font-size:13px;font-weight:600;padding:4px 10px;border:1px solid var(--border);border-radius:999px;background:var(--field);transition:transform .2s ease,box-shadow .2s ease}.tomap:hover,.tomap:focus-visible{color:var(--text);border-color:var(--border);transform:perspective(400px) rotateX(8deg) translateY(-3px) scale(1.04);box-shadow:0 8px 14px -6px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08)}@media(prefers-reduced-motion:reduce){.tomap{transition:none}}.tomap svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.ctxt{font:inherit;color:inherit;background:none;border:0;padding:0;min-height:0;cursor:pointer;text-align:left;font-variant-numeric:tabular-nums}.ctxt:hover{color:var(--acc)}.rcol{display:flex;flex-direction:column;justify-content:space-between;gap:10px;position:relative;z-index:1}.rcol .tomap{align-self:flex-end}.rcol .stats{align-self:stretch}.tomap{flex:none;display:inline-flex;align-items:center;gap:6px;color:var(--text);font-size:13px;font-weight:600;padding:4px 10px;border:1px solid var(--border);border-radius:999px;background:var(--field);transition:transform .2s ease,box-shadow .2s ease}.tomap:hover,.tomap:focus-visible{color:var(--text);border-color:var(--acc);transform:perspective(400px) rotateX(8deg) translateY(-3px) scale(1.04);box-shadow:0 8px 14px -6px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08)}@media(prefers-reduced-motion:reduce){.tomap{transition:none}}.tomap svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -957,7 +957,7 @@ function alertsHtml(al){
   return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${a.space?SPC:ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
 }
 function setPinAlert(){const al=computeAlerts(),p=document.querySelector('.pin');if(p){p.classList.toggle('alert',al.length>0);p.style.setProperty('--c',al.length?ALV[al[0].lvl]:'')}}
-const APP_VERSION='1.21.1';
+const APP_VERSION='1.21.2';
 document.querySelectorAll('#ver,.appver').forEach(e=>e.textContent='Our Météo v'+APP_VERSION);
 const WINDY_KEY='';
 const wkey=()=>store.get('wkey')||WINDY_KEY;
