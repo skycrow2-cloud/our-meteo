@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.20.4 — 21 décembre 2026
+- Bouton « Carte » : plus de fond orange, léger effet 3D au survol.
+
 ## 1.20.3 — 21 décembre 2026
 - Prévisions 7 jours : plus de fond orange sur le jour survolé ou touché, seulement l'effet 3D.
 
