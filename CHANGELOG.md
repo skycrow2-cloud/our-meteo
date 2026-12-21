@@ -2,6 +2,12 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.22.1 — 21 décembre 2026
+- Prévisions à 7 jours : liseré orange au survol (et sur le jour sélectionné).
+
+## 1.22.0 — 21 décembre 2026
+- Alertes météo sur GSM via ntfy (comme « Le monde aujourd'hui ») : section dans ⚙ avec bouton « Activer les alertes ». GitHub Actions (`alertes.yml`, chaque heure) calcule les alertes du lieu de `alertes.json` avec `tools/alertes.py` et envoie les nouvelles ou celles qui montent de niveau. Touchée, la notification ouvre la météo du lieu (`?lat=…&lon=…&n=…`).
+
 ## 1.21.7 — 21 décembre 2026
 - Carte Windy : suppression de notre liste des couches, qui faisait doublon avec le menu de Windy.
 

@@ -1,0 +1,32 @@
+name: Alertes GSM (ntfy)
+
+on:
+  schedule:
+    - cron: '7 * * * *'   # chaque heure
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: alertes
+  cancel-in-progress: false
+
+jobs:
+  alertes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Mémoire des alertes déjà envoyées (évite de renvoyer la même chaque heure)
+      - uses: actions/cache/restore@v4
+        with:
+          path: .etat
+          key: alertes-${{ github.run_id }}
+          restore-keys: alertes-
+      - name: Calculer et envoyer
+        run: python3 tools/alertes.py
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: .etat
+          key: alertes-${{ github.run_id }}

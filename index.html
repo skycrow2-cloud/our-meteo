@@ -142,7 +142,10 @@ details.aqi{display:block;margin-top:8px;font-size:13px}details.aqi>summary{disp
 #cdlg{width:min(900px,96vw);padding:0;border:1px solid var(--glass-border);border-radius:12px;background:var(--glass-strong);color:var(--text);box-shadow:var(--shadow)}#cdlg::backdrop{background:rgba(0,0,0,.6)}#cdlg .ch{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px 8px 14px}#cdlg .ch b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cdlg iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}#cdlg .cf{padding:6px 14px 10px;font-size:12px}
 .setpop a{color:var(--acc2)}.setpop .seg{display:flex;width:max-content}.langs button{min-height:32px;padding:0 14px;font-weight:700}
 .setpop label.chk{display:flex;gap:8px;align-items:flex-start;max-width:240px;color:var(--text);font-size:13px;cursor:pointer}.setpop label.chk input{width:auto;margin:2px 0 0;accent-color:var(--acc)}
-.setpop label{display:block;margin-top:8px;font-size:12px;color:var(--mut)}.setpop input{margin-top:4px;font-size:13px;padding:6px 8px;width:230px}
+.setpop label{display:block;margin-top:8px;font-size:12px;color:var(--mut)}
+.setpop .ntfy{margin-top:4px;max-width:240px}.setpop .ntfy b{color:var(--text)}.setpop .ntfy p{margin:6px 0 0;font-size:12px;color:var(--mut);line-height:1.45}.setpop .ntfy #ntfytopic{word-break:break-all;font-weight:600}
+.ntfybtn{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:6px 10px;border-radius:8px;border:1px solid var(--glass-border);background:var(--glass);color:var(--text)!important;text-decoration:none;font-size:13px;font-weight:600;transition:transform .15s,box-shadow .15s}
+.ntfybtn:hover{transform:translateY(-1px);box-shadow:var(--shadow);border-color:var(--acc)}.ntfybtn svg{width:16px;height:16px;fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.setpop input{margin-top:4px;font-size:13px;padding:6px 8px;width:230px}
 .themes svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.themes button{min-height:40px;padding:0 10px}
 /* Tablette */
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
@@ -175,7 +178,7 @@ details.aqi{display:block;margin-top:8px;font-size:13px}details.aqi>summary{disp
 .wt{display:flex;gap:8px;align-items:baseline;font-variant-numeric:tabular-nums}.wt b{font-size:20px;color:var(--acc)}.wt span{color:var(--mut)}
 .wr{display:flex;align-items:center;gap:3px;font-size:13px;color:var(--acc2)}.wr svg{width:10px;height:13px;fill:currentColor}
 .wd7.on,.wd7:focus-visible{background:var(--panel);border-color:var(--border);outline:none}
-.wd7{transition:transform .2s ease,box-shadow .2s ease;transform-origin:50% 100%}.wd7.on,.wd7:focus-visible,.wd7:hover{transform:perspective(500px) rotateX(6deg) translateY(-4px) scale(1.03);box-shadow:0 10px 18px -6px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);position:relative;z-index:1}@media(prefers-reduced-motion:reduce){.wd7{transition:none}}
+.wd7{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;transform-origin:50% 100%}.wd7.on,.wd7:focus-visible,.wd7:hover{border-color:var(--acc);transform:perspective(500px) rotateX(6deg) translateY(-4px) scale(1.03);box-shadow:0 10px 18px -6px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);position:relative;z-index:1}@media(prefers-reduced-motion:reduce){.wd7{transition:none}}
 @media(max-width:900px){.week{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(104px,1fr);overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 0 4px}.wd7{scroll-snap-align:start}}
 .ctxt{font:inherit;color:inherit;background:none;border:0;padding:0;min-height:0;cursor:pointer;text-align:left;font-variant-numeric:tabular-nums}.ctxt:hover{color:var(--acc)}.rcol{display:flex;flex-direction:column;justify-content:space-between;gap:10px;position:relative;z-index:1}.rcol .tomap{align-self:flex-end}.rcol .stats{align-self:stretch}.tomap{flex:none;display:inline-flex;align-items:center;gap:6px;color:var(--text);font-size:13px;font-weight:600;padding:4px 10px;border:1px solid var(--border);border-radius:999px;background:var(--field);transition:transform .2s ease,box-shadow .2s ease}.tomap:hover,.tomap:focus-visible{color:var(--text);border-color:var(--acc);transform:perspective(400px) rotateX(8deg) translateY(-3px) scale(1.04);box-shadow:0 8px 14px -6px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08)}@media(prefers-reduced-motion:reduce){.tomap{transition:none}}.tomap svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 </style>
@@ -198,7 +201,7 @@ details.aqi{display:block;margin-top:8px;font-size:13px}details.aqi>summary{disp
     <h4>Webcams</h4>
     <ul><li>Les webcams publiques les plus proches (30 km) se trouvent sous la qualité de l'air, dans un volet à déplier : flèche verte s'il y en a, rouge sinon. Touche une image pour la voir en grand avec son historique de la journée.</li><li>Il faut une clé gratuite Windy : crée-la sur api.windy.com/keys puis colle-la dans ⚙.</li></ul>
     <h4>Réglages</h4>
-    <ul><li>⚙ ouvre le choix du thème (clair, intermédiaire ou sombre), de la langue (FR / EN) et la clé webcams.</li><li>Le bouton ? à droite de ⚙ ouvre cette aide.</li><li>Le bouton ↻ à droite de ? rafraîchit la page (données à jour).</li></ul>
+    <ul><li>⚙ ouvre le choix du thème (clair, intermédiaire ou sombre), de la langue (FR / EN) et la clé webcams.</li><li>Alertes météo sur GSM (dans ⚙) : installe l'appli gratuite ntfy, puis « Activer les alertes » (ou « + » dans l'appli et le canal indiqué). Chaque nouvelle alerte (ou alerte qui passe à un niveau plus élevé) pour le lieu indiqué arrive sur le GSM dans l'heure ; touche-la pour ouvrir la météo de ce lieu.</li><li>Le bouton ? à droite de ⚙ ouvre cette aide.</li><li>Le bouton ↻ à droite de ? rafraîchit la page (données à jour).</li></ul>
     <h4>Android</h4>
     <ul><li>Widget : appui long sur l'écran d'accueil → Widgets → Our Météo. Il suit le dernier lieu ouvert dans l'app et se met à jour toutes les 30 min.</li><li>Razr : Réglages → Écran externe → autoriser Our Météo pour l'ouvrir sans déplier.</li></ul>
     <p class="mut" style="margin-top:12px">Données gratuites : Open-Meteo, RainViewer, Nominatim.<br><span class="appver"></span> · © 2026 A. Legat</p>
@@ -224,6 +227,9 @@ details.aqi{display:block;margin-top:8px;font-size:13px}details.aqi>summary{disp
     <input id="wkey" placeholder="Colle ta clé ici" autocomplete="off" spellcheck="false">
     <label class="chk"><input type="checkbox" id="tickchk"> Bandeau des évènements météo majeurs dans le monde</label>
     <label class="chk"><input type="checkbox" id="spacechk"> Alertes d'évènements spatiaux (aurores, étoiles filantes, éclipses)</label>
+    <div class="ntfy" id="ntfybox" hidden><label>Alertes météo sur GSM · <b id="ntfyplace"></b></label>
+    <a class="ntfybtn" id="ntfylink" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>Activer les alertes</a>
+    <p>1. Installe l'appli gratuite ntfy (<a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">Android</a>, <a href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener">iPhone</a>).<br>2. Abonne-toi au canal <b id="ntfytopic"></b> (bouton ci-dessus ou « + » dans l'appli).</p></div>
     </div>
     </div>
 <button id="help" title="Aide" aria-label="Aide" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.4a2.8 2.8 0 0 1 5.4.9c0 1.9-2.7 2.3-2.7 4M12 17.2v.01"/></svg></button>
@@ -251,7 +257,9 @@ const EN={
 // En-tête, réglages, aide
 'Rechercher une ville…':'Search for a city…','Rechercher une ville':'Search for a city','Ma position':'My location','Position refusée':'Location denied','Réglages':'Settings','Aide':'Help','Rafraîchir':'Refresh','Fermer':'Close',
 'Thème':'Theme','Clair':'Light','Intermédiaire':'Medium','Sombre':'Dark','Thème clair':'Light theme','Thème intermédiaire':'Medium theme','Thème sombre':'Dark theme','Langue':'Language',
-'Clé Webcams Windy (gratuite,':'Windy Webcams key (free,','Colle ta clé ici':'Paste your key here','Aucun résultat':'No results',
+'Clé Webcams Windy (gratuite,':'Windy Webcams key (free,',
+'Alertes météo sur GSM ·':'Weather alerts on your phone ·','Activer les alertes':'Turn on alerts',"1. Installe l'appli gratuite ntfy (":'1. Install the free ntfy app (','2. Abonne-toi au canal':'2. Subscribe to the topic',"(bouton ci-dessus ou « + » dans l'appli).":'(button above or “+” in the app).',
+"Alertes météo sur GSM (dans ⚙) : installe l'appli gratuite ntfy, puis « Activer les alertes » (ou « + » dans l'appli et le canal indiqué). Chaque nouvelle alerte (ou alerte qui passe à un niveau plus élevé) pour le lieu indiqué arrive sur le GSM dans l'heure ; touche-la pour ouvrir la météo de ce lieu.":"Weather alerts on your phone (in ⚙): install the free ntfy app, then “Turn on alerts” (or “+” in the app and the topic shown). Each new alert (or one rising to a higher level) for the place shown reaches your phone within the hour; tap it to open that place's weather.",'Colle ta clé ici':'Paste your key here','Aucun résultat':'No results',
 // Lieu
 'Recherche du nom du lieu…':'Looking up place name…','Lieu sans nom':'Unnamed place','Nom du lieu indisponible':'Place name unavailable','Position :':'Location:',
 'Aller à la carte':'Go to the map',
@@ -957,7 +965,7 @@ function alertsHtml(al){
   return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${a.space?SPC:ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
 }
 function setPinAlert(){const al=computeAlerts(),p=document.querySelector('.pin');if(p){p.classList.toggle('alert',al.length>0);p.style.setProperty('--c',al.length?ALV[al[0].lvl]:'')}}
-const APP_VERSION='1.21.7';
+const APP_VERSION='1.22.1';
 document.querySelectorAll('#ver,.appver').forEach(e=>e.textContent='Our Météo v'+APP_VERSION);
 const WINDY_KEY='';
 const wkey=()=>store.get('wkey')||WINDY_KEY;
@@ -1357,7 +1365,13 @@ $('#geo').onclick=()=>{if(!navigator.geolocation)return;navigator.geolocation.ge
 state.crs=['wgs','lb72','lb08'].includes(store.get('crs'))?store.get('crs'):'wgs';
 state.tab=TABS[store.get('tab')]?store.get('tab'):'temp';
 state.layer='radar';
-load(store.get('place')||{name:'Bruxelles',sub:'Belgique',lat:50.85,lon:4.35});
+// Lien ?lat=…&lon=…&n=… (ouvert depuis une alerte ntfy)
+const qp=new URLSearchParams(location.search),qla=parseFloat(qp.get('lat')),qlo=parseFloat(qp.get('lon'));
+if(isFinite(qla)&&isFinite(qlo))history.replaceState(null,'',location.pathname);
+load(isFinite(qla)&&isFinite(qlo)?{name:qp.get('n')||'Position',sub:'',lat:qla,lon:qlo}:store.get('place')||{name:'Bruxelles',sub:'Belgique',lat:50.85,lon:4.35});
+// Alertes sur GSM (ntfy) : canal et lieu lus dans alertes.json (envoi par GitHub Actions, tools/alertes.py)
+fetch('alertes.json',{cache:'no-cache'}).then(r=>r.json()).then(c=>{const l=c.lieux&&c.lieux[0];if(!l)return;
+  $('#ntfyplace').textContent=l.nom;$('#ntfytopic').textContent=l.canal;$('#ntfylink').href='https://ntfy.sh/'+encodeURIComponent(l.canal);$('#ntfybox').hidden=false}).catch(()=>{});
 loadTicker();
 }
 </script>

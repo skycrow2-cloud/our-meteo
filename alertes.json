@@ -1,0 +1,6 @@
+{
+  "niveau_min": 1,
+  "lieux": [
+    { "nom": "Bruxelles", "lat": 50.85, "lon": 4.35, "canal": "om-alertes-4f5ab7470b1e5a" }
+  ]
+}
