@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '7 * * * *'   # chaque heure
   workflow_dispatch:
+    inputs:
+      test:
+        description: 'Envoyer une fausse alerte de test'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -25,8 +30,10 @@ jobs:
           restore-keys: alertes-
       - name: Calculer et envoyer
         run: python3 tools/alertes.py
+        env:
+          ALERTE_TEST: ${{ inputs.test && '1' || '' }}
       - uses: actions/cache/save@v4
-        if: always()
+        if: always() && !inputs.test
         with:
           path: .etat
           key: alertes-${{ github.run_id }}

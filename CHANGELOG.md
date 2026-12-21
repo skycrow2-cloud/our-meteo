@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.22.2 — 21 décembre 2026
+- Alertes GSM : case « test » au lancement manuel du workflow, qui envoie une fausse alerte orange.
+
 ## 1.22.1 — 21 décembre 2026
 - Prévisions à 7 jours : liseré orange au survol (et sur le jour sélectionné).
 

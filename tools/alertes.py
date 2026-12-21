@@ -90,6 +90,10 @@ def main():
         etat = {}
     now = datetime.now(timezone.utc)
     sec = os.environ.get('NTFY_TEST')
+    if os.environ.get('ALERTE_TEST'):  # lancement manuel « test » : une fausse alerte, sans toucher à la mémoire
+        for lieu in conf['lieux']:
+            envoyer(lieu['canal'], lieu, 2, 'TEST Vent violent', "Rafales jusqu'à 85 km/h vers 15:00 (alerte de test)")
+        return
     for lieu in conf['lieux']:
         canal = lieu['canal']
         mem = etat.setdefault(canal, {})
