@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.21.7 — 21 décembre 2026
+- Carte Windy : suppression de notre liste des couches, qui faisait doublon avec le menu de Windy.
+
 ## 1.21.6 — 21 décembre 2026
 - Carte Windy : la liste des couches passe dans un bandeau au-dessus de la carte, elle ne recouvre plus aucun bouton de Windy.
 
