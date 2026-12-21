@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.20.1 — 21 décembre 2026
+- Boutons position, ⚙ et ? : la pastille orange n'apparaît que lorsqu'ils sont actifs (position GPS affichée, menu ou aide ouverts).
+
 ## 1.20.0 — 21 décembre 2026
 - Prévisions 7 jours : léger effet 3D (carte qui se soulève et s'incline) au survol d'un jour.
 
