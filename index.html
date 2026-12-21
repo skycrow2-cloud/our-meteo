@@ -166,7 +166,7 @@ details.aqi{display:block;margin-top:8px;font-size:13px}details.aqi>summary{disp
   #tt{min-width:0;max-width:calc(100vw - 16px)}
 }
 #geo svg{width:24px;height:24px}#geo.denied{color:var(--danger)}
-.windy{position:absolute;inset:0;z-index:1100;background:var(--chart)}.windy iframe{width:100%;height:100%;border:0;display:block}.windy select{position:absolute;top:10px;right:56px;z-index:2;width:auto;font:inherit;font-size:12px;min-height:28px;padding:2px 10px;cursor:pointer;appearance:auto;border-radius:999px;border:1px solid var(--glass-border);background:var(--glass);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.18);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}.windy select:hover,.windy select:focus-visible{transform:perspective(400px) rotateX(8deg) translateY(-3px) scale(1.05);box-shadow:0 8px 14px -6px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08);border-color:var(--acc)}@media(prefers-reduced-motion:reduce){.windy select{transition:none}}
+.windy{position:absolute;inset:0;z-index:1100;background:var(--chart);display:flex;flex-direction:column}.windy iframe{width:100%;flex:1;min-height:0;border:0;display:block}.wbar{display:flex;justify-content:flex-end;padding:6px 8px;border-bottom:1px solid var(--border)}.windy select{width:auto;font:inherit;font-size:12px;min-height:28px;padding:2px 10px;cursor:pointer;appearance:auto;border-radius:999px;border:1px solid var(--glass-border);background:var(--glass);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.18);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}.windy select:hover,.windy select:focus-visible{transform:perspective(400px) rotateX(8deg) translateY(-3px) scale(1.05);box-shadow:0 8px 14px -6px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08);border-color:var(--acc)}@media(prefers-reduced-motion:reduce){.windy select{transition:none}}
 .mapbox.clouds .wx{filter:none;image-rendering:auto}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
 .wd7{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 6px;cursor:default}
@@ -957,7 +957,7 @@ function alertsHtml(al){
   return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${a.space?SPC:ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
 }
 function setPinAlert(){const al=computeAlerts(),p=document.querySelector('.pin');if(p){p.classList.toggle('alert',al.length>0);p.style.setProperty('--c',al.length?ALV[al[0].lvl]:'')}}
-const APP_VERSION='1.21.5';
+const APP_VERSION='1.21.6';
 document.querySelectorAll('#ver,.appver').forEach(e=>e.textContent='Our Météo v'+APP_VERSION);
 const WINDY_KEY='';
 const wkey=()=>store.get('wkey')||WINDY_KEY;
@@ -1106,7 +1106,7 @@ function showWindy(on){
   if(!w){
     w=document.createElement('div');w.className='windy';
     const ov=store.get('windyOv')||'wind';
-    w.innerHTML=`<select aria-label="Couche Windy">${WOV.map(([k,l])=>`<option value="${k}"${k===ov?' selected':''}>${tr(l)}</option>`).join('')}</select><iframe title="Windy" loading="lazy" allowfullscreen></iframe>`;
+    w.innerHTML=`<div class="wbar"><select aria-label="Couche Windy">${WOV.map(([k,l])=>`<option value="${k}"${k===ov?' selected':''}>${tr(l)}</option>`).join('')}</select></div><iframe title="Windy" loading="lazy" allowfullscreen></iframe>`;
     box.appendChild(w);
     w.querySelector('select').onchange=e=>{store.set('windyOv',e.target.value);setWindySrc(w)};
   }
