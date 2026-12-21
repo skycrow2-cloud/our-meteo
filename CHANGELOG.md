@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.21.1 — 21 décembre 2026
+- Carte : léger effet 3D au survol de tous les boutons (calques, Windy, zoom, lecture, choix du radar) ; le zoom n'a plus de fond orange au survol.
+
 ## 1.21.0 — 21 décembre 2026
 - Nouveau bouton ↻ à droite de « ? » : rafraîchit la page.
 
