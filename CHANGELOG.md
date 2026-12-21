@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.22.3 — 21 décembre 2026
+- GSM en portrait : ⚙, ? et ↻ passent en haut à droite, à côté du titre ; la recherche et ◎ restent en dessous.
+
 ## 1.22.2 — 21 décembre 2026
 - Alertes GSM : case « test » au lancement manuel du workflow, qui envoie une fausse alerte orange.
 
