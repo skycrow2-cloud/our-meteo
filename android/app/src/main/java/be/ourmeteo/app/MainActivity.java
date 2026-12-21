@@ -86,8 +86,27 @@ public class MainActivity extends Activity {
             }
         });
 
-        if (state != null) web.restoreState(state);
+        String link = linkUrl(getIntent());
+        if (link != null) web.loadUrl(link);
+        else if (state != null) web.restoreState(state);
         else web.loadUrl(URL);
+    }
+
+    /** Lien ourmeteo://open?lat=…&lon=…&n=… (alerte ntfy) → URL du site avec les mêmes paramètres. */
+    private static String linkUrl(Intent i) {
+        if (i == null || !Intent.ACTION_VIEW.equals(i.getAction()) || i.getData() == null) return null;
+        Uri u = i.getData();
+        if (!"ourmeteo".equals(u.getScheme())) return null;
+        String q = u.getEncodedQuery();
+        return q == null ? URL : URL + "?" + q;
+    }
+
+    @Override
+    protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        setIntent(i);
+        String link = linkUrl(i);
+        if (link != null && web != null) web.loadUrl(link);
     }
 
     private boolean hasLocation() {

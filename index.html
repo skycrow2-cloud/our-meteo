@@ -206,7 +206,7 @@ details.aqi{display:block;margin-top:8px;font-size:13px}details.aqi>summary{disp
     <h4>Webcams</h4>
     <ul><li>Les webcams publiques les plus proches (30 km) se trouvent sous la qualité de l'air, dans un volet à déplier : flèche verte s'il y en a, rouge sinon. Touche une image pour la voir en grand avec son historique de la journée.</li><li>Il faut une clé gratuite Windy : crée-la sur api.windy.com/keys puis colle-la dans ⚙.</li></ul>
     <h4>Réglages</h4>
-    <ul><li>⚙ ouvre le choix du thème (clair, intermédiaire ou sombre), de la langue (FR / EN) et la clé webcams.</li><li>Alertes météo sur GSM (dans ⚙) : installe l'appli gratuite ntfy, puis « Activer les alertes » (ou « + » dans l'appli et le canal indiqué). Chaque nouvelle alerte (ou alerte qui passe à un niveau plus élevé) pour le lieu indiqué arrive sur le GSM dans l'heure ; touche-la pour ouvrir la météo de ce lieu.</li><li>Le bouton ? à droite de ⚙ ouvre cette aide.</li><li>Le bouton ↻ à droite de ? rafraîchit la page (données à jour).</li></ul>
+    <ul><li>⚙ ouvre le choix du thème (clair, intermédiaire ou sombre), de la langue (FR / EN) et la clé webcams.</li><li>Alertes météo sur GSM (dans ⚙) : installe l'appli gratuite ntfy, puis « Activer les alertes » (ou « + » dans l'appli et le canal indiqué). Chaque nouvelle alerte (ou alerte qui passe à un niveau plus élevé) pour le lieu indiqué arrive sur le GSM dans l'heure ; touche-la pour ouvrir la météo de ce lieu dans l'appli Android (ou « Navigateur » pour l'ouvrir dans le navigateur).</li><li>Le bouton ? à droite de ⚙ ouvre cette aide.</li><li>Le bouton ↻ à droite de ? rafraîchit la page (données à jour).</li></ul>
     <h4>Android</h4>
     <ul><li>Widget : appui long sur l'écran d'accueil → Widgets → Our Météo. Il suit le dernier lieu ouvert dans l'app et se met à jour toutes les 30 min.</li><li>Razr : Réglages → Écran externe → autoriser Our Météo pour l'ouvrir sans déplier.</li></ul>
     <p class="mut" style="margin-top:12px">Données gratuites : Open-Meteo, RainViewer, Nominatim.<br><span class="appver"></span> · © 2026 A. Legat</p>
@@ -264,7 +264,7 @@ const EN={
 'Thème':'Theme','Clair':'Light','Intermédiaire':'Medium','Sombre':'Dark','Thème clair':'Light theme','Thème intermédiaire':'Medium theme','Thème sombre':'Dark theme','Langue':'Language',
 'Clé Webcams Windy (gratuite,':'Windy Webcams key (free,',
 'Alertes météo sur GSM ·':'Weather alerts on your phone ·','Activer les alertes':'Turn on alerts',"1. Installe l'appli gratuite ntfy (":'1. Install the free ntfy app (','2. Abonne-toi au canal':'2. Subscribe to the topic',"(bouton ci-dessus ou « + » dans l'appli).":'(button above or “+” in the app).',
-"Alertes météo sur GSM (dans ⚙) : installe l'appli gratuite ntfy, puis « Activer les alertes » (ou « + » dans l'appli et le canal indiqué). Chaque nouvelle alerte (ou alerte qui passe à un niveau plus élevé) pour le lieu indiqué arrive sur le GSM dans l'heure ; touche-la pour ouvrir la météo de ce lieu.":"Weather alerts on your phone (in ⚙): install the free ntfy app, then “Turn on alerts” (or “+” in the app and the topic shown). Each new alert (or one rising to a higher level) for the place shown reaches your phone within the hour; tap it to open that place's weather.",'Colle ta clé ici':'Paste your key here','Aucun résultat':'No results',
+"Alertes météo sur GSM (dans ⚙) : installe l'appli gratuite ntfy, puis « Activer les alertes » (ou « + » dans l'appli et le canal indiqué). Chaque nouvelle alerte (ou alerte qui passe à un niveau plus élevé) pour le lieu indiqué arrive sur le GSM dans l'heure ; touche-la pour ouvrir la météo de ce lieu dans l'appli Android (ou « Navigateur » pour l'ouvrir dans le navigateur).":"Weather alerts on your phone (in ⚙): install the free ntfy app, then “Turn on alerts” (or “+” in the app and the topic shown). Each new alert (or one rising to a higher level) for the place shown reaches your phone within the hour; tap it to open that place's weather in the Android app (or “Browser” to open it in the browser).",'Colle ta clé ici':'Paste your key here','Aucun résultat':'No results',
 // Lieu
 'Recherche du nom du lieu…':'Looking up place name…','Lieu sans nom':'Unnamed place','Nom du lieu indisponible':'Place name unavailable','Position :':'Location:',
 'Aller à la carte':'Go to the map',
@@ -970,7 +970,7 @@ function alertsHtml(al){
   return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${a.space?SPC:ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
 }
 function setPinAlert(){const al=computeAlerts(),p=document.querySelector('.pin');if(p){p.classList.toggle('alert',al.length>0);p.style.setProperty('--c',al.length?ALV[al[0].lvl]:'')}}
-const APP_VERSION='1.22.3';
+const APP_VERSION='1.22.4';
 document.querySelectorAll('#ver,.appver').forEach(e=>e.textContent='Our Météo v'+APP_VERSION);
 const WINDY_KEY='';
 const wkey=()=>store.get('wkey')||WINDY_KEY;

@@ -2,6 +2,10 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.22.4 — 21 décembre 2026
+- Alertes GSM : toucher l'alerte ouvre la météo du lieu dans l'appli Android (APK 1.6.0, lien `ourmeteo://open`) ; bouton « Navigateur » pour l'ouvrir dans le navigateur.
+- APK 1.6.0 : ouvre les liens `ourmeteo://open?lat=…&lon=…&n=…`.
+
 ## 1.22.3 — 21 décembre 2026
 - GSM en portrait : ⚙, ? et ↻ passent en haut à droite, à côté du titre ; la recherche et ◎ restent en dessous.
 

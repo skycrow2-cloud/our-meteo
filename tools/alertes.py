@@ -72,9 +72,11 @@ def alertes(lat, lon):
 
 
 def envoyer(canal, lieu, lvl, titre, txt):
-    url = SITE + '?' + urllib.parse.urlencode({'lat': lieu['lat'], 'lon': lieu['lon'], 'n': lieu['nom']})
+    q = urllib.parse.urlencode({'lat': lieu['lat'], 'lon': lieu['lon'], 'n': lieu['nom']})
+    # Toucher l'alerte ouvre l'appli Android Our Météo (APK ≥ 1.6.0) ; le bouton « Navigateur » ouvre le site
     body = {'topic': canal, 'title': f"{titre} ({NIV[lvl]}) · {lieu['nom']}", 'message': txt,
-            'priority': PRIO[lvl], 'tags': [TAG[lvl]], 'click': url,
+            'priority': PRIO[lvl], 'tags': [TAG[lvl]], 'click': 'ourmeteo://open?' + q,
+            'actions': [{'action': 'view', 'label': 'Navigateur', 'url': SITE + '?' + q}],
             'icon': SITE + 'icons/icon-192.png'}
     req = urllib.request.Request('https://ntfy.sh/', data=json.dumps(body).encode(),
                                  headers={'Content-Type': 'application/json'}, method='POST')
