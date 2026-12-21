@@ -52,9 +52,8 @@ h2{font-size:18px;margin:14px 0 6px;color:var(--acc)}
 .fleg{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px}.fleg span{display:inline-flex;align-items:center;gap:6px}.fleg i{width:11px;height:11px;flex:none}.fleg .fp{background:#ff0000}.fleg .fz{background:#a52a2a;border:2px solid #5a1010;border-radius:3px}
 .tabs .lt{display:inline-grid;place-items:center;width:44px;padding:0}.tabs .lt svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.tabs .lw{margin-left:auto;font-weight:700}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:5px 5px 4px 0;scrollbar-width:thin}
-.tabs button{flex:none}.tabs button.lw[aria-selected=true]{background:var(--acc-soft);color:var(--acc);border-color:var(--acc)}
-/* Boutons icônes : pastille orange sur le pourtour au lieu de colorer tout le bouton */
-.tabs .lt,#geo,#gear,#help{position:relative;overflow:visible}.tabs .lt[aria-selected=true]::after,#geo.on::after,#gear[aria-expanded=true]::after,#help.on::after{content:'';position:absolute;top:-4px;right:-4px;width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 2px var(--bg);pointer-events:none}
+.tabs button{flex:none}/* Boutons icônes : pastille orange sur le pourtour au lieu de colorer tout le bouton */
+.tabs .lt,.tabs .lw,#geo,#gear,#help{position:relative;overflow:visible}.tabs .lt[aria-selected=true]::after,.tabs .lw[aria-selected=true]::after,#geo.on::after,#gear[aria-expanded=true]::after,#help.on::after{content:'';position:absolute;top:-4px;right:-4px;width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 2px var(--bg);pointer-events:none}
 .fig{position:relative;height:240px;margin-top:8px;background:var(--chart);border:1px solid var(--border);border-radius:8px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .legend{font-size:13px;color:var(--mut);margin-top:6px}
 /* Carte */
@@ -955,7 +954,7 @@ function alertsHtml(al){
   return `<div class="alerts">${al.map((a,i)=>`<button class="achip" data-al="${i}" style="--c:${a.space?SPC:ALV[a.lvl]}"><span class="adot"></span>${esc(a.t)}</button>`).join('')}</div>`;
 }
 function setPinAlert(){const al=computeAlerts(),p=document.querySelector('.pin');if(p){p.classList.toggle('alert',al.length>0);p.style.setProperty('--c',al.length?ALV[al[0].lvl]:'')}}
-const APP_VERSION='1.20.1';
+const APP_VERSION='1.20.2';
 document.querySelectorAll('#ver,.appver').forEach(e=>e.textContent='Our Météo v'+APP_VERSION);
 const WINDY_KEY='';
 const wkey=()=>store.get('wkey')||WINDY_KEY;

@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.20.2 — 21 décembre 2026
+- Bouton « © Windy » : pastille orange quand il est actif, au lieu de colorer tout le bouton.
+
 ## 1.20.1 — 21 décembre 2026
 - Boutons position, ⚙ et ? : la pastille orange n'apparaît que lorsqu'ils sont actifs (position GPS affichée, menu ou aide ouverts).
 
