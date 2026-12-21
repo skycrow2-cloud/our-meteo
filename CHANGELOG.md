@@ -2,6 +2,9 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : la version affichée en bas de page est définie par `APP_VERSION` dans `index.html`.
 
+## 1.20.3 — 21 décembre 2026
+- Prévisions 7 jours : plus de fond orange sur le jour survolé ou touché, seulement l'effet 3D.
+
 ## 1.20.2 — 21 décembre 2026
 - Bouton « © Windy » : pastille orange quand il est actif, au lieu de colorer tout le bouton.
 
